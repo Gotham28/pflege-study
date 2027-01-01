@@ -750,16 +750,186 @@
     color: var(--ink-muted);
   }
 
+  /* Mochi Study Companion */
+  .mochi-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 80;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px 9px 10px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #FFFFFF;
+    border: 1px solid #16524B;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(24, 36, 33, 0.16);
+    transition: background 0.15s, transform 0.15s;
+  }
+  .mochi-fab:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+  .mochi-panel {
+    position: fixed;
+    right: 18px;
+    bottom: 72px;
+    z-index: 85;
+    width: min(350px, calc(100vw - 24px));
+    max-height: min(520px, calc(100vh - 108px));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 14px 36px rgba(24, 36, 33, 0.18);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .mochi-panel.open { display: flex; }
+
+  .mochi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+  }
+  .mochi-id {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mochi-title {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .mochi-sub {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+  .mochi-close {
+    background: transparent;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .mochi-close:hover { background: var(--border); color: var(--ink); }
+
+  .mochi-timer-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--accent-soft);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .mochi-timer-bar.active { display: flex; }
+
+  .mochi-msgs {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 180px;
+  }
+  .mochi-msg {
+    max-width: 90%;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 0.89rem;
+    line-height: 1.45;
+  }
+  .mochi-msg.bot {
+    align-self: flex-start;
+    background: var(--surface-alt);
+    color: var(--ink);
+    border-bottom-left-radius: 4px;
+  }
+  .mochi-msg.user {
+    align-self: flex-end;
+    background: var(--accent);
+    color: #FFFFFF;
+    border-bottom-right-radius: 4px;
+  }
+  .mochi-msg .mochi-jump {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mochi-msg .mochi-jump:hover { background: var(--accent-soft); }
+
+  .mochi-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--surface-alt);
+    background: #FAFBFB;
+  }
+  .mochi-chip {
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mochi-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  .mochi-form {
+    display: flex;
+    gap: 6px;
+    padding: 9px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .mochi-input {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.88rem;
+    background: var(--bg);
+  }
+  .mochi-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface); }
+
   @media (max-width: 600px) {
     .brand-row { align-items: flex-start; }
     .hero { padding: 18px; }
     .card, .case-box, .quiz-box { padding: 16px; }
     .q-head, .module-head { padding: 14px; }
     .q-body, .module-body { padding: 0 14px 14px; }
+    .mochi-fab { right: 12px; bottom: 14px; }
+    .mochi-panel { right: 12px; bottom: 68px; }
   }
 
   @media print {
-    .topbar, .q-filters, .search-wrap, .fc-controls, .page-foot, .btn-row { display: none !important; }
+    .topbar, .q-filters, .search-wrap, .fc-controls, .page-foot, .btn-row, .mochi-fab, .mochi-panel { display: none !important; }
     .panel { display: block !important; page-break-after: always; }
     .q-body, .module-body { display: block !important; }
     .card, .q-card, .module-card { break-inside: avoid; border: 1px solid #ccc; }
@@ -1049,6 +1219,51 @@
     </div>
   </footer>
 </main>
+
+<!-- Mochi Study Companion -->
+<button class="mochi-fab" id="mochi-fab" type="button" aria-expanded="false" aria-controls="mochi-panel" aria-label="Ask Mochi">
+  <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+    <circle cx="16" cy="17" r="12" fill="#FFFFFF"/>
+    <circle cx="11.5" cy="16" r="1.7" fill="#182421"/>
+    <circle cx="20.5" cy="16" r="1.7" fill="#182421"/>
+    <path d="M13 20.5 Q16 22.8 19 20.5" fill="none" stroke="#182421" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+  <span>Ask Mochi</span>
+</button>
+
+<aside class="mochi-panel" id="mochi-panel" aria-label="Mochi study assistant">
+  <div class="mochi-head">
+    <div class="mochi-id">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="#1F6E64"/>
+        <circle cx="16" cy="17" r="10.5" fill="#FFFFFF"/>
+        <circle cx="12.2" cy="16" r="1.5" fill="#182421"/>
+        <circle cx="19.8" cy="16" r="1.5" fill="#182421"/>
+        <path d="M13.5 19.8 Q16 21.8 18.5 19.8" fill="none" stroke="#182421" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="mochi-title">Mochi</div>
+        <div class="mochi-sub">Calm study buddy · works offline</div>
+      </div>
+    </div>
+    <button class="mochi-close" id="mochi-close" type="button" aria-label="Close Mochi">&times;</button>
+  </div>
+  <div class="mochi-timer-bar" id="mochi-timer-bar">
+    <span id="mochi-timer-text">Focus timer: 05:00</span>
+    <button class="mochi-chip" id="mochi-timer-stop" type="button">Stop</button>
+  </div>
+  <div class="mochi-msgs" id="mochi-msgs" role="log" aria-live="polite"></div>
+  <div class="mochi-chips">
+    <button class="mochi-chip" type="button" data-mochi="motivate">Motivate me</button>
+    <button class="mochi-chip" type="button" data-mochi="overwhelmed">Feeling stuck</button>
+    <button class="mochi-chip" type="button" data-mochi="next">Next tiny step</button>
+    <button class="mochi-chip" type="button" data-mochi="timer">5-min timer</button>
+  </div>
+  <form class="mochi-form" id="mochi-form">
+    <input class="mochi-input" id="mochi-input" type="text" placeholder="Ask Mochi anything..." autocomplete="off">
+    <button class="btn btn-sm btn-primary" type="submit">Send</button>
+  </form>
+</aside>
 
 <script>
 const STORAGE_KEY = "pflege_exam_companion_v1";
@@ -2237,6 +2452,201 @@ renderCross();
 renderCard();
 renderQuiz();
 updateProgressUI();
+
+/* ==================== MOCHI STUDY COMPANION ==================== */
+(function initMochi() {
+  const fab = document.getElementById("mochi-fab");
+  const panel = document.getElementById("mochi-panel");
+  const closeBtn = document.getElementById("mochi-close");
+  const msgs = document.getElementById("mochi-msgs");
+  const form = document.getElementById("mochi-form");
+  const input = document.getElementById("mochi-input");
+  const timerBar = document.getElementById("mochi-timer-bar");
+  const timerText = document.getElementById("mochi-timer-text");
+  const timerStop = document.getElementById("mochi-timer-stop");
+
+  let greetShown = false;
+  let motIdx = 0;
+  let timerId = null;
+  let timerLeft = 0;
+
+  const MOTIVATIONS = [
+    "You don’t need to learn everything tonight. One question understood is a real win — you’ve got this, Anjala!",
+    "German nursing exams look scary because of long words, not because you can’t do it. You already know more than you think.",
+    "Du schaffst das! Slow, calm steps beat panic every single time. Try just 5 minutes and see how you feel.",
+    "Future Pflegefachfrau energy! Even the toughest case exam is just: spot the problem, set a goal, pick a safe action.",
+    "Take a quick sip of water and drop your shoulders. Progress beats perfection — always."
+  ];
+
+  const TIPS = [
+    "Exam hack: Never forget the <strong>R</strong> (Ressourcen) in PESR or PRFR. Easy points every time!",
+    "Verb check: <em>Nennen</em> = just list. <em>Begründen</em> = say <strong>why</strong> using a clue from the patient story.",
+    "Remember <strong>FAST</strong> for Schlaganfall: Face, Arms, Speech, Time (112!).",
+    "Demenz vs. Delir: Demenz builds slowly over months/years. Delir is sudden confusion — always check hydration, infection, or meds!"
+  ];
+
+  function getProgressLine() {
+    const done = state.doneQuestions.length + state.doneModules.length + state.doneCross.length + state.gotCards.length;
+    const total = QUESTIONS.length + MODULES.length + CROSS_TOPICS.length + FLASHCARDS.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    if (done === 0) return "Ready to start gently? Pick just one tiny question or flip 3 flashcards.";
+    if (pct < 30) return `Nice start — you’re already at ${pct}% (${done} items done). Every tiny step counts!`;
+    if (pct < 70) return `Look at you go — ${pct}% ready (${done} items done). Steady and calm!`;
+    return `Amazing work — ${pct}% ready! Just a light review and you’re set.`;
+  }
+
+  function addMsg(html, who = "bot", jumpTab = null, jumpLabel = null) {
+    const div = document.createElement("div");
+    div.className = "mochi-msg " + who;
+    div.innerHTML = html;
+    if (jumpTab && jumpLabel) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mochi-jump";
+      btn.textContent = jumpLabel;
+      btn.addEventListener("click", () => {
+        switchTab(jumpTab);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setOpen(false);
+      });
+      div.appendChild(document.createElement("br"));
+      div.appendChild(btn);
+    }
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function setOpen(open) {
+    panel.classList.toggle("open", open);
+    fab.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && !greetShown) {
+      greetShown = true;
+      addMsg(`Hi! I’m <strong>Mochi</strong>, your calm study buddy. ${getProgressLine()}`);
+    }
+  }
+
+  function getNextStep() {
+    const nextQ = QUESTIONS.find(q => !state.doneQuestions.includes(q.id));
+    if (nextQ) {
+      return {
+        text: `Try just <strong>Question ${nextQ.id}</strong> in the Herr Ritter case. Read the hint first, then peek at the answer.`,
+        tab: "case",
+        label: `Open Herr Ritter (${nextQ.id})`
+      };
+    }
+    const nextM = MODULES.find(m => !state.doneModules.includes(m.code));
+    if (nextM) {
+      return {
+        text: `Skim <strong>${nextM.code} — ${nextM.title}</strong>. Just read the bold German words and the red flag box!`,
+        tab: "modules",
+        label: `Go to ${nextM.code}`
+      };
+    }
+    const nextC = CROSS_TOPICS.find(c => !state.doneCross.includes(c.id));
+    if (nextC) {
+      return {
+        text: `Review <strong>${nextC.title}</strong> in Cross-Module — takes 2 minutes.`,
+        tab: "cross",
+        label: "Open Cross-Module"
+      };
+    }
+    return {
+      text: "You’ve reviewed every section! Do a quick 5-card flip or retake the quiz to lock it in.",
+      tab: "practice",
+      label: "Open Flashcards & Quiz"
+    };
+  }
+
+  function startTimer(seconds = 300) {
+    if (timerId) clearInterval(timerId);
+    timerLeft = seconds;
+    timerBar.classList.add("active");
+    const tick = () => {
+      const m = String(Math.floor(timerLeft / 60)).padStart(2, "0");
+      const s = String(timerLeft % 60).padStart(2, "0");
+      timerText.textContent = `Focus timer: ${m}:${s}`;
+      if (timerLeft <= 0) {
+        clearInterval(timerId);
+        timerId = null;
+        timerBar.classList.remove("active");
+        addMsg("5 minutes done! You showed up and studied — take a breath, stretch, or do one more short round if you feel like it.");
+        return;
+      }
+      timerLeft--;
+    };
+    tick();
+    timerId = setInterval(tick, 1000);
+  }
+
+  function handlePreset(kind) {
+    if (kind === "motivate") {
+      addMsg(MOTIVATIONS[motIdx % MOTIVATIONS.length]);
+      motIdx++;
+    } else if (kind === "overwhelmed") {
+      addMsg("Pause for 10 seconds: breathe in (4), hold (2), breathe out (6). You do <strong>not</strong> need to finish the whole exam today. Just read one single box, then take a break.");
+    } else if (kind === "next") {
+      const step = getNextStep();
+      addMsg(step.text, "bot", step.tab, step.label);
+    } else if (kind === "timer") {
+      startTimer(300);
+      addMsg("Started a gentle <strong>5-minute focus timer</strong>. Pick one small card and just focus until it ends.");
+    }
+  }
+
+  function answerText(raw) {
+    const t = raw.toLowerCase();
+    if (/(stress|anx|scared|cry|panic|overwhelm|too much|cant|can't|hard|complicated|stuck)/.test(t)) {
+      addMsg("I hear you — it’s totally okay to feel overwhelmed. Shrink the goal: just <strong>one definition</strong> or <strong>one question</strong> right now. Want to try a 5-minute timer?");
+    } else if (/(tired|sleep|exhaust|burnout|bored|lazy|procrastin)/.test(t)) {
+      addMsg("If your brain is tired, staring at notes won’t help much. Drink a glass of water, stretch for 1 minute, then do either 3 easy flashcards or call it a night — rest helps memory stick!");
+    } else if (/(schlaganfall|apoplex|stroke|fast)/.test(t)) {
+      addMsg("<strong>Schlaganfall:</strong> Plötzlich auftretende Durchblutungsstörung im Gehirn (80 % Verschluss, 20 % Blutung). Denk an <strong>FAST</strong> &amp; Schluckprüfung vor Essen/Trinken!", "bot", "modules", "Jump to Schlaganfall");
+    } else if (/(epilep|anfall|seizure|krampf|status)/.test(t)) {
+      addMsg("<strong>Epilepsie:</strong> Chronische ZNS-Erkrankung mit wiederholten Anfällen. Merksatz: Kopf polstern, Dauer stoppen, <strong>nie festhalten / nichts in den Mund</strong>. &gt; 5 Min = Notruf 112!", "bot", "modules", "Jump to Epilepsie");
+    } else if (/(demenz|dementia|alzheimer|validation|delir)/.test(t)) {
+      addMsg("<strong>Demenz:</strong> Chronisch fortschreitender Verlust geistiger Fähigkeiten. Wichtig: <strong>Validation</strong> (Gefühle ernst nehmen, nicht streiten). Plötzliche Verwirrtheit = <strong>Delir</strong>!", "bot", "modules", "Jump to Demenz");
+    } else if (/(diabetes|metformin|insulin|hypo|hyper|ritter|sugar|bz)/.test(t)) {
+      addMsg("Key reminder: <strong>Metformin®</strong> → Magen-Darm + selten Laktatazidose (Nieren!). <strong>Hypoglykämie</strong> (&lt; 60–70): wach = Zucker, bewusstlos = stabile Seitenlage + 112.", "bot", "case", "Open Herr Ritter Case");
+    } else if (/(pesr|prfr|smart|orem|krohwinkel|roper)/.test(t)) {
+      addMsg("<strong>PESR</strong> = current problem (don’t forget <em>R = Ressourcen</em>!). <strong>PRFR</strong> = future risk (no S!). And for Herr Ritter, <strong>Dorothea Orem</strong> (unterstützend-erzieherisch) is the easiest pick.", "bot", "case", "Go to Case Questions");
+    } else if (/(recht|law|203|630|schweigepflicht|doku|fem)/.test(t)) {
+      addMsg("Top 3 laws: <strong>§ 203 StGB</strong> Schweigepflicht · <strong>§ 630f BGB</strong> Dokumentationspflicht · <strong>§ 1831 BGB</strong> FEM (consent or judge required!).", "bot", "cross", "Open Cross-Module");
+    } else if (/(quiz|test|flash|card|practice)/.test(t)) {
+      addMsg("Active recall is the fastest way to remember German terms! Flip 5 flashcards and your brain will thank you.", "bot", "practice", "Open Flashcards & Quiz");
+    } else if (/(tip|hack|verb|operator|begründ|nenn)/.test(t)) {
+      addMsg(TIPS[Math.floor(Math.random() * TIPS.length)]);
+    } else if (/(hi|hello|hey|hallo|mochi)/.test(t)) {
+      addMsg(`Hey! ${getProgressLine()} Ask me for motivation, a tiny next step, or a quick keyword like <em>Schlaganfall</em>, <em>Demenz</em>, or <em>PESR</em>.`);
+    } else if (/(progress|how am i|score|done)/.test(t)) {
+      addMsg(getProgressLine());
+    } else {
+      addMsg(MOTIVATIONS[motIdx % MOTIVATIONS.length] + " Try asking me about <em>Schlaganfall</em>, <em>Epilepsie</em>, <em>Demenz</em>, <em>Metformin</em>, or tap <strong>Next tiny step</strong> below!");
+      motIdx++;
+    }
+  }
+
+  fab.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
+  closeBtn.addEventListener("click", () => setOpen(false));
+  timerStop.addEventListener("click", () => {
+    if (timerId) clearInterval(timerId);
+    timerId = null;
+    timerBar.classList.remove("active");
+    addMsg("Timer stopped — no pressure at all.");
+  });
+
+  document.querySelectorAll("[data-mochi]").forEach(btn => {
+    btn.addEventListener("click", () => handlePreset(btn.dataset.mochi));
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const val = input.value.trim();
+    if (!val) return;
+    addMsg(val.replace(/</g, "&lt;"), "user");
+    input.value = "";
+    setTimeout(() => answerText(val), 180);
+  });
+})();
 </script>
 </body>
 </html>
