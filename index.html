@@ -1476,16 +1476,10 @@
       <button class="btn btn-sm" id="charlie-key-clear" type="button">Clear</button>
     </div>
   </div>
-  <div class="mochi-timer-bar" id="mochi-timer-bar">
-    <span id="mochi-timer-text">Focus timer: 05:00</span>
-    <button class="mochi-chip" id="mochi-timer-stop" type="button">Stop</button>
-  </div>
   <div class="mochi-msgs" id="mochi-msgs" role="log" aria-live="polite"></div>
   <div class="mochi-chips">
     <button class="mochi-chip" type="button" data-mochi="motivate">Motivate me</button>
-    <button class="mochi-chip" type="button" data-mochi="overwhelmed">Feeling stuck</button>
-    <button class="mochi-chip" type="button" data-mochi="next">Next tiny step</button>
-    <button class="mochi-chip" type="button" data-mochi="timer">5-min timer</button>
+    <button class="mochi-chip" type="button" data-mochi="left">What's left</button>
     <button class="mochi-chip" type="button" data-mochi="break">Break song</button>
   </div>
   <form class="mochi-form" id="mochi-form">
@@ -2695,135 +2689,14 @@ renderCard();
 renderQuiz();
 updateProgressUI();
 
-/* ==================== MOCHI STUDY COMPANION ==================== */
-(function initMochi() {
+/* ==================== CHARLIE LIVE AI COMPANION ==================== */
+(function initCharlie() {
   const fab = document.getElementById("mochi-fab");
   const panel = document.getElementById("mochi-panel");
   const closeBtn = document.getElementById("mochi-close");
   const msgs = document.getElementById("mochi-msgs");
   const form = document.getElementById("mochi-form");
   const input = document.getElementById("mochi-input");
-  const timerBar = document.getElementById("mochi-timer-bar");
-  const timerText = document.getElementById("mochi-timer-text");
-  const timerStop = document.getElementById("mochi-timer-stop");
-
-  let greetShown = false;
-  let motIdx = 0;
-  let timerId = null;
-  let timerLeft = 0;
-
-  const MOTIVATIONS = [
-    "You don’t need to learn everything tonight, Anju. One question understood is a real win — you’ve got this!",
-    "German nursing exams look scary because of long words, not because you can’t do it. You already know more than you think, Anju.",
-    "Du schaffst das, Anju! Slow, calm steps beat panic every single time. Try just 5 minutes and see how you feel.",
-    "Future Pflegefachfrau energy, Anju! Even the toughest case exam is just: spot the problem, set a goal, pick a safe action.",
-    "Take a quick sip of water and drop your shoulders, Anju. Progress beats perfection — always."
-  ];
-
-  const TIPS = [
-    "Exam hack: Never forget the <strong>R</strong> (Ressourcen) in PESR or PRFR. Easy points every time!",
-    "Verb check: <em>Nennen</em> = just list. <em>Begründen</em> = say <strong>why</strong> using a clue from the patient story.",
-    "Remember <strong>FAST</strong> for Schlaganfall: Face, Arms, Speech, Time (112!).",
-    "Demenz vs. Delir: Demenz builds slowly over months/years. Delir is sudden confusion — always check hydration, infection, or meds!"
-  ];
-
-  function getProgressLine() {
-    const done = state.doneQuestions.length + state.doneModules.length + state.doneCross.length + state.gotCards.length;
-    const total = QUESTIONS.length + MODULES.length + CROSS_TOPICS.length + FLASHCARDS.length;
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    if (done === 0) return "Ready to start gently? Pick just one tiny question or flip 3 flashcards.";
-    if (pct < 30) return `Nice start — you’re already at ${pct}% (${done} items done). Every tiny step counts!`;
-    if (pct < 70) return `Look at you go — ${pct}% ready (${done} items done). Steady and calm!`;
-    return `Amazing work — ${pct}% ready! Just a light review and you’re set.`;
-  }
-
-  function addMsg(html, who = "bot", jumpTab = null, jumpLabel = null) {
-    const div = document.createElement("div");
-    div.className = "mochi-msg " + who;
-    div.innerHTML = html;
-    if (jumpTab && jumpLabel) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "mochi-jump";
-      btn.textContent = jumpLabel;
-      btn.addEventListener("click", () => {
-        switchTab(jumpTab);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        setOpen(false);
-      });
-      div.appendChild(document.createElement("br"));
-      div.appendChild(btn);
-    }
-    msgs.appendChild(div);
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  function setOpen(open) {
-    panel.classList.toggle("open", open);
-    fab.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) {
-      hideBubble();
-      if (!greetShown) {
-        greetShown = true;
-        setMood("happy", 3600);
-        addMsg(`Woof — hi Anju! I’m <strong>Charlie</strong>, your little study buddy. I’m here to make this whole exam feel lighter and simpler for you. ${getProgressLine()}`);
-      }
-    }
-  }
-
-  function getNextStep() {
-    const nextQ = QUESTIONS.find(q => !state.doneQuestions.includes(q.id));
-    if (nextQ) {
-      return {
-        text: `Try just <strong>Question ${nextQ.id}</strong> in the Herr Ritter case. Read the hint first, then peek at the answer.`,
-        tab: "case",
-        label: `Open Herr Ritter (${nextQ.id})`
-      };
-    }
-    const nextM = MODULES.find(m => !state.doneModules.includes(m.code));
-    if (nextM) {
-      return {
-        text: `Skim <strong>${nextM.code} — ${nextM.title}</strong>. Just read the bold German words and the red flag box!`,
-        tab: "modules",
-        label: `Go to ${nextM.code}`
-      };
-    }
-    const nextC = CROSS_TOPICS.find(c => !state.doneCross.includes(c.id));
-    if (nextC) {
-      return {
-        text: `Review <strong>${nextC.title}</strong> in Cross-Module — takes 2 minutes.`,
-        tab: "cross",
-        label: "Open Cross-Module"
-      };
-    }
-    return {
-      text: "You’ve reviewed every section! Do a quick 5-card flip or retake the quiz to lock it in.",
-      tab: "practice",
-      label: "Open Flashcards & Quiz"
-    };
-  }
-
-  function startTimer(seconds = 300) {
-    if (timerId) clearInterval(timerId);
-    timerLeft = seconds;
-    timerBar.classList.add("active");
-    const tick = () => {
-      const m = String(Math.floor(timerLeft / 60)).padStart(2, "0");
-      const s = String(timerLeft % 60).padStart(2, "0");
-      timerText.textContent = `Focus timer: ${m}:${s}`;
-      if (timerLeft <= 0) {
-        clearInterval(timerId);
-        timerId = null;
-        timerBar.classList.remove("active");
-        addMsg("5 minutes done! You showed up and studied — take a breath, stretch, or do one more short round if you feel like it.");
-        return;
-      }
-      timerLeft--;
-    };
-    tick();
-    timerId = setInterval(tick, 1000);
-  }
-
   const fabImg = document.getElementById("mochi-fab-img");
   const peekerEl = document.getElementById("charlie-peeker");
   const headImg = document.getElementById("mochi-head-img");
@@ -2836,21 +2709,20 @@ updateProgressUI();
   const bubbleEl = document.getElementById("charlie-bubble");
   const bubbleText = document.getElementById("charlie-bubble-text");
   const bubbleClose = document.getElementById("charlie-bubble-close");
+  const breakPlayer = document.getElementById("break-player");
+  const breakFrame = document.getElementById("break-frame");
+  const breakClose = document.getElementById("break-close");
+  const openBreakBtn = document.getElementById("open-break-song");
 
   const KEY_STORAGE = "pflege_charlie_gemini_key";
+  const PROXY_URL = window.location.hostname.endsWith("vercel.app")
+    ? "/api/chat"
+    : "https://pflege-study.vercel.app/api/chat";
+
+  let greetShown = false;
   let moodTimer = null;
   let bubbleDismissed = false;
-  let bubbleIdx = 0;
   let chatHistory = [];
-
-  const BUBBLE_LINES = [
-    "Hi Anju! I’m Charlie, your study buddy. Tap me anytime!",
-    "Du schaffst das, Anju!",
-    "Need a tiny hint? Ask me!",
-    "Ask me about Schlaganfall, Epilepsie, or Demenz.",
-    "Want a calm 5-min focus timer, Anju?",
-    "One small step at a time — I’m right here."
-  ];
 
   function getApiKey() {
     try { return (localStorage.getItem(KEY_STORAGE) || "").trim(); } catch { return ""; }
@@ -2858,23 +2730,38 @@ updateProgressUI();
 
   function getProvider(key = getApiKey()) {
     if (!key) return null;
-    if (key.startsWith("sk-")) return "openai";
-    return "gemini";
+    return key.startsWith("sk-") ? "openai" : "gemini";
   }
 
   function updateKeyUI() {
     const provider = getProvider();
-    keyToggle.classList.toggle("connected", Boolean(provider));
+    keyToggle.classList.toggle("connected", true);
     if (provider === "openai") {
       keyToggle.textContent = "ChatGPT ✓";
-      subEl.textContent = "Live ChatGPT tutor · ready";
+      subEl.textContent = "Live AI · custom key";
     } else if (provider === "gemini") {
       keyToggle.textContent = "Gemini ✓";
-      subEl.textContent = "Live Gemini AI tutor · ready";
+      subEl.textContent = "Live AI · custom key";
     } else {
-      keyToggle.textContent = "Live AI";
-      subEl.textContent = "Study buddy · smart offline mode";
+      keyToggle.textContent = "Live AI ✓";
+      subEl.textContent = "Live AI tutor · ready";
     }
+  }
+
+  function getRemainingSummary() {
+    const leftQ = QUESTIONS.filter(q => !state.doneQuestions.includes(q.id)).map(q => q.id);
+    const leftM = MODULES.filter(m => !state.doneModules.includes(m.code)).map(m => `${m.code} (${m.title})`);
+    const leftC = CROSS_TOPICS.filter(c => !state.doneCross.includes(c.id)).map(c => c.title.replace(/&amp;/g, "&"));
+    const leftCards = FLASHCARDS.length - state.gotCards.length;
+    return {
+      leftQ, leftM, leftC, leftCards,
+      text: [
+        `Herr Ritter questions left (${leftQ.length}/${QUESTIONS.length}): ${leftQ.length ? leftQ.join(", ") : "All done!"}`,
+        `Core modules left (${leftM.length}/${MODULES.length}): ${leftM.length ? leftM.join(", ") : "All done!"}`,
+        `Cross-module topics left (${leftC.length}/${CROSS_TOPICS.length}): ${leftC.length ? leftC.join(", ") : "All done!"}`,
+        `Flashcards still to master: ${leftCards}/${FLASHCARDS.length}`
+      ].join("\n")
+    };
   }
 
   function triggerWave() {
@@ -2911,14 +2798,141 @@ updateProgressUI();
     }
   }
 
-  updateKeyUI();
-  setTimeout(() => showBubble(BUBBLE_LINES[0]), 700);
-  setInterval(() => {
-    if (!bubbleDismissed && !panel.classList.contains("open")) {
-      bubbleIdx = (bubbleIdx + 1) % BUBBLE_LINES.length;
-      showBubble(BUBBLE_LINES[bubbleIdx]);
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function formatAiText(text) {
+    return escapeHtml(text)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.+?)\*/g, "<em>$1</em>")
+      .replace(/\n/g, "<br>");
+  }
+
+  function addMsg(html, who = "bot") {
+    const div = document.createElement("div");
+    div.className = "mochi-msg " + who;
+    div.innerHTML = html;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function openBreakSong() {
+    breakFrame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/pkP8YkRGNIo?rel=0&playsinline=1" title="Break song for Anju" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    breakPlayer.classList.add("open");
+  }
+
+  function closeBreakSong() {
+    breakPlayer.classList.remove("open");
+    breakFrame.innerHTML = "";
+  }
+
+  function buildSystemContext() {
+    const modList = MODULES.map(m => `${m.code} ${m.title} (${m.enTitle})`).join("; ");
+    const crossList = CROSS_TOPICS.map(c => c.title.replace(/&amp;/g, "&")).join("; ");
+    const rem = getRemainingSummary();
+    return `You are Charlie, a warm, calm, affectionate little Chihuahua study buddy helping Anjala (whom you affectionately call Anju), a German nursing student (Pflegefachfrau trainee), prepare for her exam without feeling overwhelmed.
+Keep answers concise, friendly, natural, and bilingual when helpful (simple German exam definitions/terms + plain English explanations). Never sound robotic or repeat canned phrases.
+Her live study progress right now:
+${rem.text}
+Her exam syllabus:
+- Core modules: ${modList}
+- Priority German topics she asked for: Schlaganfall (Apoplex: ischämisch ~80%, hämorrhagisch ~20%, FAST, Schluckprüfung), Epilepsie (fokal vs generalisiert, nichts in den Mund/nicht festhalten, Status epilepticus > 5 min = 112), Demenz (Alzheimer, 6 A, Validation, Biografiearbeit, Demenz vs Delir).
+- Cross-module topics: ${crossList}
+- Practice case: Herr Jonas Ritter (54), lives alone on 3rd floor without elevator, IT part-time, Typ-2-Diabetes, Metformin irregularly, BG > 400 mg/dl, early diabetic polyneuropathy (numb feet), feels lectured (bevormundet). Covers PESR, PRFR, SMART, Information/Beratung/Schulung, Beauchamp & Childress ethics (Autonomie vs Fürsorge), Metformin side effects (GI, Laktatazidose), Dorothea Orem theory, § 203 StGB Schweigepflicht, § 630f BGB Dokumentationspflicht, DNQP Expertenstandards.`;
+  }
+
+  async function askLiveLLM(userMsg, displayUserMsg = null) {
+    if (displayUserMsg !== false) {
+      addMsg(escapeHtml(displayUserMsg || userMsg), "user");
     }
-  }, 18000);
+
+    const typingDiv = document.createElement("div");
+    typingDiv.className = "mochi-msg bot";
+    typingDiv.innerHTML = `<span class="charlie-typing"><span></span><span></span><span></span></span>`;
+    msgs.appendChild(typingDiv);
+    msgs.scrollTop = msgs.scrollHeight;
+
+    const apiKey = getApiKey();
+    const provider = getProvider(apiKey);
+
+    try {
+      let reply = "";
+      if (apiKey && provider === "openai") {
+        const messages = [
+          { role: "system", content: buildSystemContext() },
+          ...chatHistory.slice(-8).map(m => ({ role: m.role === "model" ? "assistant" : "user", content: m.parts[0].text })),
+          { role: "user", content: userMsg }
+        ];
+        const res = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+          body: JSON.stringify({ model: "gpt-4o-mini", messages, max_tokens: 400, temperature: 0.7 })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        reply = data?.choices?.[0]?.message?.content || "";
+      } else if (apiKey && provider === "gemini") {
+        const contents = [
+          ...chatHistory.slice(-8),
+          { role: "user", parts: [{ text: userMsg }] }
+        ];
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: buildSystemContext() }] },
+            contents,
+            generationConfig: { maxOutputTokens: 400, temperature: 0.7 }
+          })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      } else {
+        const messages = [
+          ...chatHistory.slice(-8).map(m => ({ role: m.role === "model" ? "assistant" : "user", content: m.parts[0].text })),
+          { role: "user", content: userMsg }
+        ];
+        const res = await fetch(PROXY_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ system: buildSystemContext(), messages })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        reply = data?.reply || "";
+      }
+
+      typingDiv.remove();
+      if (!reply) throw new Error("Empty reply");
+
+      chatHistory.push({ role: "user", parts: [{ text: userMsg }] });
+      chatHistory.push({ role: "model", parts: [{ text: reply }] });
+      setMood("happy", 2800);
+      addMsg(formatAiText(reply), "bot");
+    } catch (err) {
+      typingDiv.remove();
+      setMood("idle");
+      addMsg(`Couldn’t reach live AI right now (${escapeHtml(err.message)}). Check your connection and try again, Anju.`);
+    }
+  }
+
+  function setOpen(open) {
+    panel.classList.toggle("open", open);
+    fab.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      hideBubble();
+      if (!greetShown) {
+        greetShown = true;
+        setMood("happy", 3400);
+        addMsg("Woof — hi Anju! I’m <strong>Charlie</strong>, your study buddy. Ask me anything about your exam in English or German!");
+      }
+    }
+  }
+
+  updateKeyUI();
+  setTimeout(() => showBubble("Hi Anju! I’m Charlie — tap me anytime!"), 700);
 
   bubbleEl.addEventListener("click", e => {
     if (e.target === bubbleClose) return;
@@ -2940,298 +2954,20 @@ updateProgressUI();
     try { localStorage.setItem(KEY_STORAGE, val); } catch {}
     keyBar.classList.remove("open");
     updateKeyUI();
-    setMood("happy", 3200);
-    addMsg("Live AI connected! Now ask me anything like a real tutor — in English or German.");
+    setMood("happy", 2600);
+    addMsg("Saved your custom AI key on this device.");
   });
   keyClear.addEventListener("click", () => {
     try { localStorage.removeItem(KEY_STORAGE); } catch {}
     keyInput.value = "";
     keyBar.classList.remove("open");
     updateKeyUI();
-    addMsg("Switched back to smart offline mode.");
+    addMsg("Switched back to the default live AI proxy.");
   });
-
-  function buildSystemContext() {
-    const modList = MODULES.map(m => `${m.code} ${m.title} (${m.enTitle})`).join("; ");
-    const crossList = CROSS_TOPICS.map(c => c.title).join("; ");
-    return `You are Charlie, a warm, calm, affectionate little Chihuahua study buddy helping Anjala (whom you affectionately call Anju), a German nursing student (Pflegefachfrau trainee), prepare for her exam without feeling overwhelmed.
-Keep answers concise, friendly, structured with short bullets, and bilingual (simple German exam definitions/terms + plain English explanations).
-Her exam syllabus:
-- Core modules: ${modList}
-- Priority German topics she specifically asked for: Schlaganfall (Apoplex: ischämisch ~80%, hämorrhagisch ~20%, FAST, Schluckprüfung), Epilepsie (fokal vs generalisiert, nichts in den Mund/nicht festhalten, Status epilepticus > 5 min = 112), Demenz (Alzheimer, 6 A, Validation, Biografiearbeit, Demenz vs Delir).
-- Cross-module topics: ${crossList}
-- Practice case: Herr Jonas Ritter (54), lives alone on 3rd floor without elevator, IT part-time, Typ-2-Diabetes, Metformin irregularly, BG > 400 mg/dl, early diabetic polyneuropathy (numb feet), feels lectured (bevormundet). Covers PESR, PRFR, SMART, Information/Beratung/Schulung, Beauchamp & Childress ethics (Autonomie vs Fürsorge), Metformin side effects (GI, Laktatazidose), Dorothea Orem theory, § 203 StGB Schweigepflicht, § 630f BGB Dokumentationspflicht, DNQP Expertenstandards.`;
-  }
-
-  function escapeHtml(s) {
-    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  function formatAiText(text) {
-    return escapeHtml(text)
-      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/\*(.+?)\*/g, "<em>$1</em>")
-      .replace(/\n/g, "<br>");
-  }
-
-  const PROXY_URL = window.location.hostname.endsWith("vercel.app")
-    ? "/api/chat"
-    : "https://pflege-study.vercel.app/api/chat";
-
-  async function askLiveLLM(userMsg) {
-    const apiKey = getApiKey();
-    const provider = getProvider(apiKey);
-
-    const typingDiv = document.createElement("div");
-    typingDiv.className = "mochi-msg bot";
-    typingDiv.innerHTML = `<span class="charlie-typing"><span></span><span></span><span></span></span>`;
-    msgs.appendChild(typingDiv);
-    msgs.scrollTop = msgs.scrollHeight;
-
-    try {
-      let reply = "";
-      if (apiKey && provider === "openai") {
-        const messages = [
-          { role: "system", content: buildSystemContext() },
-          ...chatHistory.slice(-6).map(m => ({ role: m.role === "model" ? "assistant" : "user", content: m.parts[0].text })),
-          { role: "user", content: userMsg }
-        ];
-        const res = await fetch("https://api.openai.com/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${apiKey}`
-          },
-          body: JSON.stringify({
-            model: "gpt-4o-mini",
-            messages,
-            max_tokens: 360,
-            temperature: 0.65
-          })
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        reply = data?.choices?.[0]?.message?.content || "";
-      } else if (apiKey && provider === "gemini") {
-        const contents = [
-          ...chatHistory.slice(-6),
-          { role: "user", parts: [{ text: userMsg }] }
-        ];
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: buildSystemContext() }] },
-            contents,
-            generationConfig: { maxOutputTokens: 360, temperature: 0.65 }
-          })
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      } else {
-        // Automatic shared proxy (keeps API key secret on Vercel!)
-        const messages = [
-          ...chatHistory.slice(-6).map(m => ({ role: m.role === "model" ? "assistant" : "user", content: m.parts[0].text })),
-          { role: "user", content: userMsg }
-        ];
-        const res = await fetch(PROXY_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ system: buildSystemContext(), messages })
-        });
-        if (!res.ok) {
-          // Proxy not configured with key yet — fall back silently to offline search
-          typingDiv.remove();
-          return false;
-        }
-        const data = await res.json();
-        reply = data?.reply || "";
-      }
-
-      typingDiv.remove();
-      if (!reply) return false;
-
-      chatHistory.push({ role: "user", parts: [{ text: userMsg }] });
-      chatHistory.push({ role: "model", parts: [{ text: reply }] });
-      setMood("happy", 2600);
-      addMsg(formatAiText(reply), "bot");
-      return true;
-    } catch (err) {
-      typingDiv.remove();
-      addMsg(`<em>(Live AI hiccup: ${escapeHtml(err.message)} — answering from my offline guide instead!)</em>`);
-      return false;
-    }
-  }
-
-  function stripTags(html) {
-    return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-  }
-
-  function buildSearchIndex() {
-    const idx = [];
-    QUESTIONS.forEach(q => {
-      idx.push({
-        tab: "case",
-        label: `Open Question ${q.id}`,
-        title: `Herr Ritter ${q.id}: ${q.en}`,
-        haystack: (q.id + " " + q.de + " " + q.en + " " + q.hint + " " + stripTags(q.answerHTML)).toLowerCase(),
-        reply: `<strong>Question ${q.id}:</strong> ${q.en}<br><br>${stripTags(q.answerHTML).slice(0, 280)}${stripTags(q.answerHTML).length > 280 ? "…" : ""}`
-      });
-    });
-    MODULES.forEach(m => {
-      idx.push({
-        tab: "modules",
-        label: `Open ${m.code}`,
-        title: `${m.code} — ${m.title}`,
-        haystack: (m.code + " " + m.title + " " + m.enTitle + " " + m.anatomy + " " + m.terms.join(" ") + " " + m.nursing.join(" ") + " " + m.redflag).toLowerCase(),
-        reply: `<strong>${m.code} — ${m.title} (${m.enTitle})</strong><br>${m.anatomy}<br><em>Watch out:</em> ${stripTags(m.redflag)}`
-      });
-    });
-    CROSS_TOPICS.forEach(c => {
-      idx.push({
-        tab: "cross",
-        label: "Open Cross-Module",
-        title: c.title,
-        haystack: (c.title + " " + c.enTitle + " " + c.summary + " " + c.points.join(" ")).toLowerCase(),
-        reply: `<strong>${stripTags(c.title)} (${c.enTitle}):</strong><br>${stripTags(c.points.slice(0, 2).join(" · "))}`
-      });
-    });
-    FLASHCARDS.forEach(f => {
-      idx.push({
-        tab: "practice",
-        label: "Open Flashcards",
-        title: f.q,
-        haystack: (f.catLabel + " " + f.q + " " + f.a).toLowerCase(),
-        reply: `<strong>${f.q}</strong> (${f.catLabel})<br>${f.a.replace(/\n/g, "<br>")}`
-      });
-    });
-    return idx;
-  }
-
-  const STOP_WORDS = new Set(["what","is","are","the","a","an","for","to","of","in","on","at","and","or","how","why","can","you","me","about","tell","explain","define","mean","does","do","my","her","was","were","was","ist","der","die","das","ein","eine","und","oder","von","wie","was","zu","bei","mit"]);
-
-  function searchGuide(raw) {
-    const clean = raw.toLowerCase().replace(/[^\wäöüß0-9.\s-]/g, " ").trim();
-    if (!clean) return null;
-
-    // Direct question number lookup e.g. "1.4", "q 7", "question 8.1"
-    const numMatch = clean.match(/\b([1-8](?:\.[1-5])?)\b/);
-    if (numMatch) {
-      const qExact = QUESTIONS.find(q => q.id === numMatch[1]);
-      if (qExact) {
-        return {
-          tab: "case",
-          label: `Open Question ${qExact.id}`,
-          reply: `<strong>Frage ${qExact.id} — ${qExact.en}</strong><br>${stripTags(qExact.answerHTML).slice(0, 320)}${stripTags(qExact.answerHTML).length > 320 ? "…" : ""}`
-        };
-      }
-    }
-
-    const words = clean.split(/\s+/).filter(w => w.length >= 2 && !STOP_WORDS.has(w));
-    if (!words.length) return null;
-
-    const index = buildSearchIndex();
-    let best = null;
-    let bestScore = 0;
-
-    for (const item of index) {
-      let score = 0;
-      const titleLow = item.title.toLowerCase();
-      for (const w of words) {
-        if (titleLow.includes(w)) score += 4;
-        else if (item.haystack.includes(w)) score += 1;
-      }
-      if (score > bestScore) {
-        bestScore = score;
-        best = item;
-      }
-    }
-
-    return bestScore >= 2 ? best : null;
-  }
-
-  const breakPlayer = document.getElementById("break-player");
-  const breakFrame = document.getElementById("break-frame");
-  const breakClose = document.getElementById("break-close");
-  const openBreakBtn = document.getElementById("open-break-song");
-
-  function openBreakSong() {
-    breakFrame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/pkP8YkRGNIo?rel=0&playsinline=1" title="Break song for Anju" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-    breakPlayer.classList.add("open");
-  }
-
-  function closeBreakSong() {
-    breakPlayer.classList.remove("open");
-    breakFrame.innerHTML = "";
-  }
 
   if (openBreakBtn) openBreakBtn.addEventListener("click", openBreakSong);
   if (breakClose) breakClose.addEventListener("click", closeBreakSong);
 
-  function handlePreset(kind) {
-    if (kind === "motivate") {
-      setMood("happy", 4500);
-      addMsg(MOTIVATIONS[motIdx % MOTIVATIONS.length]);
-      motIdx++;
-    } else if (kind === "overwhelmed") {
-      setMood("idle");
-      addMsg("Pause for 10 seconds: breathe in (4), hold (2), breathe out (6). You do <strong>not</strong> need to finish the whole exam today. Just read one single box, then take a break.");
-    } else if (kind === "next") {
-      setMood("happy", 3000);
-      const step = getNextStep();
-      addMsg(step.text, "bot", step.tab, step.label);
-    } else if (kind === "timer") {
-      setMood("idle");
-      startTimer(300);
-      addMsg("Started a gentle <strong>5-minute focus timer</strong>. Pick one small card and just focus until it ends.");
-    } else if (kind === "break") {
-      setMood("happy", 3000);
-      openBreakSong();
-      addMsg("Opened your break song, Anju. Take a calm breather whenever you need — I’ll keep your place right here.");
-    }
-  }
-
-  function answerText(raw) {
-    const t = raw.toLowerCase();
-    if (/(stress|anx|scared|cry|panic|overwhelm|too much|cant|can't|hard|complicated|stuck)/.test(t)) {
-      setMood("idle");
-      addMsg("I hear you — it’s totally okay to feel overwhelmed. Shrink the goal: just <strong>one definition</strong> or <strong>one question</strong> right now. Want to try a 5-minute timer?");
-    } else if (/(tired|sleep|exhaust|burnout|bored|lazy|procrastin)/.test(t)) {
-      setMood("idle");
-      addMsg("If your brain is tired, staring at notes won’t help much. Drink a glass of water, stretch for 1 minute, then do either 3 easy flashcards or call it a night — rest helps memory stick!");
-    } else if (/(schlaganfall|apoplex|stroke|fast)/.test(t)) {
-      setMood("happy", 2500);
-      addMsg("<strong>Schlaganfall (Apoplex):</strong> Plötzlich auftretende Durchblutungsstörung im Gehirn (ischämisch ~80 % = Verschluss, hämorrhagisch ~20 % = Blutung). Erkennen mit <strong>FAST</strong> (Face, Arms, Speech, Time). „Time is Brain!“ — Schluckprüfung vor Essen/Trinken!", "bot", "modules", "Jump to Schlaganfall");
-    } else if (/(epilep|anfall|seizure|krampf|status)/.test(t)) {
-      setMood("happy", 2500);
-      addMsg("<strong>Epilepsie:</strong> Chronische ZNS-Erkrankung mit wiederholten Anfällen durch unkontrollierte elektrische Entladungen im Gehirn. Merksatz: Kopf polstern, Dauer stoppen, <strong>nie festhalten / nichts in den Mund</strong>. &gt; 5 Min = Status epilepticus (112!).", "bot", "modules", "Jump to Epilepsie");
-    } else if (/(demenz|dementia|alzheimer|validation|delir)/.test(t)) {
-      setMood("happy", 2500);
-      addMsg("<strong>Demenz:</strong> Chronischer, meist fortschreitender Verlust geistiger Fähigkeiten (Gedächtnis, Orientierung, Sprache, Denken). Wichtig: <strong>Validation</strong> (Gefühle anerkennen, nicht streiten). Plötzliche Verwirrtheit = <strong>Delir</strong>!", "bot", "modules", "Jump to Demenz");
-    } else if (/(tip|hack|verb|operator|begründ|nenn)/.test(t)) {
-      setMood("happy", 2500);
-      addMsg(TIPS[Math.floor(Math.random() * TIPS.length)]);
-    } else if (/(hi|hello|hey|hallo|charlie|mochi)/.test(t)) {
-      setMood("happy", 3000);
-      addMsg(`Woof — hey! ${getProgressLine()} Ask me anything from the guide — like <em>Schlaganfall</em>, <em>Question 1.4</em>, <em>Metformin</em>, <em>§ 203</em>, or <em>Dekubitus</em>.`);
-    } else if (/(progress|how am i|score|done)/.test(t)) {
-      setMood("happy", 3500);
-      addMsg(getProgressLine());
-    } else {
-      const hit = searchGuide(raw);
-      if (hit) {
-        setMood("happy", 2500);
-        addMsg(hit.reply, "bot", hit.tab, hit.label);
-      } else {
-        setMood("idle");
-        addMsg(MOTIVATIONS[motIdx % MOTIVATIONS.length] + " Try asking a specific topic (like <em>Schlaganfall</em>, <em>Demenz</em>, <em>Metformin</em>, <em>PESR</em>, <em>1.4</em>, or <em>Schweigepflicht</em>)!");
-        motIdx++;
-      }
-    }
-  }
-
-  // Cheer gently whenever she marks something complete!
   document.addEventListener("change", e => {
     if (e.target && e.target.checked && (e.target.classList.contains("q-done-check") || e.target.classList.contains("m-done-check") || e.target.classList.contains("c-done-check"))) {
       setMood("happy", 3500);
@@ -3240,25 +2976,27 @@ Her exam syllabus:
 
   fab.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
   closeBtn.addEventListener("click", () => setOpen(false));
-  timerStop.addEventListener("click", () => {
-    if (timerId) clearInterval(timerId);
-    timerId = null;
-    timerBar.classList.remove("active");
-    addMsg("Timer stopped — no pressure at all.");
-  });
 
   document.querySelectorAll("[data-mochi]").forEach(btn => {
-    btn.addEventListener("click", () => handlePreset(btn.dataset.mochi));
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.mochi;
+      if (kind === "motivate") {
+        askLiveLLM("Give Anju a short, fresh, warm, genuine motivational boost (2–3 sentences) based on her current progress.", "Motivate me");
+      } else if (kind === "left") {
+        askLiveLLM("Tell Anju clearly and briefly what she still has left to study based on her live progress above, and suggest the easiest single next thing to start with.", "What's left?");
+      } else if (kind === "break") {
+        setMood("happy", 2500);
+        openBreakSong();
+      }
+    });
   });
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const val = input.value.trim();
     if (!val) return;
-    addMsg(escapeHtml(val), "user");
     input.value = "";
-    const usedLive = await askLiveLLM(val);
-    if (!usedLive) setTimeout(() => answerText(val), 180);
+    await askLiveLLM(val);
   });
 })();
 </script>
