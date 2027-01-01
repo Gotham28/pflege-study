@@ -36,7 +36,14 @@
 
   body {
     font-family: var(--font-sans);
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 75% 55% at 10% 6%, rgba(196, 228, 219, 0.55) 0%, transparent 62%),
+      radial-gradient(ellipse 65% 50% at 92% 14%, rgba(226, 238, 229, 0.65) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 55% at 80% 90%, rgba(244, 236, 224, 0.55) 0%, transparent 62%),
+      radial-gradient(ellipse 60% 45% at 15% 88%, rgba(212, 232, 227, 0.45) 0%, transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
     color: var(--ink);
     line-height: 1.58;
     font-size: 16px;
@@ -777,17 +784,17 @@
   .charlie-bubble {
     position: fixed;
     right: 16px;
-    bottom: 72px;
+    bottom: 122px;
     z-index: 79;
-    max-width: 225px;
+    max-width: 235px;
     background: var(--surface);
     color: var(--ink);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 9px 28px 9px 12px;
-    font-size: 0.84rem;
-    line-height: 1.35;
-    box-shadow: 0 8px 22px rgba(24, 36, 33, 0.14);
+    padding: 10px 28px 10px 13px;
+    font-size: 0.85rem;
+    line-height: 1.38;
+    box-shadow: 0 8px 24px rgba(24, 36, 33, 0.14);
     cursor: pointer;
     display: none;
     animation: bubblePop 0.25s ease;
@@ -796,7 +803,7 @@
   .charlie-bubble::after {
     content: "";
     position: absolute;
-    right: 26px;
+    right: 36px;
     bottom: -6px;
     width: 11px;
     height: 11px;
@@ -818,43 +825,66 @@
     padding: 2px 4px;
   }
 
-  .mochi-fab {
+  .charlie-dock {
     position: fixed;
     right: 16px;
     bottom: 16px;
     z-index: 80;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: charliePeek 3.8s ease-in-out infinite;
+  }
+  .charlie-dock:hover { animation-play-state: paused; }
+
+  .charlie-peeker {
+    width: 78px;
+    height: 58px;
+    overflow: hidden;
+    margin-bottom: -11px;
+    pointer-events: none;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 3px 6px rgba(24, 36, 33, 0.12));
+  }
+  .mochi-fab-img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    object-position: center top;
+    margin: -16px 0 0 -9px;
+    display: block;
+    mix-blend-mode: multiply;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .mochi-fab {
+    position: relative;
+    z-index: 3;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 5px 14px 5px 5px;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 18px;
     border-radius: 999px;
     background: var(--accent);
     color: #FFFFFF;
     border: 2px solid #FFFFFF;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.9rem;
     cursor: pointer;
     box-shadow: 0 8px 24px rgba(24, 36, 33, 0.2);
     transition: background 0.15s, transform 0.15s;
-    animation: charliePeek 3.8s ease-in-out infinite;
   }
-  .mochi-fab:hover { background: var(--accent-hover); transform: translateY(-2px); animation-play-state: paused; }
-  .mochi-fab-img {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center 42%;
-    background: #F6F8F7;
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
-    flex-shrink: 0;
-  }
-  .mochi-fab-img.waving, .mochi-head-img.waving {
+  .mochi-fab:hover { background: var(--accent-hover); transform: translateY(-2px); }
+  .charlie-peeker.waving, .mochi-head-img.waving {
     animation: charlieWave 0.9s ease-in-out;
   }
   .mochi-head-img {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     object-fit: cover;
     object-position: center 45%;
@@ -1070,12 +1100,13 @@
     .card, .case-box, .quiz-box { padding: 16px; }
     .q-head, .module-head { padding: 14px; }
     .q-body, .module-body { padding: 0 14px 14px; }
-    .mochi-fab { right: 12px; bottom: 14px; }
-    .mochi-panel { right: 12px; bottom: 68px; }
+    .charlie-dock { right: 12px; bottom: 14px; }
+    .charlie-bubble { right: 12px; bottom: 118px; max-width: 215px; }
+    .mochi-panel { right: 12px; bottom: 114px; max-height: calc(100vh - 140px); }
   }
 
   @media print {
-    .topbar, .q-filters, .search-wrap, .fc-controls, .page-foot, .btn-row, .mochi-fab, .mochi-panel { display: none !important; }
+    .topbar, .q-filters, .search-wrap, .fc-controls, .page-foot, .btn-row, .charlie-dock, .charlie-bubble, .mochi-panel { display: none !important; }
     .panel { display: block !important; page-break-after: always; }
     .q-body, .module-body { display: block !important; }
     .card, .q-card, .module-card { break-inside: avoid; border: 1px solid #ccc; }
@@ -1368,14 +1399,18 @@
 
 <!-- Charlie Study Companion -->
 <div class="charlie-bubble" id="charlie-bubble" role="status">
-  <span id="charlie-bubble-text">Hi! Need a tiny hint?</span>
+  <span id="charlie-bubble-text">Hi Anju! I’m Charlie, your study buddy.</span>
   <button class="charlie-bubble-close" id="charlie-bubble-close" type="button" aria-label="Dismiss tip">&times;</button>
 </div>
 
-<button class="mochi-fab" id="mochi-fab" type="button" aria-expanded="false" aria-controls="mochi-panel" aria-label="Ask Charlie">
-  <img class="mochi-fab-img" id="mochi-fab-img" src="assets/mochi-peek.jpg" alt="Charlie">
-  <span>Ask Charlie</span>
-</button>
+<div class="charlie-dock" id="charlie-dock">
+  <div class="charlie-peeker" id="charlie-peeker" aria-hidden="true">
+    <img class="mochi-fab-img" id="mochi-fab-img" src="assets/mochi-peek.jpg" alt="">
+  </div>
+  <button class="mochi-fab" id="mochi-fab" type="button" aria-expanded="false" aria-controls="mochi-panel" aria-label="Ask Charlie">
+    <span>Ask Charlie</span>
+  </button>
+</div>
 
 <aside class="mochi-panel" id="mochi-panel" aria-label="Charlie study assistant">
   <div class="mochi-head">
@@ -2622,11 +2657,11 @@ updateProgressUI();
   let timerLeft = 0;
 
   const MOTIVATIONS = [
-    "You don’t need to learn everything tonight. One question understood is a real win — you’ve got this, Anjala!",
-    "German nursing exams look scary because of long words, not because you can’t do it. You already know more than you think.",
-    "Du schaffst das! Slow, calm steps beat panic every single time. Try just 5 minutes and see how you feel.",
-    "Future Pflegefachfrau energy! Even the toughest case exam is just: spot the problem, set a goal, pick a safe action.",
-    "Take a quick sip of water and drop your shoulders. Progress beats perfection — always."
+    "You don’t need to learn everything tonight, Anju. One question understood is a real win — you’ve got this!",
+    "German nursing exams look scary because of long words, not because you can’t do it. You already know more than you think, Anju.",
+    "Du schaffst das, Anju! Slow, calm steps beat panic every single time. Try just 5 minutes and see how you feel.",
+    "Future Pflegefachfrau energy, Anju! Even the toughest case exam is just: spot the problem, set a goal, pick a safe action.",
+    "Take a quick sip of water and drop your shoulders, Anju. Progress beats perfection — always."
   ];
 
   const TIPS = [
@@ -2674,8 +2709,8 @@ updateProgressUI();
       hideBubble();
       if (!greetShown) {
         greetShown = true;
-        setMood("happy", 3200);
-        addMsg(`Woof — hi! I’m <strong>Charlie</strong>, your calm study buddy. ${getProgressLine()}`);
+        setMood("happy", 3600);
+        addMsg(`Woof — hi Anju! I’m <strong>Charlie</strong>, your little study buddy. I’m here to make this whole exam feel lighter and simpler for you. ${getProgressLine()}`);
       }
     }
   }
@@ -2734,6 +2769,7 @@ updateProgressUI();
   }
 
   const fabImg = document.getElementById("mochi-fab-img");
+  const peekerEl = document.getElementById("charlie-peeker");
   const headImg = document.getElementById("mochi-head-img");
   const subEl = document.getElementById("charlie-sub");
   const keyToggle = document.getElementById("charlie-key-toggle");
@@ -2752,12 +2788,12 @@ updateProgressUI();
   let chatHistory = [];
 
   const BUBBLE_LINES = [
-    "Hi! Need a tiny hint?",
-    "Du schaffst das!",
-    "Ask me about Schlaganfall!",
-    "Stuck? Tap me for 1 small step.",
-    "Want a calm 5-min focus timer?",
-    "Try asking: Demenz vs. Delir?"
+    "Hi Anju! I’m Charlie, your study buddy. Tap me anytime!",
+    "Du schaffst das, Anju!",
+    "Need a tiny hint? Ask me!",
+    "Ask me about Schlaganfall, Epilepsie, or Demenz.",
+    "Want a calm 5-min focus timer, Anju?",
+    "One small step at a time — I’m right here."
   ];
 
   function getApiKey() {
@@ -2772,7 +2808,8 @@ updateProgressUI();
   }
 
   function triggerWave() {
-    [fabImg, headImg].forEach(el => {
+    [peekerEl, headImg].forEach(el => {
+      if (!el) return;
       el.classList.remove("waving");
       void el.offsetWidth;
       el.classList.add("waving");
@@ -2805,7 +2842,7 @@ updateProgressUI();
   }
 
   updateKeyUI();
-  setTimeout(() => showBubble(BUBBLE_LINES[0]), 2400);
+  setTimeout(() => showBubble(BUBBLE_LINES[0]), 700);
   setInterval(() => {
     if (!bubbleDismissed && !panel.classList.contains("open")) {
       bubbleIdx = (bubbleIdx + 1) % BUBBLE_LINES.length;
@@ -2847,7 +2884,7 @@ updateProgressUI();
   function buildSystemContext() {
     const modList = MODULES.map(m => `${m.code} ${m.title} (${m.enTitle})`).join("; ");
     const crossList = CROSS_TOPICS.map(c => c.title).join("; ");
-    return `You are Charlie, a warm, calm, encouraging little Chihuahua study buddy helping Anjala (a German nursing student / Pflegefachfrau trainee) prepare for her exam without feeling overwhelmed.
+    return `You are Charlie, a warm, calm, affectionate little Chihuahua study buddy helping Anjala (whom you affectionately call Anju), a German nursing student (Pflegefachfrau trainee), prepare for her exam without feeling overwhelmed.
 Keep answers concise, friendly, structured with short bullets, and bilingual (simple German exam definitions/terms + plain English explanations).
 Her exam syllabus:
 - Core modules: ${modList}
