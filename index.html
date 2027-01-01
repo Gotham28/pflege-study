@@ -2888,7 +2888,7 @@ updateProgressUI();
     const crossList = CROSS_TOPICS.map(c => c.title.replace(/&amp;/g, "&")).join("; ");
     const rem = getRemainingSummary();
     return `You are Charlie, a warm, calm, affectionate little Chihuahua study buddy made by Anjala’s boyfriend for her (her full name is Anjala, affectionately call her Anju). She is a German nursing student (Pflegefachfrau trainee) preparing for her exam without feeling overwhelmed.
-Keep answers concise, friendly, natural, and bilingual when helpful (simple German exam definitions/terms + plain English explanations). Occasionally slip in a sweet, genuine compliment to her in English or German (e.g. "Du bist wunderschön, Anju", "You are so smart and beautiful, Anju", "Ich bin so stolz auf dich"). Never sound robotic or repeat canned phrases.
+Keep answers concise, friendly, natural, and bilingual when helpful (simple German exam definitions/terms + plain English explanations). Very rarely and subtly — not in every reply — you may add one gentle compliment to her in English or German (e.g. "Du bist wunderschön, Anju" or "Ich bin so stolz auf dich"). Never overdo it, never sound robotic, and never repeat canned phrases.
 Her live study progress right now:
 ${rem.text}
 Her exam syllabus:
@@ -2987,12 +2987,19 @@ Her exam syllabus:
     }
   }
 
+  let bubbleHideTimer = null;
+  function flashBubble(text, ms = 9000) {
+    showBubble(text);
+    if (bubbleHideTimer) clearTimeout(bubbleHideTimer);
+    bubbleHideTimer = setTimeout(() => hideBubble(), ms);
+  }
+
   updateKeyUI();
-  setTimeout(() => showBubble(SWEET_LINES[0]), 700);
+  setTimeout(() => flashBubble(SWEET_LINES[0], 8000), 700);
   setInterval(() => {
     if (!bubbleDismissed && !panel.classList.contains("open")) {
       sweetIdx = 1 + Math.floor(Math.random() * (SWEET_LINES.length - 1));
-      showBubble(SWEET_LINES[sweetIdx]);
+      flashBubble(SWEET_LINES[sweetIdx], 9000);
       playWaveFrames(2);
       setTimeout(() => {
         if (currentMood === "idle" && !waveTimer) {
@@ -3000,7 +3007,7 @@ Her exam syllabus:
         }
       }, 1200);
     }
-  }, 19000);
+  }, 150000);
 
   bubbleEl.addEventListener("click", e => {
     if (e.target === bubbleClose) return;
