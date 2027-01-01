@@ -753,24 +753,44 @@
   /* Mochi Study Companion */
   .mochi-fab {
     position: fixed;
-    right: 18px;
-    bottom: 18px;
+    right: 16px;
+    bottom: 16px;
     z-index: 80;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 15px 9px 10px;
+    padding: 5px 14px 5px 5px;
     border-radius: 999px;
     background: var(--accent);
     color: #FFFFFF;
-    border: 1px solid #16524B;
+    border: 2px solid #FFFFFF;
     font-weight: 600;
     font-size: 0.9rem;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(24, 36, 33, 0.16);
+    box-shadow: 0 8px 24px rgba(24, 36, 33, 0.2);
     transition: background 0.15s, transform 0.15s;
   }
-  .mochi-fab:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .mochi-fab:hover { background: var(--accent-hover); transform: translateY(-2px); }
+  .mochi-fab-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 42%;
+    background: #F6F8F7;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    flex-shrink: 0;
+  }
+  .mochi-head-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 45%;
+    background: #F6F8F7;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+  }
 
   .mochi-panel {
     position: fixed;
@@ -1222,28 +1242,17 @@
 
 <!-- Mochi Study Companion -->
 <button class="mochi-fab" id="mochi-fab" type="button" aria-expanded="false" aria-controls="mochi-panel" aria-label="Ask Mochi">
-  <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-    <circle cx="16" cy="17" r="12" fill="#FFFFFF"/>
-    <circle cx="11.5" cy="16" r="1.7" fill="#182421"/>
-    <circle cx="20.5" cy="16" r="1.7" fill="#182421"/>
-    <path d="M13 20.5 Q16 22.8 19 20.5" fill="none" stroke="#182421" stroke-width="1.6" stroke-linecap="round"/>
-  </svg>
+  <img class="mochi-fab-img" id="mochi-fab-img" src="assets/mochi-peek.jpg" alt="Mochi">
   <span>Ask Mochi</span>
 </button>
 
 <aside class="mochi-panel" id="mochi-panel" aria-label="Mochi study assistant">
   <div class="mochi-head">
     <div class="mochi-id">
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="14" fill="#1F6E64"/>
-        <circle cx="16" cy="17" r="10.5" fill="#FFFFFF"/>
-        <circle cx="12.2" cy="16" r="1.5" fill="#182421"/>
-        <circle cx="19.8" cy="16" r="1.5" fill="#182421"/>
-        <path d="M13.5 19.8 Q16 21.8 18.5 19.8" fill="none" stroke="#182421" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
+      <img class="mochi-head-img" id="mochi-head-img" src="assets/mochi-idle.jpg" alt="Mochi">
       <div>
         <div class="mochi-title">Mochi</div>
-        <div class="mochi-sub">Calm study buddy · works offline</div>
+        <div class="mochi-sub">Ask about any topic · works offline</div>
       </div>
     </div>
     <button class="mochi-close" id="mochi-close" type="button" aria-label="Close Mochi">&times;</button>
@@ -2578,16 +2587,125 @@ updateProgressUI();
     timerId = setInterval(tick, 1000);
   }
 
+  const fabImg = document.getElementById("mochi-fab-img");
+  const headImg = document.getElementById("mochi-head-img");
+  let moodTimer = null;
+
+  function setMood(mood, revertMs = 0) {
+    if (moodTimer) { clearTimeout(moodTimer); moodTimer = null; }
+    if (mood === "happy") {
+      headImg.src = "assets/mochi-happy.jpg";
+      fabImg.src = "assets/mochi-happy.jpg";
+    } else if (mood === "idle") {
+      headImg.src = "assets/mochi-idle.jpg";
+      fabImg.src = "assets/mochi-peek.jpg";
+    }
+    if (revertMs > 0) {
+      moodTimer = setTimeout(() => setMood("idle"), revertMs);
+    }
+  }
+
+  function stripTags(html) {
+    return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function buildSearchIndex() {
+    const idx = [];
+    QUESTIONS.forEach(q => {
+      idx.push({
+        tab: "case",
+        label: `Open Question ${q.id}`,
+        title: `Herr Ritter ${q.id}: ${q.en}`,
+        haystack: (q.id + " " + q.de + " " + q.en + " " + q.hint + " " + stripTags(q.answerHTML)).toLowerCase(),
+        reply: `<strong>Question ${q.id}:</strong> ${q.en}<br><br>${stripTags(q.answerHTML).slice(0, 280)}${stripTags(q.answerHTML).length > 280 ? "…" : ""}`
+      });
+    });
+    MODULES.forEach(m => {
+      idx.push({
+        tab: "modules",
+        label: `Open ${m.code}`,
+        title: `${m.code} — ${m.title}`,
+        haystack: (m.code + " " + m.title + " " + m.enTitle + " " + m.anatomy + " " + m.terms.join(" ") + " " + m.nursing.join(" ") + " " + m.redflag).toLowerCase(),
+        reply: `<strong>${m.code} — ${m.title} (${m.enTitle})</strong><br>${m.anatomy}<br><em>Watch out:</em> ${stripTags(m.redflag)}`
+      });
+    });
+    CROSS_TOPICS.forEach(c => {
+      idx.push({
+        tab: "cross",
+        label: "Open Cross-Module",
+        title: c.title,
+        haystack: (c.title + " " + c.enTitle + " " + c.summary + " " + c.points.join(" ")).toLowerCase(),
+        reply: `<strong>${stripTags(c.title)} (${c.enTitle}):</strong><br>${stripTags(c.points.slice(0, 2).join(" · "))}`
+      });
+    });
+    FLASHCARDS.forEach(f => {
+      idx.push({
+        tab: "practice",
+        label: "Open Flashcards",
+        title: f.q,
+        haystack: (f.catLabel + " " + f.q + " " + f.a).toLowerCase(),
+        reply: `<strong>${f.q}</strong> (${f.catLabel})<br>${f.a.replace(/\n/g, "<br>")}`
+      });
+    });
+    return idx;
+  }
+
+  const STOP_WORDS = new Set(["what","is","are","the","a","an","for","to","of","in","on","at","and","or","how","why","can","you","me","about","tell","explain","define","mean","does","do","my","her","was","were","was","ist","der","die","das","ein","eine","und","oder","von","wie","was","zu","bei","mit"]);
+
+  function searchGuide(raw) {
+    const clean = raw.toLowerCase().replace(/[^\wäöüß0-9.\s-]/g, " ").trim();
+    if (!clean) return null;
+
+    // Direct question number lookup e.g. "1.4", "q 7", "question 8.1"
+    const numMatch = clean.match(/\b([1-8](?:\.[1-5])?)\b/);
+    if (numMatch) {
+      const qExact = QUESTIONS.find(q => q.id === numMatch[1]);
+      if (qExact) {
+        return {
+          tab: "case",
+          label: `Open Question ${qExact.id}`,
+          reply: `<strong>Frage ${qExact.id} — ${qExact.en}</strong><br>${stripTags(qExact.answerHTML).slice(0, 320)}${stripTags(qExact.answerHTML).length > 320 ? "…" : ""}`
+        };
+      }
+    }
+
+    const words = clean.split(/\s+/).filter(w => w.length >= 2 && !STOP_WORDS.has(w));
+    if (!words.length) return null;
+
+    const index = buildSearchIndex();
+    let best = null;
+    let bestScore = 0;
+
+    for (const item of index) {
+      let score = 0;
+      const titleLow = item.title.toLowerCase();
+      for (const w of words) {
+        if (titleLow.includes(w)) score += 4;
+        else if (item.haystack.includes(w)) score += 1;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = item;
+      }
+    }
+
+    return bestScore >= 2 ? best : null;
+  }
+
   function handlePreset(kind) {
     if (kind === "motivate") {
+      setMood("happy", 4500);
       addMsg(MOTIVATIONS[motIdx % MOTIVATIONS.length]);
       motIdx++;
     } else if (kind === "overwhelmed") {
+      setMood("idle");
       addMsg("Pause for 10 seconds: breathe in (4), hold (2), breathe out (6). You do <strong>not</strong> need to finish the whole exam today. Just read one single box, then take a break.");
     } else if (kind === "next") {
+      setMood("happy", 3000);
       const step = getNextStep();
       addMsg(step.text, "bot", step.tab, step.label);
     } else if (kind === "timer") {
+      setMood("idle");
       startTimer(300);
       addMsg("Started a gentle <strong>5-minute focus timer</strong>. Pick one small card and just focus until it ends.");
     }
@@ -2596,34 +2714,48 @@ updateProgressUI();
   function answerText(raw) {
     const t = raw.toLowerCase();
     if (/(stress|anx|scared|cry|panic|overwhelm|too much|cant|can't|hard|complicated|stuck)/.test(t)) {
+      setMood("idle");
       addMsg("I hear you — it’s totally okay to feel overwhelmed. Shrink the goal: just <strong>one definition</strong> or <strong>one question</strong> right now. Want to try a 5-minute timer?");
     } else if (/(tired|sleep|exhaust|burnout|bored|lazy|procrastin)/.test(t)) {
+      setMood("idle");
       addMsg("If your brain is tired, staring at notes won’t help much. Drink a glass of water, stretch for 1 minute, then do either 3 easy flashcards or call it a night — rest helps memory stick!");
     } else if (/(schlaganfall|apoplex|stroke|fast)/.test(t)) {
-      addMsg("<strong>Schlaganfall:</strong> Plötzlich auftretende Durchblutungsstörung im Gehirn (80 % Verschluss, 20 % Blutung). Denk an <strong>FAST</strong> &amp; Schluckprüfung vor Essen/Trinken!", "bot", "modules", "Jump to Schlaganfall");
+      setMood("happy", 2500);
+      addMsg("<strong>Schlaganfall (Apoplex):</strong> Plötzlich auftretende Durchblutungsstörung im Gehirn (ischämisch ~80 % = Verschluss, hämorrhagisch ~20 % = Blutung). Erkennen mit <strong>FAST</strong> (Face, Arms, Speech, Time). „Time is Brain!“ — Schluckprüfung vor Essen/Trinken!", "bot", "modules", "Jump to Schlaganfall");
     } else if (/(epilep|anfall|seizure|krampf|status)/.test(t)) {
-      addMsg("<strong>Epilepsie:</strong> Chronische ZNS-Erkrankung mit wiederholten Anfällen. Merksatz: Kopf polstern, Dauer stoppen, <strong>nie festhalten / nichts in den Mund</strong>. &gt; 5 Min = Notruf 112!", "bot", "modules", "Jump to Epilepsie");
+      setMood("happy", 2500);
+      addMsg("<strong>Epilepsie:</strong> Chronische ZNS-Erkrankung mit wiederholten Anfällen durch unkontrollierte elektrische Entladungen im Gehirn. Merksatz: Kopf polstern, Dauer stoppen, <strong>nie festhalten / nichts in den Mund</strong>. &gt; 5 Min = Status epilepticus (112!).", "bot", "modules", "Jump to Epilepsie");
     } else if (/(demenz|dementia|alzheimer|validation|delir)/.test(t)) {
-      addMsg("<strong>Demenz:</strong> Chronisch fortschreitender Verlust geistiger Fähigkeiten. Wichtig: <strong>Validation</strong> (Gefühle ernst nehmen, nicht streiten). Plötzliche Verwirrtheit = <strong>Delir</strong>!", "bot", "modules", "Jump to Demenz");
-    } else if (/(diabetes|metformin|insulin|hypo|hyper|ritter|sugar|bz)/.test(t)) {
-      addMsg("Key reminder: <strong>Metformin®</strong> → Magen-Darm + selten Laktatazidose (Nieren!). <strong>Hypoglykämie</strong> (&lt; 60–70): wach = Zucker, bewusstlos = stabile Seitenlage + 112.", "bot", "case", "Open Herr Ritter Case");
-    } else if (/(pesr|prfr|smart|orem|krohwinkel|roper)/.test(t)) {
-      addMsg("<strong>PESR</strong> = current problem (don’t forget <em>R = Ressourcen</em>!). <strong>PRFR</strong> = future risk (no S!). And for Herr Ritter, <strong>Dorothea Orem</strong> (unterstützend-erzieherisch) is the easiest pick.", "bot", "case", "Go to Case Questions");
-    } else if (/(recht|law|203|630|schweigepflicht|doku|fem)/.test(t)) {
-      addMsg("Top 3 laws: <strong>§ 203 StGB</strong> Schweigepflicht · <strong>§ 630f BGB</strong> Dokumentationspflicht · <strong>§ 1831 BGB</strong> FEM (consent or judge required!).", "bot", "cross", "Open Cross-Module");
-    } else if (/(quiz|test|flash|card|practice)/.test(t)) {
-      addMsg("Active recall is the fastest way to remember German terms! Flip 5 flashcards and your brain will thank you.", "bot", "practice", "Open Flashcards & Quiz");
+      setMood("happy", 2500);
+      addMsg("<strong>Demenz:</strong> Chronischer, meist fortschreitender Verlust geistiger Fähigkeiten (Gedächtnis, Orientierung, Sprache, Denken). Wichtig: <strong>Validation</strong> (Gefühle anerkennen, nicht streiten). Plötzliche Verwirrtheit = <strong>Delir</strong>!", "bot", "modules", "Jump to Demenz");
     } else if (/(tip|hack|verb|operator|begründ|nenn)/.test(t)) {
+      setMood("happy", 2500);
       addMsg(TIPS[Math.floor(Math.random() * TIPS.length)]);
     } else if (/(hi|hello|hey|hallo|mochi)/.test(t)) {
-      addMsg(`Hey! ${getProgressLine()} Ask me for motivation, a tiny next step, or a quick keyword like <em>Schlaganfall</em>, <em>Demenz</em>, or <em>PESR</em>.`);
+      setMood("happy", 3000);
+      addMsg(`Hey! ${getProgressLine()} Ask me anything from the guide — like <em>Schlaganfall</em>, <em>Question 1.4</em>, <em>Metformin</em>, <em>§ 203</em>, or <em>Dekubitus</em>.`);
     } else if (/(progress|how am i|score|done)/.test(t)) {
+      setMood("happy", 3500);
       addMsg(getProgressLine());
     } else {
-      addMsg(MOTIVATIONS[motIdx % MOTIVATIONS.length] + " Try asking me about <em>Schlaganfall</em>, <em>Epilepsie</em>, <em>Demenz</em>, <em>Metformin</em>, or tap <strong>Next tiny step</strong> below!");
-      motIdx++;
+      const hit = searchGuide(raw);
+      if (hit) {
+        setMood("happy", 2500);
+        addMsg(hit.reply, "bot", hit.tab, hit.label);
+      } else {
+        setMood("idle");
+        addMsg(MOTIVATIONS[motIdx % MOTIVATIONS.length] + " Try asking a specific topic (like <em>Schlaganfall</em>, <em>Demenz</em>, <em>Metformin</em>, <em>PESR</em>, <em>1.4</em>, or <em>Schweigepflicht</em>)!");
+        motIdx++;
+      }
     }
   }
+
+  // Cheer gently whenever she marks something complete!
+  document.addEventListener("change", e => {
+    if (e.target && e.target.checked && (e.target.classList.contains("q-done-check") || e.target.classList.contains("m-done-check") || e.target.classList.contains("c-done-check"))) {
+      setMood("happy", 3500);
+    }
+  });
 
   fab.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
   closeBtn.addEventListener("click", () => setOpen(false));
