@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pflege Exam Companion — Calm Bilingual Study Guide</title>
+<style>
+  :root {
+    --bg: #F6F8F7;
+    --surface: #FFFFFF;
+    --surface-alt: #EDF2F0;
+    --ink: #182421;
+    --ink-muted: #526560;
+    --accent: #1F6E64;
+    --accent-hover: #17574F;
+    --accent-soft: #E1F0ED;
+    --warn: #8F5310;
+    --warn-soft: #FDF3E3;
+    --good: #1F6E4A;
+    --good-soft: #E2F3EA;
+    --bad: #9E2F2F;
+    --bad-soft: #FCECEC;
+    --border: #D6E0DC;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.58;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  button, input, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header & Tabs */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-sub {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .progress-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .progress-track {
+    width: 110px;
+    height: 8px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    padding: 9px 13px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn[aria-selected="true"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 72px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Headings & Intro */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+    line-height: 1.25;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .hero p {
+    color: var(--ink-muted);
+    max-width: 66ch;
+    margin-bottom: 16px;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--surface-alt); }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+
+  .btn-sm {
+    padding: 6px 11px;
+    font-size: 0.84rem;
+  }
+
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ink-muted);
+  }
+  .btn-ghost:hover {
+    background: var(--surface-alt);
+    color: var(--ink);
+  }
+
+  /* Stat strip */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .stat-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .stat-label {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  /* Generic Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .card h2 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+
+  .card h3 {
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+  }
+
+  .muted { color: var(--ink-muted); }
+
+  .steps-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .step-item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 12px;
+    background: var(--surface-alt);
+    border-radius: var(--radius-sm);
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  /* Case text highlighting */
+  .case-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .case-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .case-text {
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .case-text p + p { margin-top: 10px; }
+
+  .hl {
+    transition: background 0.2s, padding 0.2s;
+    border-radius: 4px;
+  }
+  .show-hl .hl-risk { background: #FDF0C8; padding: 1px 3px; }
+  .show-hl .hl-med { background: #DFF0EC; padding: 1px 3px; }
+  .show-hl .hl-psy { background: #EAE6F8; padding: 1px 3px; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+
+  /* Question Accordions */
+  .q-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+
+  .pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .q-card.done {
+    border-color: #9EC9B8;
+  }
+
+  .q-head {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 16px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .q-head:hover { background: #FAFBFB; }
+
+  .q-id {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 8px;
+  }
+
+  .q-card.done .q-id {
+    background: var(--good-soft);
+    color: var(--good);
+  }
+
+  .q-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+
+  .q-en {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .q-chevron {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .q-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--surface-alt);
+  }
+  .q-card.open .q-body { display: block; padding-top: 16px; }
+
+  .verb-tag {
+    display: inline-block;
+    background: var(--warn-soft);
+    color: var(--warn);
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .hint-box, .answer-box {
+    border-radius: var(--radius-sm);
+    padding: 13px 15px;
+    margin-top: 10px;
+  }
+
+  .hint-box {
+    background: var(--warn-soft);
+    border: 1px solid #EED9B3;
+    font-size: 0.92rem;
+  }
+
+  .answer-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-size: 0.94rem;
+  }
+
+  .answer-box ul, .answer-box ol {
+    margin: 6px 0 6px 18px;
+  }
+  .answer-box li { margin-bottom: 5px; }
+
+  .de-block {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 9px 12px;
+    margin: 8px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.92rem;
+  }
+
+  .en-note {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+
+  .q-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--surface-alt);
+  }
+
+  .check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  .check-label input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* Search input */
+  .search-wrap {
+    margin-bottom: 16px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: 0.95rem;
+  }
+  .search-input::placeholder { color: #7B8E89; }
+
+  /* Module Cards */
+  .module-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .module-card.done { border-color: #9EC9B8; }
+
+  .module-head {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 16px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .module-head:hover { background: #FAFBFB; }
+
+  .mod-code {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 8px;
+  }
+  .module-card.done .mod-code {
+    background: var(--good-soft);
+    color: var(--good);
+  }
+
+  .module-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--surface-alt);
+  }
+  .module-card.open .module-body { display: block; padding-top: 16px; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin: 10px 0;
+  }
+
+  .sub-box {
+    background: var(--surface-alt);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 0.92rem;
+  }
+  .sub-box h4 {
+    font-size: 0.88rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .sub-box ul { margin-left: 16px; }
+  .sub-box li { margin-bottom: 4px; }
+
+  .redflag-box {
+    background: var(--bad-soft);
+    border: 1px solid #EFCACA;
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+  .redflag-box strong { color: var(--bad); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 10px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Flashcards */
+  .fc-stage {
+    perspective: 1000px;
+    margin: 14px 0;
+  }
+
+  .fc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    min-height: 230px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.15s ease, border-color 0.15s;
+  }
+  .fc-card:hover { border-color: var(--accent); }
+  .fc-card.flipped { background: #F0F7F5; border-color: var(--accent); }
+
+  .fc-cat {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .fc-main {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    max-width: 540px;
+  }
+
+  .fc-sub {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    max-width: 520px;
+  }
+
+  .fc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  /* Quiz */
+  .quiz-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    margin-top: 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 0.94rem;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .quiz-option:hover:not(:disabled) {
+    background: var(--surface-alt);
+    border-color: var(--accent);
+  }
+  .quiz-option.correct {
+    background: var(--good-soft);
+    border-color: var(--good);
+    color: #134A31;
+    font-weight: 600;
+  }
+  .quiz-option.wrong {
+    background: var(--bad-soft);
+    border-color: var(--bad);
+    color: #6B1E1E;
+  }
+
+  .quiz-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+    font-size: 0.92rem;
+  }
+
+  /* Footer */
+  .page-foot {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 600px) {
+    .brand-row { align-items: flex-start; }
+    .hero { padding: 18px; }
+    .card, .case-box, .quiz-box { padding: 16px; }
+    .q-head, .module-head { padding: 14px; }
+    .q-body, .module-body { padding: 0 14px 14px; }
+  }
+
+  @media print {
+    .topbar, .q-filters, .search-wrap, .fc-controls, .page-foot, .btn-row { display: none !important; }
+    .panel { display: block !important; page-break-after: always; }
+    .q-body, .module-body { display: block !important; }
+    .card, .q-card, .module-card { break-inside: avoid; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-title">Pflege Exam Companion</span>
+        <span class="brand-sub">German terms + plain English</span>
+      </div>
+      <div class="progress-mini">
+        <span id="progress-label">0% ready</span>
+        <div class="progress-track" aria-label="Study progress">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Study sections">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="case">Herr Ritter Case (1.1–8.3)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="modules">8 Core Modules</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="cross">Cross-Module</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="practice">Flashcards &amp; Quiz</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- OVERVIEW TAB -->
+  <section id="tab-overview" class="panel active" role="tabpanel">
+    <div class="hero">
+      <h1>Your exam looks huge — here it is in calm, bite-sized pieces.</h1>
+      <p>Every German nursing case exam asks the same predictable patterns: spot the problem, set a SMART goal, pick a nursing action, explain why, and link it to law, ethics, or a theory. Everything from your Moodle email and the <em>Herr Jonas Ritter</em> practice sheet is translated and broken down right here.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" data-goto="case">Start with Herr Ritter case</button>
+        <button class="btn" data-goto="modules">Browse 8 modules</button>
+        <button class="btn" data-goto="practice">Practice flashcards</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-case">0 / 18</div>
+        <div class="stat-label">Practice exam questions understood</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-modules">0 / 8</div>
+        <div class="stat-label">Core modules reviewed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-cross">0 / 7</div>
+        <div class="stat-label">Cross-module topics reviewed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-cards">0 / 28</div>
+        <div class="stat-label">Flashcards marked "Got it"</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How to study without feeling overwhelmed</h2>
+      <p class="muted">You do not need to memorize whole textbooks. Do these four small steps one at a time:</p>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Read the Herr Ritter case with color highlights (10 min).</strong>
+            <div class="muted">See how one short story gives you almost every answer in the exam — medical facts, risks, and emotional clues.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Unlock the exam verbs (<em>Operatoren</em>).</strong>
+            <div class="muted">In German exams, <em>nennen</em> = just list, <em>beschreiben</em> = describe clearly, <em>erläutern/begründen</em> = explain <strong>why</strong>. Each question below tells you exactly what the grader expects.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Skim 2 core modules per day.</strong>
+            <div class="muted">Each card gives you only the high-yield anatomy, key German words in plain English, and red flags.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div>
+            <strong>Flip 10 flashcards &amp; take the quick quiz.</strong>
+            <div class="muted">Active recall locks in the German exam wording far faster than re-reading notes.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Quick decoder for German exam verbs (Operatoren)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>German verb</th>
+              <th>Plain English meaning</th>
+              <th>How much to write</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Nennen</strong></td><td>Name / list</td><td>Short bullet points, no long explanation needed.</td></tr>
+            <tr><td><strong>Beschreiben</strong></td><td>Describe</td><td>Clear full sentences explaining what happens step by step.</td></tr>
+            <tr><td><strong>Erläutern / Erklären</strong></td><td>Explain how &amp; why</td><td>Give the concept plus a reason or link to the patient.</td></tr>
+            <tr><td><strong>Begründen</strong></td><td>Justify</td><td>Say <strong>why</strong> your choice fits this exact patient (use facts from the text!).</td></tr>
+            <tr><td><strong>Vergleichen</strong></td><td>Compare</td><td>Show similarities &amp; differences side by side (a small table works great).</td></tr>
+            <tr><td><strong>Ableiten</strong></td><td>Derive from the case</td><td>Point to a clue in the patient story and turn it into a nursing problem/goal.</td></tr>
+            <tr><td><strong>Entwickeln</strong></td><td>Design a plan</td><td>Build a structured concept (e.g., 5 phases of counseling or 2 concrete strategies).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY TAB -->
+  <section id="tab-case" class="panel" role="tabpanel">
+    <div class="case-box show-hl" id="case-box">
+      <div class="case-header">
+        <div>
+          <h2 style="font-family: var(--font-serif); font-size: 1.3rem;">Fallbeispiel: Herr Jonas Ritter (54)</h2>
+          <span class="muted" style="font-size: 0.88rem;">From your practice exam sheet (pages 1–3)</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm" id="toggle-hl-btn">Hide clue highlights</button>
+          <button class="btn btn-sm" id="toggle-case-en-btn">Show English summary</button>
+        </div>
+      </div>
+
+      <div class="case-text">
+        <p>Herr Jonas Ritter, 54 Jahre alt, <span class="hl hl-psy">lebt allein in einer Wohnung im dritten Stock eines Altbaus ohne Aufzug</span>. Er arbeitet als IT-Techniker in Teilzeit. Aufgrund langjähriger ungesunder Ernährung, Bewegungsmangel und familiärer Vorbelastung wurde bei ihm vor vier Jahren ein <span class="hl hl-med">Typ-2-Diabetes mellitus</span> diagnostiziert.</p>
+        <p>Bisher hat er sich wenig mit der Erkrankung auseinandergesetzt. Er <span class="hl hl-risk">nimmt seine Tabletten (Metformin®) meist unregelmäßig ein, misst selten seinen Blutzucker und geht ungern zu Vorsorgeuntersuchungen</span>. Nach einem plötzlichen Schwächeanfall wurde Herr Ritter von seiner Schwester in die Notaufnahme gebracht. Dort wurden <span class="hl hl-risk">stark erhöhte Blutzuckerwerte festgestellt (über 400 mg/dl)</span>, ebenso eine <span class="hl hl-med">beginnende diabetische Polyneuropathie mit Taubheitsgefühl in beiden Füßen</span>.</p>
+        <p>Herr Ritter wird stationär aufgenommen, um den Blutzucker einzustellen und eine strukturelle Schulung zu beginnen. Die Pflegekraft beobachtet, dass Herr Ritter wenig motiviert wirkt und scherzhaft sagt: <span class="hl hl-psy">„Ich habe auch so gelebt, da werde ich jetzt nichts mehr groß ändern.“</span> Er äußert, dass er sich <span class="hl hl-psy">durch die ständigen Empfehlungen von Ärzten und Pflegekräften bevormundet fühle</span>.</p>
+        <p>Die Pflegekraft bemüht sich um ein vertrauensvolles Gespräch, in dem sie behutsam auf die Risiken unbehandelter Diabeteserkrankung eingeht. Herr Ritter ist überrascht, als er hört, dass <span class="hl hl-risk">unbehandelte Neuropathien zu Wunden oder sogar Amputationen führen können</span>. Er beginnt, nachdenklich zu werden. Gleichzeitig ist er aber auch <span class="hl hl-psy">verunsichert, ob er seinen Lebensstil noch nachhaltig ändern kann</span>.</p>
+      </div>
+
+      <div class="legend">
+        <span><i class="swatch" style="background:#FDF0C8"></i> Risk / danger clue</span>
+        <span><i class="swatch" style="background:#DFF0EC"></i> Medical diagnosis / symptom</span>
+        <span><i class="swatch" style="background:#EAE6F8"></i> Living situation / mindset clue</span>
+      </div>
+
+      <div id="case-en-summary" class="answer-box" style="display:none; margin-top: 14px;">
+        <strong>Plain English summary:</strong>
+        <ul>
+          <li>Jonas Ritter (54) lives <strong>alone on the 3rd floor with no elevator</strong> and works part-time in IT (sitting a lot).</li>
+          <li>Diagnosed with <strong>Type 2 diabetes</strong> 4 years ago (poor diet, low movement, family history).</li>
+          <li>Takes <strong>Metformin® irregularly</strong>, rarely checks blood sugar, avoids check-ups.</li>
+          <li>Emergency admission after sudden weakness: <strong>blood sugar &gt; 400 mg/dl</strong> + early <strong>diabetic polyneuropathy</strong> (numb feet!).</li>
+          <li>Feels lectured/patronized (<em>bevormundet</em>) and jokes he won’t change. After a respectful talk about wounds &amp; amputation risks, he starts thinking — but feels unsure if he can actually change.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-filters">
+      <button class="pill active" data-qfilter="all">All 18 questions</button>
+      <button class="pill" data-qfilter="todo">Not mastered yet</button>
+      <button class="pill" data-qfilter="done">Understood</button>
+      <button class="btn btn-sm btn-ghost" id="expand-all-q" style="margin-left:auto;">Expand all</button>
+    </div>
+
+    <div id="questions-list"></div>
+    <p class="muted" style="font-size:0.84rem; margin-top:8px;">Note: The original exam sheet skips from question 5.2 directly to 7 (there is no question 6 on the sheet). Exact original numbering is kept here.</p>
+  </section>
+
+  <!-- 8 CORE MODULES TAB -->
+  <section id="tab-modules" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>Your 8 Core Modules (Zentrale Module)</h2>
+      <p class="muted">Every module from your teacher’s Moodle email, distilled into high-yield anatomy, key German terms with English, nursing actions, and red flags.</p>
+    </div>
+    <div class="search-wrap">
+      <input type="search" class="search-input" id="module-search" placeholder="Search modules (e.g. Diabetes, Herz, Dekubitus, Kind, Schlaganfall)...">
+    </div>
+    <div id="modules-list"></div>
+  </section>
+
+  <!-- CROSS-MODULE TAB -->
+  <section id="tab-cross" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>Cross-Module Topics (Modulübergreifende Prüfungsinhalte)</h2>
+      <p class="muted">These 7 topics can show up inside <em>any</em> case study — just like ethics, law, nursing theories, and counseling appeared inside the Herr Ritter case.</p>
+    </div>
+    <div class="search-wrap">
+      <input type="search" class="search-input" id="cross-search" placeholder="Search cross-module topics (e.g. Orem, Schweigepflicht, Sturz, ABCDE)...">
+    </div>
+    <div id="cross-list"></div>
+  </section>
+
+  <!-- FLASHCARDS & QUIZ TAB -->
+  <section id="tab-practice" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>Active Recall: Bilingual Flashcards</h2>
+      <p class="muted">Tap the card to flip between the German exam concept and the plain-English answer. Your "Got it" progress saves automatically.</p>
+      <div class="q-filters" style="margin-top: 12px; margin-bottom: 6px;">
+        <button class="pill active" data-fcfilter="all">All</button>
+        <button class="pill" data-fcfilter="frameworks">Frameworks &amp; Herr Ritter</button>
+        <button class="pill" data-fcfilter="modules">8 Modules</button>
+        <button class="pill" data-fcfilter="cross">Cross-Module</button>
+        <button class="btn btn-sm btn-ghost" id="fc-shuffle" style="margin-left:auto;">Shuffle</button>
+      </div>
+
+      <div class="fc-stage">
+        <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Flip flashcard">
+          <div class="fc-cat" id="fc-cat">Category</div>
+          <div class="fc-main" id="fc-main">Loading...</div>
+          <div class="fc-sub" id="fc-sub">Tap to see the answer</div>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <span class="muted" id="fc-counter">Card 1 of 28</span>
+        <div class="btn-row">
+          <button class="btn btn-sm" id="fc-prev">Previous</button>
+          <button class="btn btn-sm" id="fc-learning">Still learning</button>
+          <button class="btn btn-sm btn-primary" id="fc-gotit">Got it</button>
+          <button class="btn btn-sm" id="fc-next">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 22px;">
+      <h2>Quick Exam Practice Quiz</h2>
+      <p class="muted" style="margin-bottom: 12px;">14 quick multiple-choice questions modeled directly on your exam syllabus and the Herr Ritter case.</p>
+      <div class="quiz-box" id="quiz-box"></div>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span>Progress saves automatically in this browser. Works completely offline.</span>
+    <div class="btn-row">
+      <button class="btn btn-sm" onclick="window.print()">Print study sheet</button>
+      <button class="btn btn-sm btn-ghost" id="reset-progress">Reset progress</button>
+    </div>
+  </footer>
+</main>
+
+<script>
+const STORAGE_KEY = "pflege_exam_companion_v1";
+
+const DEFAULT_STATE = {
+  doneQuestions: [],
+  doneModules: [],
+  doneCross: [],
+  gotCards: []
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_STATE };
+    const parsed = JSON.parse(raw);
+    return {
+      doneQuestions: Array.isArray(parsed.doneQuestions) ? parsed.doneQuestions : [],
+      doneModules: Array.isArray(parsed.doneModules) ? parsed.doneModules : [],
+      doneCross: Array.isArray(parsed.doneCross) ? parsed.doneCross : [],
+      gotCards: Array.isArray(parsed.gotCards) ? parsed.gotCards : []
+    };
+  } catch {
+    return { ...DEFAULT_STATE };
+  }
+}
+
+let state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  updateProgressUI();
+}
+
+/* ==================== DATA: HERR RITTER QUESTIONS (1.1 - 8.3) ==================== */
+const QUESTIONS = [
+  {
+    id: "1.1",
+    de: "Leiten Sie aus dem Fallbeispiel zwei relevante Pflegeprobleme/Pflegediagnosen ab und formulieren Sie diese nach dem PESR-Schema.",
+    en: "Derive 2 current nursing problems/diagnoses from the story and write them using the PESR structure.",
+    verb: "Ableiten & formulieren = pull clues from the text + follow the exact formula",
+    hint: "PESR stands for: P = Problem, E = Etiology/cause (Einflussfaktoren/Ursache), S = Symptoms/proof in the text (Symptome), R = Resources (Ressourcen = strengths the patient still has!).",
+    answerHTML: `
+      <p><strong>Formula reminder:</strong> <em>P</em> (what is wrong) + <em>E</em> (why it happens) + <em>S</em> (evidence from the story) + <em>R</em> (what helps).</p>
+      <div class="de-block">
+        <strong>Problem 1 — Unzureichende Selbstmanagement-/Therapietreue bei Diabetes Typ 2:</strong><br>
+        <strong>P:</strong> Beeinträchtigte Gesundheitsförderung / unregelmäßige Diabetes-Selbstkontrolle.<br>
+        <strong>E:</strong> Wenig Auseinandersetzung mit der Erkrankung, geringe Motivation, Gefühl der Bevormundung.<br>
+        <strong>S:</strong> Nimmt Metformin® unregelmäßig ein, misst selten Blutzucker, Blutzucker &gt; 400 mg/dl, Schwächeanfall.<br>
+        <strong>R:</strong> Ist geistig klar, wird nach dem Gespräch nachdenklich, hat unterstützende Schwester, ist noch arbeitsfähig.
+      </div>
+      <div class="de-block">
+        <strong>Problem 2 — Beginnnende diabetische Polyneuropathie:</strong><br>
+        <strong>P:</strong> Sensibilitätsstörung in beiden Füßen.<br>
+        <strong>E:</strong> Chronisch schlecht eingestellter Typ-2-Diabetes mellitus.<br>
+        <strong>S:</strong> Taubheitsgefühl in beiden Füßen bei Aufnahme festgestellt.<br>
+        <strong>R:</strong> Nimmt Warnungen jetzt ernst, ist mobil und kann noch selbst lernen, seine Füße täglich zu kontrollieren.
+      </div>
+      <div class="en-note">Plain English tip: Never forget the <strong>R</strong> (Resources) — German graders give easy points for naming strengths like his sister, clear thinking, or willingness to reflect!</div>
+    `
+  },
+  {
+    id: "1.2",
+    de: "Leiten Sie ein potentielles Pflegeproblem/Pflegediagnose ab und formulieren Sie es nach dem PRFR-Schema.",
+    en: "Derive 1 POTENTIAL (future risk) nursing problem using PRFR.",
+    verb: "Ableiten (potentiell) = it hasn’t happened yet, but could if nothing changes",
+    hint: "PRFR stands for: P = Potentielles Problem (risk), RF = Risikofaktoren (risk factors from the text), R = Ressourcen (strengths). There is NO 'S' because the problem hasn’t happened yet!",
+    answerHTML: `
+      <div class="de-block">
+        <strong>Potentielles Problem — Diabetisches Fußsyndrom / Wunden / Infektionsgefahr:</strong><br>
+        <strong>P:</strong> Risiko einer Hautschädigung / eines diabetischen Fußsyndroms (bis hin zu Amputation).<br>
+        <strong>RF:</strong> Taubheitsgefühl in beiden Füßen (Polyneuropathie), stark erhöhte Blutzuckerwerte (&gt; 400 mg/dl), unregelmäßige Kontrolle und Meidung von Vorsorgeuntersuchungen.<br>
+        <strong>R:</strong> Herr Ritter ist überrascht und nachdenklich über das Risiko, ist einsichtsfähig und kann mit Anleitung Fußkontrollen lernen.
+      </div>
+      <div class="en-note">Plain English tip: Another valid PRFR answer is <em>Sturzrisiko</em> (fall risk) because of numb feet + living on the 3rd floor without an elevator + weakness!</div>
+    `
+  },
+  {
+    id: "1.3",
+    de: "Begründen Sie, warum diese Pflegeprobleme/Pflegediagnosen für Ihre pflegerische Arbeit besonders relevant sind.",
+    en: "Explain WHY these problems matter so much for nursing care.",
+    verb: "Begründen = connect the problem to real consequences & nursing priorities",
+    hint: "Think about short-term danger (400+ mg/dl = acute crisis/coma risk), long-term danger (wounds, amputation, kidney/eye/heart damage), and safety/quality of life.",
+    answerHTML: `
+      <ul>
+        <li><strong>Akute Lebensgefahr / Komplikationen:</strong> Blutzucker über 400 mg/dl kann zu einer hyperglykämischen Entgleisung oder einem Koma führen.</li>
+        <li><strong>Vermeidung von Spätfolgen:</strong> Ohne gute Einstellung und Fußpflege drohen chronische Wunden, Infektionen, diabetisches Fußsyndrom und sogar Amputationen.</li>
+        <li><strong>Sturz- und Verletzungsgefahr:</strong> Durch das Taubheitsgefühl spürt Herr Ritter Druckstellen, Steinchen oder Verletzungen nicht — und wohnt im 3. Stock ohne Aufzug.</li>
+        <li><strong>Selbstständigkeit erhalten:</strong> Mit gezielter Beratung und Schulung kann er seine Berufstätigkeit und Lebensqualität langfristig sichern.</li>
+      </ul>
+      <div class="en-note">In short: Nursing steps in early to prevent life-threatening emergencies, irreversible organ/foot damage, and loss of independence.</div>
+    `
+  },
+  {
+    id: "1.4",
+    de: "Formulieren Sie drei Pflegeziele nach dem SMART-Prinzip für die oben genannten Pflegeprobleme/Pflegediagnosen.",
+    en: "Write 3 nursing goals using SMART.",
+    verb: "Formulieren (SMART) = Specific, Measurable, Attractive/Achievable, Realistic, Time-bound",
+    hint: "Every goal needs: WHO + WHAT measurable action + BY WHEN. Avoid vague words like 'feels better' or 'understands more'.",
+    answerHTML: `
+      <div class="de-block">
+        <strong>Ziel 1 (Blutzucker-Selbstkontrolle):</strong> Herr Ritter misst seinen Blutzucker bis zur Entlassung (innerhalb von 7 Tagen) selbstständig zweimal täglich mit seinem Gerät und dokumentiert die Werte korrekt im Tagebuch.
+      </div>
+      <div class="de-block">
+        <strong>Ziel 2 (Medikamenteneinnahme):</strong> Bis Tag 5 des stationären Aufenthalts benennt Herr Ritter die Einnahmezeiten sowie zwei typische Nebenwirkungen von Metformin® korrekt und nimmt seine Tabletten regelmäßig nach Plan ein.
+      </div>
+      <div class="de-block">
+        <strong>Ziel 3 (Fußschutz / Prävention):</strong> Bis zur Entlassung führt Herr Ritter die tägliche Fußinspektion (inkl. Spiegel für die Fußsohlen) selbstständig durch und nennt drei Warnzeichen für Druckstellen oder Verletzungen.
+      </div>
+      <div class="en-note">Quick check: Does every goal say <strong>who</strong> (Herr Ritter), <strong>what you can verify</strong> (measures 2x/day, names 2 side effects), and a <strong>deadline</strong> (by day 5 / discharge)? Yes!</div>
+    `
+  },
+  {
+    id: "1.5",
+    de: "Notieren Sie mögliche Maßnahmen, welche die Pflegefachkraft durchführt.",
+    en: "List concrete nursing actions the nurse carries out.",
+    verb: "Notieren = clear, practical bullet points matching the goals",
+    hint: "Group them logically: Monitoring (vital signs, BG), Medication, Foot care & prevention, Education/counseling, Discharge prep.",
+    answerHTML: `
+      <ul>
+        <li><strong>Vitalzeichen &amp; Blutzucker:</strong> Regelmäßige Blutzuckermessung nach ärztlicher Anordnung, BZ-Tagesprofil dokumentieren, auf Zeichen einer Hypo- oder Hyperglykämie achten.</li>
+        <li><strong>Medikamentengabe:</strong> Sichere Verabreichung von Metformin® (bzw. Insulin nach Anordnung), Kontrolle auf Nebenwirkungen (z. B. Magen-Darm-Beschwerden) und Aufklärung zur Einnahme.</li>
+        <li><strong>Fußpflege &amp; Prophylaxe:</strong> Tägliche Inspektion beider Füße (Rötung, Risse, Druckstellen), Beratung zu gut sitzendem Schuhwerk, nicht barfuß laufen, lauwarme Fußbäder, Nägel vorsichtig feilen statt schneiden.</li>
+        <li><strong>Beratung &amp; Motivation:</strong> Empathische Gesprächsführung auf Augenhöhe (ohne Bevormundung!), Einbindung von Ernährungs- und Diabetesberatung.</li>
+        <li><strong>Entlassungsplanung:</strong> Hausarzt/Diabetologen-Termin koordinieren, Podologie-Rezept anregen, Schwester (wenn Herr Ritter zustimmt) einbeziehen.</li>
+      </ul>
+    `
+  },
+  {
+    id: "2.1",
+    de: "Vergleichen Sie die Begriffe Information, Beratung und Schulung anhand von je zwei typischen Merkmalen.",
+    en: "Compare Information, Counseling (Beratung), and Training/Education (Schulung) with 2 traits each.",
+    verb: "Vergleichen = show how they differ clearly (a tiny table scores full points!)",
+    hint: "Information = short facts. Beratung = personal talk to find solutions together. Schulung = structured learning + practicing skills.",
+    answerHTML: `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Begriff</th>
+              <th>Merkmal 1</th>
+              <th>Merkmal 2</th>
+              <th>Example for Herr Ritter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Information</strong></td>
+              <td>Kurz, sachlich, meist einseitig (Fakten weitergeben).</td>
+              <td>Ziel: Wissen vermitteln, ohne direkt Verhalten zu ändern.</td>
+              <td>“Your blood sugar is 410 mg/dl; normal fasting is &lt; 100 mg/dl.”</td>
+            </tr>
+            <tr>
+              <td><strong>Beratung</strong></td>
+              <td>Dialog auf Augenhöhe, individuell &amp; ergebnisoffen.</td>
+              <td>Fördert eigene Entscheidungen &amp; Lösungsfindung (Ressourcenorientierung).</td>
+              <td>Exploring together how he can realistically fit meals/walks into his IT job.</td>
+            </tr>
+            <tr>
+              <td><strong>Schulung</strong></td>
+              <td>Geplant, strukturiert, oft mit Übungen &amp; Lernziel.</td>
+              <td>Ziel: Praktische Fähigkeiten sicher erlernen (Kontrolle durch Vor-/Nachmachen).</td>
+              <td>Step-by-step practice measuring blood sugar and inspecting his feet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `
+  },
+  {
+    id: "2.2",
+    de: "Entwickeln Sie ein systematisches Beratungskonzept für Herrn Ritter zur Förderung der Selbstpflege (z. B. Umgang mit Blutzuckermessung, Ernährung, Bewegung). Nutzen Sie dafür einen strukturierten Ablauf (z. B. die 5 Phasen der Beratung).",
+    en: "Build a structured counseling plan using the 5 phases of counseling.",
+    verb: "Entwickeln = step-by-step plan tailored specifically to Herr Ritter",
+    hint: "Use the classic 5 phases: 1. Einstieg/Beziehungsaufbau, 2. Problemanalyse/Bedarfsermittlung, 3. Zielformulierung, 4. Maßnahmen-/Lösungsplanung, 5. Abschluss & Evaluation.",
+    answerHTML: `
+      <ol>
+        <li><strong>Phase 1 — Einstieg &amp; Beziehungsaufbau:</strong> Ruhige Umgebung, Zeit nehmen, Wertschätzung zeigen. Direkt anerkennen, dass er sich bisher bevormundet fühlte, und klarstellen: <em>„Sie entscheiden selbst — ich unterstütze Sie dabei.“</em></li>
+        <li><strong>Phase 2 — Bedarfs- &amp; Situationsanalyse:</strong> Offene Fragen stellen: Was fällt Ihnen im Alltag (IT-Job, 3. Stock, allein lebend) am schwersten? Was wissen Sie schon über Diabetes?</li>
+        <li><strong>Phase 3 — Gemeinsame Zielformulierung:</strong> Kleine, realistische Schritte mit Herrn Ritter festlegen (z. B. zuerst regelmäßige BZ-Messung morgens/abends und kurze Spaziergänge nach der Arbeit statt sofort alles umkrempeln).</li>
+        <li><strong>Phase 4 — Maßnahmen &amp; Umsetzung:</strong> Konkrete Themen bearbeiten: richtige Blutzuckermessung üben, einfache Ernährungstipps (keine Verbotsliste!), Bewegung in den Alltag einbauen, tägliche Fußkontrolle, Erinnerungs-App für Metformin®.</li>
+        <li><strong>Phase 5 — Abschluss &amp; Evaluation:</strong> Zusammenfassen (<em>Teach-Back</em>: „Wie setzen Sie das zu Hause um?“), schriftliches Material mitgeben, Folgetermin / Kontakt zur ambulanten Diabetesberatung vereinbaren.</li>
+      </ol>
+      <div class="en-note">Remember: Because he feels lectured, <strong>autonomy &amp; small realistic steps</strong> are the key to getting full marks here.</div>
+    `
+  },
+  {
+    id: "3.1",
+    de: "Nennen Sie drei typische Spätfolgen einer schlecht eingestellten Diabeteserkrankung und erläutern Sie, warum eine gute Blutzuckereinstellung notwendig ist, um diese zu vermeiden.",
+    en: "Name 3 typical long-term complications of poorly controlled diabetes and explain why good blood sugar control prevents them.",
+    verb: "Nennen (3 complications) + Erläutern (explain the mechanism: vessel & nerve damage)",
+    hint: "Think micro- & macro-angiopathy + neuropathy: eyes (Retinopathie), kidneys (Nephropathie), nerves/feet (Neuropathie / diabetisches Fußsyndrom), heart/brain (Herzinfarkt / Schlaganfall).",
+    answerHTML: `
+      <ul>
+        <li><strong>Diabetische Polyneuropathie / Diabetisches Fußsyndrom:</strong> Nervenschäden → Taubheit → unbemerkte Wunden → Infektion → Amputationsgefahr.</li>
+        <li><strong>Diabetische Retinopathie:</strong> Schäden an den kleinen Blutgefäßen der Netzhaut → Sehverschlechterung bis hin zur Erblindung.</li>
+        <li><strong>Diabetische Nephropathie:</strong> Schäden an den Nierengefäßen → Niereninsuffizienz bis hin zur Dialysepflicht.</li>
+        <li><em>(Bonus)</em> <strong>Herz-Kreislauf-Erkrankungen:</strong> Verkalkung größerer Gefäße (Arteriosklerose) → erhöhtes Risiko für Herzinfarkt &amp; Schlaganfall.</li>
+      </ul>
+      <div class="de-block">
+        <strong>Warum gute Blutzuckereinstellung schützt:</strong> Dauerhaft erhöhter Blutzucker schädigt die Innenwände kleiner und großer Blutgefäße sowie die Nervenfasern. Eine stabile Einstellung (HbA1c im Zielbereich) verhindert oder verlangsamt diese Gefäß- und Nervenschäden erheblich.
+      </div>
+    `
+  },
+  {
+    id: "4.1",
+    de: "Nennen und erklären Sie die vier medizinethischen Prinzipien nach Beauchamp und Childress.",
+    en: "Name and explain the 4 principles of biomedical ethics (Beauchamp & Childress).",
+    verb: "Nennen & erklären = all 4 exact names + 1 clear sentence each",
+    hint: "Memorize the classic 4: Autonomie (Respect for autonomy), Fürsorge/Wohltun (Beneficence), Nicht-Schaden (Non-maleficence), Gerechtigkeit (Justice).",
+    answerHTML: `
+      <ul>
+        <li><strong>Autonomie (Selbstbestimmungsrecht):</strong> Der Patient darf selbst über Behandlung, Ablehnung und Lebensstil entscheiden — auch wenn die Entscheidung für uns unvernünftig wirkt (informierte Einwilligung).</li>
+        <li><strong>Fürsorge / Wohltun (Benefizienz):</strong> Pflegekräfte handeln zum Wohl des Patienten, schützen seine Gesundheit und fördern seine Lebensqualität.</li>
+        <li><strong>Nicht-Schaden (Non-Malefizienz):</strong> Alles unterlassen, was dem Patienten unnötig schadet — körperlich oder psychisch (z. B. kein Druck, keine Bevormundung, keine Fehler bei Medikamenten).</li>
+        <li><strong>Gerechtigkeit:</strong> Alle Patienten werden fair, gleichwertig und ohne Diskriminierung behandelt — Ressourcen, Zeit und Beratung stehen jedem gleichermaßen zu.</li>
+      </ul>
+    `
+  },
+  {
+    id: "4.2",
+    de: "Beschreiben Sie ein mögliches ethisches Dilemma aus Sicht der Pflegekraft im Umgang mit Herrn Ritters Ablehnung gegenüber Veränderungen.",
+    en: "Describe an ethical dilemma from the nurse’s perspective regarding his refusal to change.",
+    verb: "Beschreiben = show the clash between TWO valid ethical principles!",
+    hint: "An ethical dilemma always exists when two good principles pull in opposite directions — here: Autonomie vs. Fürsorge!",
+    answerHTML: `
+      <div class="de-block">
+        Die Pflegekraft steht im Konflikt zwischen <strong>Fürsorge (Wohltun)</strong> und <strong>Autonomie (Selbstbestimmung)</strong>:<br>
+        Einerseits weiß sie fachlich genau, dass sein hoher Blutzucker und die Neuropathie zu schweren Schäden bis hin zur Amputation führen können — sie möchte ihn schützen und zu Veränderungen motivieren.<br>
+        Andererseits ist Herr Ritter entscheidungsfähig und darf seinen Lebensstil selbst bestimmen. Wenn die Pflegekraft ihn zu stark drängt, verletzt sie seine Autonomie und verstärkt sein Gefühl der Bevormundung.
+      </div>
+    `
+  },
+  {
+    id: "4.3",
+    de: "Entwickeln Sie zwei pflegerische Strategien, wie Sie auf dieses ethische Dilemma lösungsorientiert reagieren können.",
+    en: "Develop 2 practical nursing strategies to resolve this ethical dilemma constructively.",
+    verb: "Entwickeln = 2 respectful, realistic actions",
+    hint: "Think about respectful communication without lecturing + involving him in tiny achievable steps + team/ethics reflection.",
+    answerHTML: `
+      <ul>
+        <li><strong>Strategie 1 — Partizipative Gesprächsführung (Shared Decision Making):</strong> Auf Augenhöhe informieren (Chancen &amp; Risiken ehrlich, aber ohne Angst zu machen), aktiv zuhören, Bedenken ernst nehmen und <em>ihn selbst</em> kleine machbare Ziele wählen lassen (respektiert Autonomie <strong>und</strong> Fürsorge).</li>
+        <li><strong>Strategie 2 — Interprofessionelle Abstimmung &amp; schrittweise Begleitung:</strong> Im Team (Pflege, Ärzte, Diabetesberatung) eine gemeinsame, nicht-bevormundende Strategie abstimmen. Keine Überforderung mit zehn Verboten auf einmal, sondern langfristige Begleitung mit offenen Rücksprachemöglichkeiten anbieten.</li>
+      </ul>
+    `
+  },
+  {
+    id: "4.4",
+    de: "Nennen Sie zwei Auswirkungen auf Herrn Ritters Alltag, wenn er keine Veränderungen an seinem Lebensstil vornimmt.",
+    en: "Name 2 daily-life impacts if he makes NO lifestyle changes.",
+    verb: "Nennen = link directly to HIS life (3rd floor, no elevator, IT job, living alone)",
+    hint: "Look back at the story: alone on the 3rd floor without an elevator, works part-time in IT, numb feet.",
+    answerHTML: `
+      <ul>
+        <li><strong>Eingeschränkte Mobilität &amp; Treppensteigen:</strong> Zunehmende Polyneuropathie, Schmerzen oder Fußwunden erschweren das tägliche Treppensteigen in den 3. Stock ohne Aufzug erheblich — im Extremfall Verlust der Wohnung oder Pflegebedürftigkeit.</li>
+        <li><strong>Berufliche &amp; soziale Einschränkungen:</strong> Wiederholte Krankenhausaufenthalte, Schwächeanfälle oder chronische Wunden gefährden seinen Teilzeitjob als IT-Techniker und führen zu sozialem Rückzug (da er allein lebt).</li>
+      </ul>
+    `
+  },
+  {
+    id: "5.1",
+    de: "Erläutern Sie mögliche Nebenwirkungen und Risiken im Zusammenhang mit der Einnahme von Metformin®.",
+    en: "Explain possible side effects and risks of Metformin®.",
+    verb: "Erläutern = name the common ones + the rare dangerous one (Laktatazidose!)",
+    hint: "Top exam classic: GI upset (common), Vitamin B12 deficiency (long term), and Lactic acidosis (rare but life-threatening — especially with kidney failure or contrast dye!).",
+    answerHTML: `
+      <ul>
+        <li><strong>Häufige Nebenwirkungen (Magen-Darm-Trakt):</strong> Übelkeit, Bauchschmerzen, Durchfall, Blähungen, metallischer Geschmack (besser verträglich bei Einnahme <em>mit oder nach dem Essen</em>).</li>
+        <li><strong>Seltenes, aber lebensgefährliches Risiko — Laktatazidose:</strong> Übersäuerung des Blutes durch Laktat. Erhöhtes Risiko bei stark eingeschränkter Nierenfunktion, schwerer Infektion/Austrocknung, Alkoholmissbrauch oder vor Röntgenkontrastmittel-Gabe (vorher pausieren nach Arztanordnung!).</li>
+        <li><strong>Langzeitrisiko:</strong> Vitamin-B12-Mangel (kann Müdigkeit und Nervenbeschwerden verstärken).</li>
+        <li><strong>Wichtiges Plus:</strong> Metformin® allein verursacht normalerweise <em>keine</em> schwere Hypoglykämie.</li>
+      </ul>
+    `
+  },
+  {
+    id: "5.2",
+    de: "Beschreiben Sie zwei konkrete pflegerische Maßnahmen, mit denen Sie Herrn Ritter bei der sicheren und regelmäßigen Einnahme seiner Antidiabetika (Metformin bzw. Insulin) unterstützen können.",
+    en: "Describe 2 concrete nursing measures to help him take his diabetes meds safely and regularly.",
+    verb: "Beschreiben = specific, practical aids he can actually use at home",
+    hint: "Think tools (Wochendosette, Smartphone reminder), timing with meals, and checking understanding (and if Insulin: injection technique & site rotation).",
+    answerHTML: `
+      <ul>
+        <li><strong>Maßnahme 1 — Alltagstaugliche Erinnerungshilfen &amp; Struktur:</strong> Gemeinsam eine passende Routine finden (z. B. Metformin® immer direkt zu den Mahlzeiten einnehmen, Nutzung einer <strong>Wochendosette</strong> oder Smartphone-Erinnerung — passend zu seinem IT-Alltag).</li>
+        <li><strong>Maßnahme 2 — Verständliche Schulung &amp; Kontrolle:</strong> Klare Erklärung zu Wirkung, Einnahmezeitpunkt, was bei Durchfall/Erbrechen oder geplantem Kontrastmittel zu tun ist, sowie ein <strong>Medikationsplan</strong>. Falls Insulin hinzukommt: Spritztechnik, Kanülenwechsel und Wechsel der Spritzstellen praktisch üben (<em>Vor- und Nachmachen</em>).</li>
+      </ul>
+    `
+  },
+  {
+    id: "7",
+    de: "Wählen Sie eine geeignete Pflegetheorie (z. B. Dorothea Orem, Monika Krohwinkel oder Roper-Logan-Tierney) und begründen Sie, warum diese Theorie besonders gut auf Herrn Ritter und seine aktuelle Lebenssituation passt.",
+    en: "Pick 1 nursing theory (Orem, Krohwinkel, or Roper-Logan-Tierney) and justify why it fits Herr Ritter best.",
+    verb: "Wählen & begründen = pick the clearest match and tie it straight to the case!",
+    hint: "Dorothea Orem (Selbstpflegedefizit-Theorie) is the absolute easiest slam-dunk for Herr Ritter because the whole case is about self-care deficits & counseling!",
+    answerHTML: `
+      <div class="de-block">
+        <strong>Beste Wahl: Dorothea Orem — Selbstpflegedefizit-Theorie</strong><br>
+        <strong>Begründung:</strong> Bei Herrn Ritter liegt ein klares <em>Selbstpflegedefizit</em> vor: Er kann seinen Diabetes derzeit nicht ausreichend selbstständig managen (unregelmäßige Medikamente, seltene BZ-Messung, fehlende Fußkontrolle).<br>
+        Orem unterscheidet drei Pflegesysteme — für ihn passt das <strong>unterstützend-erzieherische System</strong> (<em>supportive-educative</em>), weil er körperlich und geistig grundsätzlich selbstfähig ist, aber gezielte Beratung, Anleitung und Motivation braucht, um seine Selbstpflege wieder vollständig selbst zu übernehmen.
+      </div>
+      <div class="en-note">Note: Monika Krohwinkel (ABEDL, especially „Sich pflegen“, „Mit existenziellen Erfahrungen umgehen“, „Ruhen/Bewegen“) or Roper-Logan-Tierney (ATL) are also valid if you link them to his daily life &amp; stairs!</div>
+    `
+  },
+  {
+    id: "8.1",
+    de: "Beschreiben Sie zwei gesetzliche Pflichten der Pflegekraft im Umgang mit chronisch kranken Patienten wie Herrn Ritter.",
+    en: "Describe 2 legal duties of the nurse when caring for chronically ill patients like Herr Ritter.",
+    verb: "Beschreiben = name the law/duty + what it means in practice",
+    hint: "Classic nursing laws: Schweigepflicht (§ 203 StGB), Dokumentationspflicht (§ 630f BGB), Informations-/Aufklärungspflicht (§ 630c/e BGB), Sorgfaltspflicht / Remonstrationspflicht.",
+    answerHTML: `
+      <ul>
+        <li><strong>Dokumentationspflicht (§ 630f BGB):</strong> Alle wichtigen Werte (z. B. Blutzucker &gt; 400 mg/dl), Maßnahmen, Beratungen, gegebene Medikamente sowie Patientenäußerungen (z. B. Ablehnung/Unsicherheit) zeitnah, sachlich und lückenlos dokumentieren.</li>
+        <li><strong>Schweigepflicht (§ 203 StGB):</strong> Alle persönlichen und medizinischen Daten von Herrn Ritter sind vertraulich — auch gegenüber seiner Schwester dürfen Informationen nur mit seiner ausdrücklichen Einwilligung weitergegeben werden.</li>
+        <li><em>(Alternative)</em> <strong>Sorgfalts- und Informationspflicht (§ 630a/c BGB):</strong> Pflege nach dem aktuellen fachlichen Standard durchführen und verständlich über Risiken und Maßnahmen informieren.</li>
+      </ul>
+    `
+  },
+  {
+    id: "8.2",
+    de: "Nennen Sie zwei organisatorische Maßnahmen, die die sichere Versorgung von Herrn Ritter im stationären Bereich gewährleisten.",
+    en: "Name 2 organizational measures that ensure safe inpatient care for Herr Ritter.",
+    verb: "Nennen = ward-level structures/processes (handovers, care plan, team coordination)",
+    hint: "Think beyond one nurse: what does the hospital team organize so nothing gets missed?",
+    answerHTML: `
+      <ul>
+        <li><strong>Strukturierte Übergabe &amp; Pflegedokumentation:</strong> Vollständige Weitergabe aller wichtigen Informationen im Schichtwechsel (Blutzuckerverlauf, Fußstatus, vereinbarte Beratungsziele, Ablehnungen) an das gesamte Team.</li>
+        <li><strong>Interprofessionelle Zusammenarbeit &amp; Entlassungsmanagement:</strong> Frühzeitige Einbindung von Ärzten, Diabetesberatung, Ernährungsberatung, ggf. Podologie und Sozialdienst; rechtzeitige Planung von Terminen und Hilfsmitteln vor der Entlassung.</li>
+      </ul>
+    `
+  },
+  {
+    id: "8.3",
+    de: "Erläutern Sie kurz, welche Qualitätsstandards bei der Diabetesversorgung eingehalten werden müssen.",
+    en: "Briefly explain which quality standards must be followed in diabetes care.",
+    verb: "Erläutern = name concrete standards (guidelines/Expertenstandards) + why",
+    hint: "Reference DDG (Deutsche Diabetes Gesellschaft) guidelines, DNQP Expertenstandards (especially Entlassungsmanagement, Chronische Wunden, Dekubitus/Sturz), and RKI hygiene!",
+    answerHTML: `
+      <ul>
+        <li><strong>Medizinische Leitlinien (DDG / Nationale VersorgungsLeitlinie Typ-2-Diabetes):</strong> Einheitliche, evidenzbasierte Zielwerte für Blutzucker/HbA1c, Medikamententherapie und Fußkontrolle.</li>
+        <li><strong>DNQP Expertenstandards:</strong> Insbesondere <em>Entlassungsmanagement</em> (nahtlose Weiterversorgung), <em>Pflege von Menschen mit chronischen Wunden</em> (bei Risiko/Wunden), <em>Sturzprophylaxe</em> und <em>Ernährungsmanagement</em>.</li>
+        <li><strong>Hygiene- &amp; Sicherheitsstandards:</strong> Sichere Blutzuckermessung (Handschuhe, Hautdesinfektion, Einmallanzetten, sichere Entsorgung), standardisierte Schulungskonzepte und regelmäßige Evaluation der Pflegequalität.</li>
+      </ul>
+    `
+  }
+];
+
+/* ==================== DATA: 8 CORE MODULES ==================== */
+const MODULES = [
+  {
+    code: "CE1 M6",
+    title: "Pflegeprozess und Pflegedokumentation",
+    enTitle: "Nursing Process & Documentation",
+    anatomy: "No organ focus here — this module is the backbone of how German nursing exams are graded! Almost every case study asks you to apply the 6-step nursing process.",
+    terms: [
+      "<strong>Pflegeprozess (6 Schritte nach Fiechter/Meier):</strong> 1. Informationssammlung → 2. Probleme/Ressourcen erkennen → 3. Ziele festlegen → 4. Maßnahmen planen → 5. Durchführen → 6. Evaluation.",
+      "<strong>PESR / PRFR:</strong> Current problem vs. potential risk formula.",
+      "<strong>SMART-Ziele:</strong> Specific, Measurable, Achievable/Attractive, Realistic, Time-bound.",
+      "<strong>SIS (Strukturierte Informationssammlung):</strong> Modern simplified documentation model (6 Themenfelder).",
+      "<strong>Dokumentationspflicht (§ 630f BGB):</strong> Objective, factual, timely, complete, never delete — correct visibly with signature."
+    ],
+    nursing: [
+      "Always separate facts (<em>Beobachtung</em>) from assumptions.",
+      "Write exact numbers & times (e.g. 'BZ 410 mg/dl at 08:15'), not 'very high'.",
+      "Every planned action must link back to a problem and a SMART goal."
+    ],
+    redflag: "Missing evaluation or forgetting Resources (R) in PESR/PRFR is the #1 reason students lose easy exam points."
+  },
+  {
+    code: "CE5 M4",
+    title: "Herzerkrankungen",
+    enTitle: "Heart Diseases (Cardiology)",
+    anatomy: "4 chambers (2 Vorhöfe, 2 Kammern). Right heart pumps oxygen-poor blood to lungs (Lungenkreislauf); left heart pumps oxygen-rich blood to body (Körperkreislauf). Coronary arteries (Koronargefäße) feed the heart muscle itself.",
+    terms: [
+      "<strong>Herzinsuffizienz (Heart failure):</strong> Right-sided = leg edema, weight gain, neck vein swelling. Left-sided = shortness of breath (Dyspnoe), pulmonary edema, cough.",
+      "<strong>KHK &amp; Herzinfarkt (ACS):</strong> Blocked coronary artery → chest pressure/pain radiating to left arm/jaw, cold sweat, fear of death.",
+      "<strong>Hypertonie:</strong> Chronic high blood pressure (norm ~120/80 mmHg; elevated ≥140/90 mmHg).",
+      "<strong>Herzrhythmusstörungen:</strong> e.g. Vorhofflimmern (increases stroke risk!)."
+    ],
+    nursing: [
+      "Daily weight check (same time, same scale — sudden +2 kg in 3 days = water retention!).",
+      "Vital signs (RR, Puls, SpO2, AF), upper-body elevated position (Oberkörperhochlagerung) for dyspnea.",
+      "Balance fluid intake/output (Bilanzierung), watch for edema and medication effects (ACE inhibitors, Beta-blockers, Diuretics)."
+    ],
+    redflag: "Acute chest pain + cold sweat + dyspnea = Emergency! Call doctor / 112 immediately, upper body up, calm the patient, monitor vitals, oxygen per order, prepare ECG & IV access."
+  },
+  {
+    code: "CE5 M8",
+    title: "Diabetes mellitus",
+    enTitle: "Diabetes Mellitus",
+    anatomy: "Pancreas (Bauchspeicheldrüse) → Beta cells make <strong>Insulin</strong> (lowers blood sugar by opening cells for glucose). Alpha cells make <strong>Glukagon</strong> (raises blood sugar).",
+    terms: [
+      "<strong>Typ 1:</strong> Autoimmune destruction of Beta cells → absolute insulin lack, usually starts young, always needs insulin.",
+      "<strong>Typ 2:</strong> Insulin resistance + lifestyle/genetics → starts often in adults, treated with lifestyle → Metformin® → insulin if needed.",
+      "<strong>Hypoglykämie (&lt; 60–70 mg/dl):</strong> Fast onset! Trembling, cold sweat, hunger, confusion, unconsciousness.",
+      "<strong>Hyperglykämie (&gt; 200–250 mg/dl):</strong> Slow onset! Thirst (Polydipsie), frequent peeing (Polyurie), fatigue, nausea, acetone breath.",
+      "<strong>HbA1c:</strong> Long-term blood sugar average over ~2–3 months."
+    ],
+    nursing: [
+      "<strong>Hypoglykämie quick action:</strong> Awake → fast sugar (Traubenzucker / juice). Unconscious → Recovery position (Stabile Seitenlage) + call emergency + IV glucose / Glukagon per order (NEVER put food/drink in mouth!).",
+      "<strong>Insulin injection:</strong> Rotate injection sites (Lipohypertrophie prevention), fresh needle every time, check expiration.",
+      "<strong>Foot care:</strong> Daily inspection, soft socks, closed shoes, never barefoot, file nails."
+    ],
+    redflag: "Always compare Metformin® (GI upset, lactic acidosis risk with kidney failure / contrast dye) vs. Insulin (main risk: hypoglycemia!)."
+  },
+  {
+    code: "CE5 M9",
+    title: "Entlassungsmanagement",
+    enTitle: "Discharge Management",
+    anatomy: "No organ focus — this module follows the <strong>DNQP Expertenstandard Entlassungsmanagement in der Pflege</strong> so patients don’t fall into a care gap after leaving the hospital.",
+    terms: [
+      "<strong>Versorgungslücke (Care gap):</strong> When a patient goes home without meds, wound supplies, nursing service, or GP follow-up.",
+      "<strong>6 Schritte des Expertenstandards:</strong> 1. Initial assessment (within 24h!) → 2. Differenziertes Assessment → 3. Individuelle Planung → 4. Koordination &amp; Beratung → 5. Kontrolle 24h before discharge → 6. Evaluation 48h after discharge.",
+      "<strong>Pflegeüberleitungsbogen:</strong> Summary sheet sent to the home care service or nursing home.",
+      "<strong>Hilfsmittel:</strong> Walker, shower chair, hospital bed, blood sugar meter."
+    ],
+    nursing: [
+      "Start planning on <strong>day 1 of admission</strong>, not on the morning of discharge!",
+      "Involve the patient &amp; family (with consent), Sozialdienst, doctors, ambulante Pflege, GP.",
+      "Ensure prescriptions (Rezepte), discharge letter (Arztbrief), medication plan, and emergency contacts are ready."
+    ],
+    redflag: "Think of Herr Ritter: living alone on the 3rd floor without an elevator = classic discharge management case!"
+  },
+  {
+    code: "CE8 M7",
+    title: "Erkrankungen des zentralen Nervensystems",
+    enTitle: "Central Nervous System (ZNS) Diseases",
+    anatomy: "ZNS = Brain (Gehirn: Großhirn, Kleinhirn, Hirnstamm) + Spinal cord (Rückenmark). Controls movement, senses, speech, breathing, balance, thinking.",
+    terms: [
+      "<strong>Schlaganfall (Apoplex):</strong> Blocked vessel (ischemic, ~80%) or bleeding (hemorrhagic, ~20%). Recognize with <strong>FAST</strong> (Face, Arms, Speech, Time!).",
+      "<strong>Morbus Parkinson:</strong> Dopamine lack → Rigor (stiffness), Tremor (shaking), Akinese/Bradykinese (slow movement), postural instability.",
+      "<strong>Epilepsie:</strong> Uncontrolled electrical discharges in the brain → seizures (Krampfanfälle).",
+      "<strong>Multiple Sklerose (MS):</strong> Chronic autoimmune inflammation of myelin sheaths (autoimmune disease, often starts young adults)."
+    ],
+    nursing: [
+      "<strong>Stroke care:</strong> Time is brain! Record exact symptom start time, protect affected side (Bobath positioning), screen for dysphagia (swallowing problem!) BEFORE giving water/food.",
+      "<strong>Seizure safety:</strong> Cushion head, remove hard objects, note start/end time, NEVER hold limbs down or put anything in mouth; recovery position afterwards.",
+      "<strong>Parkinson:</strong> Give Levodopa strictly on time, fall prevention, encourage independence patiently."
+    ],
+    redflag: "Sudden speech loss, drooping face, or one-sided weakness = immediate emergency (Stroke Unit). Never test swallowing without caution!"
+  },
+  {
+    code: "CE9 M1",
+    title: "Alter und Lebenswelten älterer Menschen",
+    enTitle: "Aging & Life Worlds of Older Adults",
+    anatomy: "Normal aging (no disease itself): skin gets thinner/drier, less thirst sensation (Exsikkose risk!), reduced muscle/bone mass, slower kidneys/liver (meds stay longer!), reduced hearing/vision.",
+    terms: [
+      "<strong>Geriatrie:</strong> Medical care of older adults with multiple illnesses (Multimorbidität).",
+      "<strong>Polypharmazie:</strong> Taking 5+ medications daily → high risk of interactions &amp; falls.",
+      "<strong>Exsikkose:</strong> Dehydration (very common because older adults feel less thirst!).",
+      "<strong>Biografiearbeit:</strong> Knowing a person’s life story to respect habits, dignity, and identity.",
+      "<strong>Einsamkeit &amp; Verlust:</strong> Social isolation, loss of partner, retirement transitions."
+    ],
+    nursing: [
+      "Focus on <strong>resources &amp; dignity</strong>, not just deficits — avoid infantilizing older patients.",
+      "Offer drinks regularly &amp; visibly (Trinkprotokoll if needed).",
+      "Support mobility, social contact, and check medication lists with doctors for fall risks."
+    ],
+    redflag: "Sudden confusion in an older adult is NOT 'just aging' — always think: dehydration, infection (UTI!), low blood sugar, pain, or medication side effect (Delir!)."
+  },
+  {
+    code: "CE10 M4",
+    title: "Erkrankungen im Kindes- und Jugendalter",
+    enTitle: "Child & Adolescent Illnesses (Pediatrics)",
+    anatomy: "Key rule: <strong>Kids are NOT small adults!</strong> Faster heart rate &amp; breathing rate, lower blood pressure, smaller airways (swell quickly!), higher surface-to-body ratio (lose heat &amp; fluids fast!).",
+    terms: [
+      "<strong>Pseudokrupp:</strong> Viral swelling below vocal cords → barking cough (bellender Husten), hoarseness, inspiratory stridor.",
+      "<strong>Fieberkrampf:</strong> Febrile seizure (often 6 months–5 years) from fast fever rise.",
+      "<strong>Dehydration / Exsikkose:</strong> From vomiting/diarrhea — sunken fontanelle, dry lips, few wet diapers, lethargy.",
+      "<strong>U-Untersuchungen:</strong> Regular preventive check-ups from birth through childhood.",
+      "<strong>Bezugsperson / Eltern:</strong> Parents are core partners in care (explain calmly, keep them involved)."
+    ],
+    nursing: [
+      "Pseudokrupp: stay calm, hold child upright, cool moist air (open window/bathroom steam), comfort child (crying worsens swelling!).",
+      "Dehydration: monitor weight, wet diapers, skin turgor, oral rehydration in small sips.",
+      "Fever: light clothing, enough fluids, watch general condition (Allgemeinzustand) — not just the thermometer number."
+    ],
+    redflag: "High breathing effort (Einziehungen, Nasenflügeln), blue lips (Zyanose), unresponsive child, or non-blanching skin rash = immediate emergency!"
+  },
+  {
+    code: "CE10 M5",
+    title: "Hauterkrankungen",
+    enTitle: "Skin Diseases (Dermatology)",
+    anatomy: "3 layers: <strong>Epidermis</strong> (outer barrier, constantly renews), <strong>Dermis/Lederhaut</strong> (vessels, nerves, collagen, sweat glands), <strong>Subcutis/Unterhaut</strong> (fat cushion, insulation).",
+    terms: [
+      "<strong>Dekubitus (Pressure injury):</strong> Grade 1 = non-blanchable redness (Fingertest!). Grade 2 = blister/partial skin loss. Grade 3 = full skin loss. Grade 4 = down to bone/tendon.",
+      "<strong>Intertrigo:</strong> Moist, red skin irritation in skin folds (groin, under breasts) → often gets fungal infection.",
+      "<strong>Neurodermitis (Atopische Dermatitis):</strong> Chronic itchy, dry, inflamed skin in flare-ups (Schübe).",
+      "<strong>Mykose:</strong> Fungal infection (e.g. Fußpilz, Soor in mouth).",
+      "<strong>Effloreszenzen:</strong> Visible skin changes (Makula, Papula, Vesikula, Pustula, Ulkus)."
+    ],
+    nursing: [
+      "Keep skin clean, gently dry (pat, don’t rub!), moisturize appropriately (W/O emulsion for dry skin, never greasy paste on oozing wounds!).",
+      "For Intertrigo: keep folds dry and breathable (e.g. soft cotton gauze strips).",
+      "Protect skin barrier: avoid very hot water, harsh soaps, and long moisture exposure."
+    ],
+    redflag: "<strong>Fingertest:</strong> Press on redness — if it stays red and does NOT turn white, it is a Grade 1 Dekubitus! Act immediately with pressure relief."
+  }
+];
+
+/* ==================== DATA: 7 CROSS-MODULE TOPICS ==================== */
+const CROSS_TOPICS = [
+  {
+    id: "recht",
+    title: "Rechtliche Grundlagen",
+    enTitle: "Legal Foundations",
+    summary: "Laws that protect patients and define your nursing responsibilities.",
+    points: [
+      "<strong>Pflegeberufegesetz (PflBG):</strong> Defines your training, protected title, and reserved tasks (<em>Vorbehaltsaufgaben</em>: nursing process planning, control, evaluation!).",
+      "<strong>Schweigepflicht (§ 203 StGB):</strong> Strict confidentiality — even toward family unless the patient consents.",
+      "<strong>Behandlungsvertrag (§ 630a–h BGB):</strong> Sorgfaltspflicht, Aufklärungs-/Informationspflicht, Einwilligung, lückenlose Dokumentationspflicht (§ 630f BGB).",
+      "<strong>Freiheitsentziehende Maßnahmen (FEM, § 1831 BGB):</strong> Bed rails, belts, locked doors need patient consent OR judge’s approval (richterlicher Beschluss)!",
+      "<strong>Durchführungsverantwortung vs. Anordnungsverantwortung:</strong> Doctor orders (medication); you are responsible for carrying it out safely — and saying NO (Remonstration) if an order looks dangerous/unclear."
+    ]
+  },
+  {
+    id: "expertenstandards",
+    title: "DNQP Expertenstandards",
+    enTitle: "National Nursing Quality Standards",
+    summary: "Evidence-based German quality benchmarks every nurse must know and apply.",
+    points: [
+      "<strong>Dekubitusprophylaxe:</strong> Risk check, movement plan, pressure-relieving surfaces, skin inspection.",
+      "<strong>Entlassungsmanagement:</strong> Start within 24h, prevent care gaps, check 24h before &amp; 48h after.",
+      "<strong>Schmerzmanagement:</strong> Assess regularly (NRS 0–10 or BESD for dementia), treat + re-evaluate.",
+      "<strong>Sturzprophylaxe:</strong> Identify fall risks, safe footwear/lighting, mobility training, avoid unnecessary restraints.",
+      "<strong>Ernährungsmanagement:</strong> Screen for malnutrition, support eating/drinking, monitor weight.",
+      "<strong>Förderung der Harnkontinenz:</strong> Support toileting routines, dignity, pelvic floor, avoid unnecessary catheters.",
+      "<strong>Pflege von Menschen mit chronischen Wunden:</strong> Assessment, infection prevention, patient education.",
+      "<strong>Erhaltung und Förderung der Mobilität:</strong> Keep patients moving safely in daily life."
+    ]
+  },
+  {
+    id: "prophylaxen",
+    title: "Pflegerische Prophylaxen",
+    enTitle: "Nursing Prevention Measures",
+    summary: "Small daily habits that prevent big complications.",
+    points: [
+      "<strong>Dekubitusprophylaxe:</strong> Repositioning, pressure relief, dry intact skin.",
+      "<strong>Thromboseprophylaxe:</strong> Early mobilization, ankle exercises, compression stockings (MTS), hydration, heparin per order.",
+      "<strong>Pneumonieprophylaxe:</strong> Deep breathing, ASE (atemstimulierende Einreibung), mobilization, oral hygiene, upright sitting while eating.",
+      "<strong>Sturzprophylaxe:</strong> Safe shoes, glasses/hearing aids on, clear floor, bell within reach.",
+      "<strong>Kontrakturprophylaxe:</strong> Active/passive joint movement, physiological positioning.",
+      "<strong>Soor- &amp; Parotitisprophylaxe:</strong> Regular mouth care, stimulate chewing/saliva, hydration.",
+      "<strong>Intertrigoprophylaxe:</strong> Wash &amp; pat dry skin folds, breathable clothing, cotton strips.",
+      "<strong>Obstipationsprophylaxe:</strong> Fiber, fluids, movement, privacy &amp; time on toilet."
+    ]
+  },
+  {
+    id: "modelle",
+    title: "Pflegemodelle &amp; Theorien",
+    enTitle: "Nursing Models & Theories",
+    summary: "Know the 3 big names exams love to ask you to pick from.",
+    points: [
+      "<strong>Dorothea Orem (Selbstpflegedefizit-Theorie):</strong> People normally care for themselves. Nursing helps when there is a deficit using 3 systems: <em>vollständig kompensierend</em>, <em>teilweise kompensierend</em>, or <em>unterstützend-erzieherisch</em>. (Best for Herr Ritter!)",
+      "<strong>Monika Krohwinkel (ABEDL-Strukturmodell):</strong> 13 Activities &amp; Existential Experiences of Life (e.g. communicating, moving, resting, feeling safe, dealing with illness). Very common in German nursing homes.",
+      "<strong>Roper-Logan-Tierney (ATL-Modell):</strong> 12 Activities of Daily Living (breathing, eating, washing, sleeping...) across a lifespan from independence to dependence."
+    ]
+  },
+  {
+    id: "kommunikation",
+    title: "Kommunikationsmodelle &amp; Gesprächsführung",
+    enTitle: "Communication Models",
+    summary: "Tools to explain conflicts, misunderstandings, and respectful patient talks.",
+    points: [
+      "<strong>4-Ohren-Modell (Schulz von Thun):</strong> Every message has 4 sides — <em>Sachebene</em> (facts), <em>Selbstoffenbarung</em> (about the speaker), <em>Beziehung</em> (how speaker sees listener), <em>Appell</em> (what speaker wants done). Example: Herr Ritter hears 'recommendations' as 'control/patronizing' on the Beziehung ear!",
+      "<strong>Watzlawick (5 Axiome):</strong> Famous #1: <em>„Man kann nicht nicht kommunizieren.“</em> (Even silence communicates!) + Inhalts- &amp; Beziehungsebene.",
+      "<strong>Carl Rogers (3 Grundhaltungen):</strong> <em>Empathie</em> (understanding feelings), <em>Wertschätzung</em> (unconditional respect), <em>Kongruenz</em> (being genuine/honest).",
+      "<strong>5 Phasen der Beratung:</strong> Einstieg → Analyse → Zielsetzung → Maßnahmen → Abschluss/Evaluation."
+    ]
+  },
+  {
+    id: "notfall",
+    title: "Pflegerisches Handeln in Notfallsituationen",
+    enTitle: "Emergency Nursing Action",
+    summary: "Stay calm and follow structured priority steps — never freeze.",
+    points: [
+      "<strong>ABCDE-Schema (always in order!):</strong> <strong>A</strong>irway (open?), <strong>B</strong>reathing (rate, SpO2?), <strong>C</strong>irculation (pulse, BP, bleeding?), <strong>D</strong>isability (alert? pupils? blood sugar!), <strong>E</strong>xposure (injuries, temperature, rash).",
+      "<strong>Reanimation (BLS adults):</strong> Check responsiveness → Call 112/alarm → Start <strong>30 chest compressions : 2 breaths</strong> (100–120/min, 5–6 cm deep) + attach AED immediately when available.",
+      "<strong>Hypoglykämie:</strong> Awake = fast sugar. Unconscious = Stabile Seitenlage + emergency call + IV glucose/Glukagon per order.",
+      "<strong>Anaphylaxie:</strong> Stop trigger, call emergency, shock positioning, oxygen/adrenaline per doctor order."
+    ]
+  },
+  {
+    id: "edukation",
+    title: "Patienten- und Angehörigenedukation",
+    enTitle: "Patient & Family Education",
+    summary: "Helping patients and families manage illness safely at home.",
+    points: [
+      "<strong>Information:</strong> Short, neutral facts (one-way).",
+      "<strong>Beratung:</strong> Open, individual dialogue to find personal solutions together.",
+      "<strong>Schulung:</strong> Planned, structured skill training with hands-on practice.",
+      "<strong>Teach-Back-Methode:</strong> Ask the patient to explain or demonstrate in their own words — checks whether <em>you</em> explained clearly, without making them feel tested."
+    ]
+  }
+];
+
+/* ==================== DATA: FLASHCARDS (28) ==================== */
+const FLASHCARDS = [
+  { id: "f1", cat: "frameworks", catLabel: "Frameworks", q: "PESR-Schema", a: "P = Problem · E = Etiology/cause · S = Symptoms (evidence) · R = Resources (strengths). Used for CURRENT nursing problems." },
+  { id: "f2", cat: "frameworks", catLabel: "Frameworks", q: "PRFR-Schema", a: "P = Potentielles Problem (risk) · RF = Risikofaktoren · R = Ressourcen. No 'S' because it hasn't happened yet!" },
+  { id: "f3", cat: "frameworks", catLabel: "Frameworks", q: "SMART-Ziele", a: "Spezifisch · Messbar · Attraktiv/Ausführbar · Realistisch · Terminiert (always include WHO, WHAT measurable action, and WHEN)." },
+  { id: "f4", cat: "frameworks", catLabel: "Frameworks", q: "4 Prinzipien nach Beauchamp & Childress", a: "Autonomie (self-determination) · Fürsorge (do good) · Nicht-Schaden (do no harm) · Gerechtigkeit (fairness)." },
+  { id: "f5", cat: "frameworks", catLabel: "Herr Ritter", q: "Which ethical conflict appears in Herr Ritter?", a: "Autonomie (he refuses changes / feels lectured) vs. Fürsorge (nurse wants to prevent wounds & amputation)." },
+  { id: "f6", cat: "frameworks", catLabel: "Herr Ritter", q: "Main risks of Metformin®", a: "Common: nausea, diarrhea, stomach pain (take with food). Rare & dangerous: Laktatazidose (especially with kidney failure / contrast dye). Long-term: Vitamin B12 lack." },
+  { id: "f7", cat: "frameworks", catLabel: "Herr Ritter", q: "Which Dorothea Orem system fits Herr Ritter?", a: "Unterstützend-erzieherisches System (supportive-educative) — he can physically/mentally learn to manage his diabetes with guidance." },
+  { id: "f8", cat: "frameworks", catLabel: "Frameworks", q: "5 Phasen der Beratung", a: "1. Einstieg/Beziehung · 2. Bedarf/Analyse · 3. Zielformulierung · 4. Maßnahmenplanung · 5. Abschluss & Evaluation." },
+  { id: "f9", cat: "frameworks", catLabel: "Frameworks", q: "Information vs. Beratung vs. Schulung", a: "Information = quick facts. Beratung = personal dialogue for choices. Schulung = structured training + practicing skills." },
+  { id: "f10", cat: "modules", catLabel: "CE5 M8 Diabetes", q: "Hypoglykämie symptoms & threshold", a: "< 60–70 mg/dl. Fast onset! Sweating, shaking, hunger, confusion. Awake → fast sugar; unconscious → recovery position + emergency." },
+  { id: "f11", cat: "modules", catLabel: "CE5 M8 Diabetes", q: "3 typical late complications of diabetes", a: "Diabetische Polyneuropathie / Fußsyndrom, Retinopathie (eyes), Nephropathie (kidneys), plus heart attack/stroke." },
+  { id: "f12", cat: "modules", catLabel: "CE5 M8 Diabetes", q: "What is HbA1c?", a: "Long-term blood sugar average over the past 2–3 months." },
+  { id: "f13", cat: "modules", catLabel: "CE5 M4 Herz", q: "Left vs. Right heart failure symptoms", a: "Left = lungs (shortness of breath, cough, pulmonary edema). Right = body (leg edema, weight gain, neck vein swelling)." },
+  { id: "f14", cat: "modules", catLabel: "CE5 M9 Entlassung", q: "Goal of Entlassungsmanagement", a: "Prevent a Versorgungslücke (care gap) — starts within 24h of admission, checks 24h before & 48h after discharge." },
+  { id: "f15", cat: "modules", catLabel: "CE8 M7 ZNS", q: "FAST test for stroke (Schlaganfall)", a: "F = Face (droop) · A = Arms (weakness) · S = Speech (slurred) · T = Time (call 112 immediately!)." },
+  { id: "f16", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Parkinson main symptoms", a: "Rigor (stiffness), Tremor (shaking), Akinese/Bradykinese (slow movement), postural instability." },
+  { id: "f17", cat: "modules", catLabel: "CE9 M1 Alter", q: "What is Exsikkose & why is it common in older adults?", a: "Dehydration — older adults naturally feel less thirst, so nurses must offer drinks visibly and track intake." },
+  { id: "f18", cat: "modules", catLabel: "CE9 M1 Alter", q: "Polypharmazie", a: "Taking 5 or more medications daily — increases interactions, confusion, and fall risk." },
+  { id: "f19", cat: "modules", catLabel: "CE10 M4 Kind", q: "Pseudokrupp typical signs & first aid", a: "Barking cough, hoarseness, stridor. First aid: stay calm, hold upright, cool moist air, soothe the child." },
+  { id: "f20", cat: "modules", catLabel: "CE10 M5 Haut", q: "Fingertest for Dekubitus", a: "Press lightly on reddened skin: if it stays red (does NOT blanch white), it is a Grade 1 Dekubitus → relieve pressure immediately." },
+  { id: "f21", cat: "modules", catLabel: "CE10 M5 Haut", q: "Intertrigo", a: "Skin irritation in moist folds (groin, under breasts). Prevent by patting dry, breathable clothes, cotton gauze strips." },
+  { id: "f22", cat: "cross", catLabel: "Recht", q: "Schweigepflicht (§ 203 StGB)", a: "Legal duty to keep patient data confidential — even from family members without the patient's consent." },
+  { id: "f23", cat: "cross", catLabel: "Recht", q: "Dokumentationspflicht (§ 630f BGB)", a: "Record all relevant facts, vitals, meds, care, and patient refusals objectively, accurately, and promptly." },
+  { id: "f24", cat: "cross", catLabel: "Recht", q: "Freiheitsentziehende Maßnahmen (FEM)", a: "Bed rails, belts, locked doors require patient consent OR court/judge approval (§ 1831 BGB)." },
+  { id: "f25", cat: "cross", catLabel: "Kommunikation", q: "4-Ohren-Modell (Schulz von Thun)", a: "Sachebene (facts) · Selbstoffenbarung (about speaker) · Beziehung (relationship) · Appell (what you want done)." },
+  { id: "f26", cat: "cross", catLabel: "Kommunikation", q: "Carl Rogers' 3 attitudes", a: "Empathie (understanding) · Wertschätzung (respect) · Kongruenz (authenticity/genuineness)." },
+  { id: "f27", cat: "cross", catLabel: "Notfall", q: "ABCDE schema", a: "Airway · Breathing · Circulation · Disability (consciousness, pupils, BG!) · Exposure (skin, injuries, temp)." },
+  { id: "f28", cat: "cross", catLabel: "Notfall", q: "Adult CPR ratio (Reanimation)", a: "30 chest compressions : 2 rescue breaths (100–120/min, 5–6 cm depth) + AED as soon as available." }
+];
+
+/* ==================== DATA: QUIZ (14) ==================== */
+const QUIZ = [
+  {
+    q: "Which letter in PESR stands for the patient's strengths (e.g. supportive sister, clear mind)?",
+    options: ["P (Problem)", "E (Etiology)", "S (Symptoms)", "R (Resources)"],
+    correct: 3,
+    explain: "R = Ressourcen! Always include strengths in both PESR and PRFR."
+  },
+  {
+    q: "Why does the PRFR formula NOT contain an 'S' (Symptoms)?",
+    options: ["Because the problem is only a future risk and hasn’t happened yet", "Because symptoms are illegal to write down", "Because it only applies to children", "Because the doctor writes the symptoms"],
+    correct: 0,
+    explain: "PRFR is for potentiell (risk) problems — you have Risikofaktoren (RF), not symptoms yet."
+  },
+  {
+    q: "Herr Ritter refuses lifestyle changes because he feels lectured. Which two Beauchamp & Childress principles clash here?",
+    options: ["Gerechtigkeit vs. Nicht-Schaden", "Autonomie vs. Fürsorge", "Schweigepflicht vs. Dokumentationspflicht", "Empathie vs. Kongruenz"],
+    correct: 1,
+    explain: "Autonomie (his right to decide) clashes with Fürsorge (nurse's wish to protect his health)."
+  },
+  {
+    q: "Which nursing theory is the clearest fit for Herr Ritter because he needs guidance to fix a self-care deficit?",
+    options: ["Dorothea Orem (Selbstpflegedefizit-Theorie)", "Schulz von Thun (4-Ohren-Modell)", "ABCDE-Schema", "FAST-Test"],
+    correct: 0,
+    explain: "Orem's supportive-educative system fits patients who can learn self-care with proper counseling."
+  },
+  {
+    q: "What is the rare but life-threatening risk of Metformin® (especially with kidney failure or contrast dye)?",
+    options: ["Severe hypoglycemia", "Laktatazidose", "Pseudokrupp", "Right heart failure"],
+    correct: 1,
+    explain: "Metformin® rarely causes hypoglycemia alone, but can trigger dangerous Laktatazidose when kidneys are weak."
+  },
+  {
+    q: "In German exams, what does the verb 'begründen' require you to do?",
+    options: ["List keywords with no explanation", "Copy the case story word for word", "Explain WHY your choice fits this specific patient", "Draw a diagram"],
+    correct: 2,
+    explain: "Begründen = give clear reasons tied directly to facts from the patient's case."
+  },
+  {
+    q: "What is the main difference between 'Information' and 'Schulung'?",
+    options: ["Information shares short facts; Schulung is structured training with practice", "They mean the exact same thing", "Schulung is only for doctors", "Information must take at least 60 minutes"],
+    correct: 0,
+    explain: "Information = quick facts; Beratung = personal dialogue; Schulung = structured learning + practice."
+  },
+  {
+    q: "A patient has swollen ankles and sudden weight gain (+2.5 kg in 3 days). Which heart issue fits best?",
+    options: ["Rechtsherzinsuffizienz", "Linksherzinsuffizienz", "Pseudokrupp", "Epilepsie"],
+    correct: 0,
+    explain: "Right-sided heart failure backs blood up into the body (edema, weight gain); left-sided backs up into the lungs (dyspnea)."
+  },
+  {
+    q: "If a diabetic patient is unconscious with suspected hypoglycemia (BG 42 mg/dl), what should you NEVER do?",
+    options: ["Call emergency help", "Place in recovery position", "Put juice or food into their mouth", "Check breathing"],
+    correct: 2,
+    explain: "Choking/aspiration risk! Never give oral sugar to an unconscious person."
+  },
+  {
+    q: "When should Entlassungsmanagement (discharge planning) start?",
+    options: ["On the morning of discharge", "Within 24 hours of admission", "One week after leaving", "Only if the family calls"],
+    correct: 1,
+    explain: "The DNQP Expertenstandard requires early screening right at admission to prevent care gaps."
+  },
+  {
+    q: "A reddened heel does NOT turn white when you press it gently (Fingertest). What is it?",
+    options: ["Normal skin", "Dekubitus Grade 1", "Intertrigo", "Neurodermitis"],
+    correct: 1,
+    explain: "Non-blanchable redness = Grade 1 pressure injury. Relieve pressure immediately!"
+  },
+  {
+    q: "Can a nurse tell Herr Ritter's sister his exact blood sugar values without his permission?",
+    options: ["Yes, she brought him to the ER", "No — § 203 StGB Schweigepflicht forbids it without consent", "Yes, if she asks nicely", "Only on weekends"],
+    correct: 1,
+    explain: "Confidentiality applies to everyone, including close family members, unless the patient consents."
+  },
+  {
+    q: "In the ABCDE emergency schema, where do you check blood sugar & consciousness?",
+    options: ["A (Airway)", "B (Breathing)", "C (Circulation)", "D (Disability)"],
+    correct: 3,
+    explain: "D = Disability (alertness, pupils, blood glucose!)."
+  },
+  {
+    q: "What is the standard adult CPR compression-to-breath ratio?",
+    options: ["15 : 2", "30 : 2", "5 : 1", "10 : 2"],
+    correct: 1,
+    explain: "30 chest compressions : 2 breaths (100–120 compressions per minute, 5–6 cm deep)."
+  }
+];
+
+/* ==================== RENDERING & INTERACTIVITY ==================== */
+
+// Tab switching
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+document.querySelectorAll("[data-goto]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    switchTab(btn.dataset.goto);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+function switchTab(name) {
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false");
+  });
+  document.querySelectorAll(".panel").forEach(p => {
+    p.classList.toggle("active", p.id === "tab-" + name);
+  });
+}
+
+// Case highlights & summary toggles
+const caseBox = document.getElementById("case-box");
+document.getElementById("toggle-hl-btn").addEventListener("click", e => {
+  caseBox.classList.toggle("show-hl");
+  e.target.textContent = caseBox.classList.contains("show-hl") ? "Hide clue highlights" : "Show clue highlights";
+});
+document.getElementById("toggle-case-en-btn").addEventListener("click", e => {
+  const el = document.getElementById("case-en-summary");
+  const open = el.style.display === "block";
+  el.style.display = open ? "none" : "block";
+  e.target.textContent = open ? "Show English summary" : "Hide English summary";
+});
+
+// Render Questions
+let qFilter = "all";
+let expandAllQ = false;
+
+function renderQuestions() {
+  const container = document.getElementById("questions-list");
+  const list = QUESTIONS.filter(item => {
+    const done = state.doneQuestions.includes(item.id);
+    if (qFilter === "done") return done;
+    if (qFilter === "todo") return !done;
+    return true;
+  });
+
+  if (!list.length) {
+    container.innerHTML = `<div class="card muted">No questions in this filter yet.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(q => {
+    const done = state.doneQuestions.includes(q.id);
+    return `
+      <article class="q-card ${done ? "done" : ""} ${expandAllQ ? "open" : ""}" data-qid="${q.id}">
+        <button class="q-head" type="button" aria-expanded="${expandAllQ}">
+          <div>
+            <div><span class="q-id">${q.id}${done ? " ✓" : ""}</span><span class="q-title">${q.de}</span></div>
+            <div class="q-en">${q.en}</div>
+          </div>
+          <span class="q-chevron">${expandAllQ ? "▲" : "▼"}</span>
+        </button>
+        <div class="q-body">
+          <div class="verb-tag">${q.verb}</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-hint">Show hint</button>
+            <button type="button" class="btn btn-sm btn-primary btn-ans">Show model answer</button>
+          </div>
+          <div class="hint-box" style="display:none;"><strong>Quick hint:</strong> ${q.hint}</div>
+          <div class="answer-box" style="display:none;">${q.answerHTML}</div>
+          <div class="q-actions">
+            <label class="check-label">
+              <input type="checkbox" class="q-done-check" ${done ? "checked" : ""}>
+              Mark question ${q.id} understood
+            </label>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".q-card").forEach(card => {
+    const qid = card.dataset.qid;
+    const head = card.querySelector(".q-head");
+    const chev = card.querySelector(".q-chevron");
+    head.addEventListener("click", () => {
+      const isOpen = card.classList.toggle("open");
+      head.setAttribute("aria-expanded", isOpen);
+      chev.textContent = isOpen ? "▲" : "▼";
+    });
+
+    card.querySelector(".btn-hint").addEventListener("click", e => {
+      const box = card.querySelector(".hint-box");
+      const open = box.style.display === "block";
+      box.style.display = open ? "none" : "block";
+      e.target.textContent = open ? "Show hint" : "Hide hint";
+    });
+
+    card.querySelector(".btn-ans").addEventListener("click", e => {
+      const box = card.querySelector(".answer-box");
+      const open = box.style.display === "block";
+      box.style.display = open ? "none" : "block";
+      e.target.textContent = open ? "Show model answer" : "Hide model answer";
+    });
+
+    card.querySelector(".q-done-check").addEventListener("change", e => {
+      if (e.target.checked) {
+        if (!state.doneQuestions.includes(qid)) state.doneQuestions.push(qid);
+        card.classList.add("done");
+        card.querySelector(".q-id").textContent = qid + " ✓";
+      } else {
+        state.doneQuestions = state.doneQuestions.filter(id => id !== qid);
+        card.classList.remove("done");
+        card.querySelector(".q-id").textContent = qid;
+      }
+      saveState();
+    });
+  });
+}
+
+document.querySelectorAll("[data-qfilter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    qFilter = btn.dataset.qfilter;
+    document.querySelectorAll("[data-qfilter]").forEach(b => b.classList.toggle("active", b === btn));
+    renderQuestions();
+  });
+});
+
+document.getElementById("expand-all-q").addEventListener("click", e => {
+  expandAllQ = !expandAllQ;
+  e.target.textContent = expandAllQ ? "Collapse all" : "Expand all";
+  renderQuestions();
+});
+
+// Render Modules
+function renderModules(query = "") {
+  const q = query.trim().toLowerCase();
+  const container = document.getElementById("modules-list");
+  const list = MODULES.filter(m => {
+    if (!q) return true;
+    return (m.code + " " + m.title + " " + m.enTitle + " " + m.anatomy + " " + m.terms.join(" ") + " " + m.nursing.join(" ") + " " + m.redflag).toLowerCase().includes(q);
+  });
+
+  if (!list.length) {
+    container.innerHTML = `<div class="card muted">No matching modules found.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map((m, idx) => {
+    const done = state.doneModules.includes(m.code);
+    const open = idx === 0 && !q;
+    return `
+      <article class="module-card ${done ? "done" : ""} ${open ? "open" : ""}" data-mcode="${m.code}">
+        <button class="module-head" type="button" aria-expanded="${open}">
+          <div>
+            <span class="mod-code">${m.code}${done ? " ✓" : ""}</span>
+            <strong>${m.title}</strong>
+            <span class="muted" style="font-size:0.88rem;"> — ${m.enTitle}</span>
+          </div>
+          <span class="q-chevron">${open ? "▲" : "▼"}</span>
+        </button>
+        <div class="module-body">
+          <div class="sub-box" style="margin-bottom:10px;">
+            <h4>Anatomy &amp; Basics</h4>
+            <p>${m.anatomy}</p>
+          </div>
+          <div class="two-col">
+            <div class="sub-box">
+              <h4>Key exam terms</h4>
+              <ul>${m.terms.map(t => `<li>${t}</li>`).join("")}</ul>
+            </div>
+            <div class="sub-box">
+              <h4>Nursing focus</h4>
+              <ul>${m.nursing.map(n => `<li>${n}</li>`).join("")}</ul>
+            </div>
+          </div>
+          <div class="redflag-box"><strong>Watch out / Red flag:</strong> ${m.redflag}</div>
+          <div class="q-actions">
+            <label class="check-label">
+              <input type="checkbox" class="m-done-check" ${done ? "checked" : ""}>
+              Mark ${m.code} reviewed
+            </label>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".module-card").forEach(card => {
+    const code = card.dataset.mcode;
+    const head = card.querySelector(".module-head");
+    const chev = card.querySelector(".q-chevron");
+    head.addEventListener("click", () => {
+      const isOpen = card.classList.toggle("open");
+      head.setAttribute("aria-expanded", isOpen);
+      chev.textContent = isOpen ? "▲" : "▼";
+    });
+    card.querySelector(".m-done-check").addEventListener("change", e => {
+      if (e.target.checked) {
+        if (!state.doneModules.includes(code)) state.doneModules.push(code);
+        card.classList.add("done");
+        card.querySelector(".mod-code").textContent = code + " ✓";
+      } else {
+        state.doneModules = state.doneModules.filter(id => id !== code);
+        card.classList.remove("done");
+        card.querySelector(".mod-code").textContent = code;
+      }
+      saveState();
+    });
+  });
+}
+
+document.getElementById("module-search").addEventListener("input", e => renderModules(e.target.value));
+
+// Render Cross-Module Topics
+function renderCross(query = "") {
+  const q = query.trim().toLowerCase();
+  const container = document.getElementById("cross-list");
+  const list = CROSS_TOPICS.filter(c => {
+    if (!q) return true;
+    return (c.title + " " + c.enTitle + " " + c.summary + " " + c.points.join(" ")).toLowerCase().includes(q);
+  });
+
+  if (!list.length) {
+    container.innerHTML = `<div class="card muted">No matching topics found.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map((c, idx) => {
+    const done = state.doneCross.includes(c.id);
+    const open = idx === 0 && !q;
+    return `
+      <article class="module-card ${done ? "done" : ""} ${open ? "open" : ""}" data-cid="${c.id}">
+        <button class="module-head" type="button" aria-expanded="${open}">
+          <div>
+            <span class="mod-code">${done ? "Done ✓" : "Cross"}</span>
+            <strong>${c.title}</strong>
+            <span class="muted" style="font-size:0.88rem;"> — ${c.enTitle}</span>
+          </div>
+          <span class="q-chevron">${open ? "▲" : "▼"}</span>
+        </button>
+        <div class="module-body">
+          <p class="muted" style="margin-bottom:10px;">${c.summary}</p>
+          <div class="sub-box">
+            <ul>${c.points.map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>
+          <div class="q-actions">
+            <label class="check-label">
+              <input type="checkbox" class="c-done-check" ${done ? "checked" : ""}>
+              Mark topic reviewed
+            </label>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".module-card").forEach(card => {
+    const cid = card.dataset.cid;
+    const head = card.querySelector(".module-head");
+    const chev = card.querySelector(".q-chevron");
+    head.addEventListener("click", () => {
+      const isOpen = card.classList.toggle("open");
+      head.setAttribute("aria-expanded", isOpen);
+      chev.textContent = isOpen ? "▲" : "▼";
+    });
+    card.querySelector(".c-done-check").addEventListener("change", e => {
+      if (e.target.checked) {
+        if (!state.doneCross.includes(cid)) state.doneCross.push(cid);
+        card.classList.add("done");
+        card.querySelector(".mod-code").textContent = "Done ✓";
+      } else {
+        state.doneCross = state.doneCross.filter(id => id !== cid);
+        card.classList.remove("done");
+        card.querySelector(".mod-code").textContent = "Cross";
+      }
+      saveState();
+    });
+  });
+}
+
+document.getElementById("cross-search").addEventListener("input", e => renderCross(e.target.value));
+
+// Flashcards
+let fcFilter = "all";
+let fcDeck = [...FLASHCARDS];
+let fcIndex = 0;
+let fcFlipped = false;
+
+function rebuildDeck(shuffle = false) {
+  fcDeck = FLASHCARDS.filter(c => fcFilter === "all" || c.cat === fcFilter);
+  if (shuffle) {
+    for (let i = fcDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+    }
+  }
+  fcIndex = 0;
+  fcFlipped = false;
+  renderCard();
+}
+
+function renderCard() {
+  const cardEl = document.getElementById("fc-card");
+  if (!fcDeck.length) return;
+  const item = fcDeck[fcIndex];
+  const got = state.gotCards.includes(item.id);
+  cardEl.classList.toggle("flipped", fcFlipped);
+  document.getElementById("fc-cat").textContent = item.catLabel + (got ? " · Got it ✓" : "");
+  document.getElementById("fc-main").textContent = fcFlipped ? item.a : item.q;
+  document.getElementById("fc-sub").textContent = fcFlipped ? "Tap to see question" : "Tap to reveal answer";
+  document.getElementById("fc-counter").textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+}
+
+const fcEl = document.getElementById("fc-card");
+fcEl.addEventListener("click", () => { fcFlipped = !fcFlipped; renderCard(); });
+fcEl.addEventListener("keydown", e => {
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); fcFlipped = !fcFlipped; renderCard(); }
+});
+
+document.getElementById("fc-prev").addEventListener("click", () => {
+  fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+  fcFlipped = false;
+  renderCard();
+});
+document.getElementById("fc-next").addEventListener("click", () => {
+  fcIndex = (fcIndex + 1) % fcDeck.length;
+  fcFlipped = false;
+  renderCard();
+});
+document.getElementById("fc-gotit").addEventListener("click", () => {
+  const id = fcDeck[fcIndex].id;
+  if (!state.gotCards.includes(id)) state.gotCards.push(id);
+  saveState();
+  fcIndex = (fcIndex + 1) % fcDeck.length;
+  fcFlipped = false;
+  renderCard();
+});
+document.getElementById("fc-learning").addEventListener("click", () => {
+  const id = fcDeck[fcIndex].id;
+  state.gotCards = state.gotCards.filter(x => x !== id);
+  saveState();
+  fcIndex = (fcIndex + 1) % fcDeck.length;
+  fcFlipped = false;
+  renderCard();
+});
+document.getElementById("fc-shuffle").addEventListener("click", () => rebuildDeck(true));
+document.querySelectorAll("[data-fcfilter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    fcFilter = btn.dataset.fcfilter;
+    document.querySelectorAll("[data-fcfilter]").forEach(b => b.classList.toggle("active", b === btn));
+    rebuildDeck(false);
+  });
+});
+
+// Quiz
+let quizIdx = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function renderQuiz() {
+  const box = document.getElementById("quiz-box");
+  if (quizIdx >= QUIZ.length) {
+    const pct = Math.round((quizScore / QUIZ.length) * 100);
+    box.innerHTML = `
+      <h3 style="font-family:var(--font-serif); font-size:1.35rem; margin-bottom:6px;">Quiz complete: ${quizScore} / ${QUIZ.length} (${pct}%)</h3>
+      <p class="muted" style="margin-bottom:14px;">${pct >= 80 ? "Strong work — you have the core exam logic down!" : "Good warm-up! Review any missed items in the Case or Module tabs and try again."}</p>
+      <button class="btn btn-primary" id="quiz-restart">Take quiz again</button>
+    `;
+    document.getElementById("quiz-restart").addEventListener("click", () => {
+      quizIdx = 0; quizScore = 0; quizAnswered = false; renderQuiz();
+    });
+    return;
+  }
+
+  const item = QUIZ[quizIdx];
+  box.innerHTML = `
+    <div class="muted" style="font-size:0.85rem; margin-bottom:6px;">Question ${quizIdx + 1} of ${QUIZ.length} · Score: ${quizScore}</div>
+    <h3 style="font-size:1.05rem; margin-bottom:10px;">${item.q}</h3>
+    <div id="quiz-opts">
+      ${item.options.map((opt, i) => `<button type="button" class="quiz-option" data-opt="${i}">${opt}</button>`).join("")}
+    </div>
+    <div id="quiz-fb"></div>
+  `;
+
+  box.querySelectorAll(".quiz-option").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const chosen = Number(btn.dataset.opt);
+      const ok = chosen === item.correct;
+      if (ok) quizScore++;
+
+      box.querySelectorAll(".quiz-option").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.correct) b.classList.add("correct");
+        else if (i === chosen && !ok) b.classList.add("wrong");
+      });
+
+      document.getElementById("quiz-fb").innerHTML = `
+        <div class="quiz-feedback">
+          <strong>${ok ? "Correct!" : "Not quite."}</strong> ${item.explain}
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-sm btn-primary" id="quiz-next">${quizIdx + 1 < QUIZ.length ? "Next question" : "See score"}</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("quiz-next").addEventListener("click", () => {
+        quizIdx++; quizAnswered = false; renderQuiz();
+      });
+    });
+  });
+}
+
+// Progress calculation
+function updateProgressUI() {
+  const total = QUESTIONS.length + MODULES.length + CROSS_TOPICS.length + FLASHCARDS.length;
+  const done = state.doneQuestions.length + state.doneModules.length + state.doneCross.length + state.gotCards.length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById("progress-label").textContent = `${pct}% ready`;
+  document.getElementById("progress-fill").style.width = `${pct}%`;
+
+  document.getElementById("stat-case").textContent = `${state.doneQuestions.length} / ${QUESTIONS.length}`;
+  document.getElementById("stat-modules").textContent = `${state.doneModules.length} / ${MODULES.length}`;
+  document.getElementById("stat-cross").textContent = `${state.doneCross.length} / ${CROSS_TOPICS.length}`;
+  document.getElementById("stat-cards").textContent = `${state.gotCards.length} / ${FLASHCARDS.length}`;
+}
+
+// Reset button
+document.getElementById("reset-progress").addEventListener("click", () => {
+  if (!confirm("Reset all saved study progress?")) return;
+  state = { ...DEFAULT_STATE };
+  saveState();
+  renderQuestions();
+  renderModules(document.getElementById("module-search").value);
+  renderCross(document.getElementById("cross-search").value);
+  renderCard();
+});
+
+// Init
+renderQuestions();
+renderModules();
+renderCross();
+renderCard();
+renderQuiz();
+updateProgressUI();
+</script>
+</body>
+</html>
