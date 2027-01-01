@@ -1396,8 +1396,8 @@
   <!-- FLASHCARDS & QUIZ TAB -->
   <section id="tab-practice" class="panel" role="tabpanel">
     <div class="card">
-      <h2>Active Recall: Bilingual Flashcards</h2>
-      <p class="muted">Tap the card to flip between the German exam concept and the plain-English answer. Your "Got it" progress saves automatically.</p>
+      <h2>Aktives Lernen: Lernkarten (Deutsch)</h2>
+      <p class="muted">Tippe auf die Karte zum Umdrehen — prüfungsrelevante Begriffe und Antworten auf einfachem Deutsch. Dein Fortschritt wird automatisch gespeichert.</p>
       <div class="q-filters" style="margin-top: 12px; margin-bottom: 6px;">
         <button class="pill active" data-fcfilter="all">All</button>
         <button class="pill" data-fcfilter="frameworks">Frameworks &amp; Herr Ritter</button>
@@ -2097,42 +2097,42 @@ const CROSS_TOPICS = [
   }
 ];
 
-/* ==================== DATA: FLASHCARDS (28) ==================== */
+/* ==================== DATA: FLASHCARDS (34, DEUTSCH) ==================== */
 const FLASHCARDS = [
-  { id: "f1", cat: "frameworks", catLabel: "Frameworks", q: "PESR-Schema", a: "P = Problem · E = Etiology/cause · S = Symptoms (evidence) · R = Resources (strengths). Used for CURRENT nursing problems." },
-  { id: "f2", cat: "frameworks", catLabel: "Frameworks", q: "PRFR-Schema", a: "P = Potentielles Problem (risk) · RF = Risikofaktoren · R = Ressourcen. No 'S' because it hasn't happened yet!" },
-  { id: "f3", cat: "frameworks", catLabel: "Frameworks", q: "SMART-Ziele", a: "Spezifisch · Messbar · Attraktiv/Ausführbar · Realistisch · Terminiert (always include WHO, WHAT measurable action, and WHEN)." },
-  { id: "f4", cat: "frameworks", catLabel: "Frameworks", q: "4 Prinzipien nach Beauchamp & Childress", a: "Autonomie (self-determination) · Fürsorge (do good) · Nicht-Schaden (do no harm) · Gerechtigkeit (fairness)." },
-  { id: "f5", cat: "frameworks", catLabel: "Herr Ritter", q: "Which ethical conflict appears in Herr Ritter?", a: "Autonomie (he refuses changes / feels lectured) vs. Fürsorge (nurse wants to prevent wounds & amputation)." },
-  { id: "f6", cat: "frameworks", catLabel: "Herr Ritter", q: "Main risks of Metformin®", a: "Common: nausea, diarrhea, stomach pain (take with food). Rare & dangerous: Laktatazidose (especially with kidney failure / contrast dye). Long-term: Vitamin B12 lack." },
-  { id: "f7", cat: "frameworks", catLabel: "Herr Ritter", q: "Which Dorothea Orem system fits Herr Ritter?", a: "Unterstützend-erzieherisches System (supportive-educative) — he can physically/mentally learn to manage his diabetes with guidance." },
-  { id: "f8", cat: "frameworks", catLabel: "Frameworks", q: "5 Phasen der Beratung", a: "1. Einstieg/Beziehung · 2. Bedarf/Analyse · 3. Zielformulierung · 4. Maßnahmenplanung · 5. Abschluss & Evaluation." },
-  { id: "f9", cat: "frameworks", catLabel: "Frameworks", q: "Information vs. Beratung vs. Schulung", a: "Information = quick facts. Beratung = personal dialogue for choices. Schulung = structured training + practicing skills." },
-  { id: "f10", cat: "modules", catLabel: "CE5 M8 Diabetes", q: "Hypoglykämie symptoms & threshold", a: "< 60–70 mg/dl. Fast onset! Sweating, shaking, hunger, confusion. Awake → fast sugar; unconscious → recovery position + emergency." },
-  { id: "f11", cat: "modules", catLabel: "CE5 M8 Diabetes", q: "3 typical late complications of diabetes", a: "Diabetische Polyneuropathie / Fußsyndrom, Retinopathie (eyes), Nephropathie (kidneys), plus heart attack/stroke." },
-  { id: "f12", cat: "modules", catLabel: "CE5 M8 Diabetes", q: "What is HbA1c?", a: "Long-term blood sugar average over the past 2–3 months." },
-  { id: "f13", cat: "modules", catLabel: "CE5 M4 Herz", q: "Left vs. Right heart failure symptoms", a: "Left = lungs (shortness of breath, cough, pulmonary edema). Right = body (leg edema, weight gain, neck vein swelling)." },
-  { id: "f14", cat: "modules", catLabel: "CE5 M9 Entlassung", q: "Goal of Entlassungsmanagement", a: "Prevent a Versorgungslücke (care gap) — starts within 24h of admission, checks 24h before & 48h after discharge." },
-  { id: "f15", cat: "modules", catLabel: "CE8 M7 ZNS", q: "FAST test for stroke (Schlaganfall)", a: "F = Face (droop) · A = Arms (weakness) · S = Speech (slurred) · T = Time (call 112 immediately!)." },
-  { id: "f16", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Parkinson main symptoms", a: "Rigor (stiffness), Tremor (shaking), Akinese/Bradykinese (slow movement), postural instability." },
-  { id: "f17", cat: "modules", catLabel: "CE9 M1 Alter", q: "What is Exsikkose & why is it common in older adults?", a: "Dehydration — older adults naturally feel less thirst, so nurses must offer drinks visibly and track intake." },
-  { id: "f18", cat: "modules", catLabel: "CE9 M1 Alter", q: "Polypharmazie", a: "Taking 5 or more medications daily — increases interactions, confusion, and fall risk." },
-  { id: "f19", cat: "modules", catLabel: "CE10 M4 Kind", q: "Pseudokrupp typical signs & first aid", a: "Barking cough, hoarseness, stridor. First aid: stay calm, hold upright, cool moist air, soothe the child." },
-  { id: "f20", cat: "modules", catLabel: "CE10 M5 Haut", q: "Fingertest for Dekubitus", a: "Press lightly on reddened skin: if it stays red (does NOT blanch white), it is a Grade 1 Dekubitus → relieve pressure immediately." },
-  { id: "f21", cat: "modules", catLabel: "CE10 M5 Haut", q: "Intertrigo", a: "Skin irritation in moist folds (groin, under breasts). Prevent by patting dry, breathable clothes, cotton gauze strips." },
-  { id: "f22", cat: "cross", catLabel: "Recht", q: "Schweigepflicht (§ 203 StGB)", a: "Legal duty to keep patient data confidential — even from family members without the patient's consent." },
-  { id: "f23", cat: "cross", catLabel: "Recht", q: "Dokumentationspflicht (§ 630f BGB)", a: "Record all relevant facts, vitals, meds, care, and patient refusals objectively, accurately, and promptly." },
-  { id: "f24", cat: "cross", catLabel: "Recht", q: "Freiheitsentziehende Maßnahmen (FEM)", a: "Bed rails, belts, locked doors require patient consent OR court/judge approval (§ 1831 BGB)." },
-  { id: "f25", cat: "cross", catLabel: "Kommunikation", q: "4-Ohren-Modell (Schulz von Thun)", a: "Sachebene (facts) · Selbstoffenbarung (about speaker) · Beziehung (relationship) · Appell (what you want done)." },
-  { id: "f26", cat: "cross", catLabel: "Kommunikation", q: "Carl Rogers' 3 attitudes", a: "Empathie (understanding) · Wertschätzung (respect) · Kongruenz (authenticity/genuineness)." },
-  { id: "f27", cat: "cross", catLabel: "Notfall", q: "ABCDE schema", a: "Airway · Breathing · Circulation · Disability (consciousness, pupils, BG!) · Exposure (skin, injuries, temp)." },
-  { id: "f28", cat: "cross", catLabel: "Notfall", q: "Adult CPR ratio (Reanimation)", a: "30 chest compressions : 2 rescue breaths (100–120/min, 5–6 cm depth) + AED as soon as available." },
-  { id: "f29", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Definition: Schlaganfall (Apoplex)", a: "DE: Plötzlich auftretende Durchblutungsstörung im Gehirn (ischämisch = Gefäßverschluss ~80 %, hämorrhagisch = Hirnblutung ~20 %).\nEN: Sudden blocked blood flow or bleeding in the brain." },
-  { id: "f30", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Definition: Epilepsie", a: "DE: Chronische Erkrankung des ZNS mit wiederholten epileptischen Anfällen durch unkontrollierte elektrische Entladungen im Gehirn.\nEN: Chronic CNS condition with repeated seizures from sudden electrical bursts." },
-  { id: "f31", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Status epilepticus — wann ist es ein Notfall?", a: "DE: Wenn ein Anfall länger als 5 Minuten dauert oder mehrere Anfälle ohne Bewusstseinserholung folgen → sofort 112 / Notarzt!\nEN: Seizure lasting > 5 min or back-to-back without waking." },
-  { id: "f32", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Definition: Demenz", a: "DE: Chronischer, meist fortschreitender Verlust geistiger Fähigkeiten (Gedächtnis, Orientierung, Sprache, Denken). Häufigste Form: Alzheimer-Demenz.\nEN: Chronic progressive loss of memory, orientation, language & thinking." },
-  { id: "f33", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Was ist Validation bei Demenz?", a: "DE: Die Gefühle und innere Realität des Menschen mit Demenz ernst nehmen und anerkennen — nicht korrigieren oder ausdiskutieren.\nEN: Acknowledge feelings without arguing or correcting." },
-  { id: "f34", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Unterschied: Demenz vs. Delir", a: "DE: Demenz beginnt langsam (Monate/Jahre). Delir ist eine plötzliche Verwirrtheit (z. B. durch Exsikkose, Infekt, Schmerz, Medikamente) → sofort abklären!\nEN: Dementia = slow; Delirium = sudden & reversible if treated." }
+  { id: "f1", cat: "frameworks", catLabel: "Grundlagen", q: "Was bedeutet das PESR-Schema?", a: "P = Pflegeproblem · E = Einflussfaktoren/Ursache · S = Symptome (Beweise im Text) · R = Ressourcen (Stärken). Für AKTUELLE Pflegeprobleme." },
+  { id: "f2", cat: "frameworks", catLabel: "Grundlagen", q: "Was bedeutet das PRFR-Schema?", a: "P = Potentielles Problem (Risiko) · RF = Risikofaktoren · R = Ressourcen. Kein „S“, weil das Problem noch nicht eingetreten ist!" },
+  { id: "f3", cat: "frameworks", catLabel: "Grundlagen", q: "Wofür steht SMART bei Pflegezielen?", a: "Spezifisch · Messbar · Attraktiv/Ausführbar · Realistisch · Terminiert (immer: WER, WAS überprüfbar und BIS WANN)." },
+  { id: "f4", cat: "frameworks", catLabel: "Grundlagen", q: "Die 4 medizinethischen Prinzipien nach Beauchamp & Childress", a: "Autonomie (Selbstbestimmung) · Fürsorge (Wohltun) · Nicht-Schaden (Non-Malefizienz) · Gerechtigkeit (faire Behandlung)." },
+  { id: "f5", cat: "frameworks", catLabel: "Herr Ritter", q: "Welcher ethische Konflikt tritt bei Herrn Ritter auf?", a: "Autonomie (er lehnt Veränderungen ab / fühlt sich bevormundet) vs. Fürsorge (Pflegekraft will Wunden und Amputation verhindern)." },
+  { id: "f6", cat: "frameworks", catLabel: "Herr Ritter", q: "Nebenwirkungen & Hauptrisiko von Metformin®", a: "Häufig: Übelkeit, Durchfall, Bauchschmerzen (mit Essen einnehmen). Selten & gefährlich: Laktatazidose (Niereninsuffizienz, Kontrastmittel!). Langfristig: Vitamin-B12-Mangel." },
+  { id: "f7", cat: "frameworks", catLabel: "Herr Ritter", q: "Welches System nach Dorothea Orem passt zu Herrn Ritter?", a: "Das unterstützend-erzieherische System — er ist geistig und körperlich grundsätzlich fähig, braucht aber Beratung, Anleitung und Motivation." },
+  { id: "f8", cat: "frameworks", catLabel: "Grundlagen", q: "Die 5 Phasen der Beratung", a: "1. Einstieg & Beziehungsaufbau · 2. Bedarf & Analyse · 3. Zielformulierung · 4. Maßnahmenplanung · 5. Abschluss & Evaluation." },
+  { id: "f9", cat: "frameworks", catLabel: "Grundlagen", q: "Unterschied: Information, Beratung und Schulung", a: "Information = kurze, sachliche Fakten. Beratung = individueller Dialog zur Lösungsfindung. Schulung = geplantes Lernen mit praktischen Übungen." },
+  { id: "f10", cat: "modules", catLabel: "CE5 M8 Diabetes", q: "Hypoglykämie — Grenzwert, Symptome & Maßnahme", a: "< 60–70 mg/dl. Schneller Beginn! Zittern, Kaltschweiß, Heißhunger, Verwirrtheit. Wach → schneller Zucker (Traubenzucker/Saft). Bewusstlos → stabile Seitenlage + 112!" },
+  { id: "f11", cat: "modules", catLabel: "CE5 M8 Diabetes", q: "3 typische Spätfolgen bei schlechtem Diabetes", a: "Diabetische Polyneuropathie / Fußsyndrom, diabetische Retinopathie (Augen), diabetische Nephropathie (Nieren) sowie Herzinfarkt & Schlaganfall." },
+  { id: "f12", cat: "modules", catLabel: "CE5 M8 Diabetes", q: "Was ist der HbA1c-Wert?", a: "Das Langzeit-Blutzuckergedächtnis: zeigt den durchschnittlichen Blutzuckerwert der letzten 2–3 Monate." },
+  { id: "f13", cat: "modules", catLabel: "CE5 M4 Herz", q: "Links- vs. Rechtsherzinsuffizienz", a: "Linksherz: Rückstau in die Lunge (Atemnot/Dyspnoe, Husten, Lungenödem). Rechtsherz: Rückstau in den Körper (Beinödeme, Gewichtszunahme, gestaute Halsvenen)." },
+  { id: "f14", cat: "modules", catLabel: "CE5 M9 Entlassung", q: "Ziel des Entlassungsmanagements", a: "Eine Versorgungslücke vermeiden! Beginnt innerhalb von 24 Std. nach Aufnahme, Kontrolle 24 Std. vor und Evaluation 48 Std. nach Entlassung." },
+  { id: "f15", cat: "modules", catLabel: "CE8 M7 ZNS", q: "FAST-Test beim Schlaganfall", a: "F = Face (Gesicht/hängender Mundwinkel) · A = Arms (Armschwäche) · S = Speech (Sprachstörung) · T = Time (sofort 112!)." },
+  { id: "f16", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Hauptsymptome bei Morbus Parkinson", a: "Rigor (Muskelsteifigkeit), Tremor (Zittern), Akinese/Bradykinese (Bewegungsverlangsamung) und Haltungsinstabilität." },
+  { id: "f17", cat: "modules", catLabel: "CE9 M1 Alter", q: "Was ist Exsikkose und warum bei Älteren häufig?", a: "Austrocknung / Flüssigkeitsmangel. Im Alter lässt das Durstgefühl stark nach — deshalb regelmäßig Getränke sichtbar anbieten und Trinkmenge beobachten." },
+  { id: "f18", cat: "modules", catLabel: "CE9 M1 Alter", q: "Was bedeutet Polypharmazie?", a: "Die tägliche Einnahme von 5 oder mehr Medikamenten — erhöht das Risiko für Wechselwirkungen, Verwirrtheit und Stürze." },
+  { id: "f19", cat: "modules", catLabel: "CE10 M4 Kind", q: "Pseudokrupp — Symptome & Erste Hilfe", a: "Bellender Husten, Heiserkeit, Atemgeräusch (Stridor). Erste Hilfe: ruhig bleiben, Kind aufrecht halten, kühle feuchte Luft, beruhigen." },
+  { id: "f20", cat: "modules", catLabel: "CE10 M5 Haut", q: "Was prüft der Fingertest beim Dekubitus?", a: "Leicht auf eine gerötete Hautstelle drücken: Bleibt sie rot (verblasst NICHT weiß), liegt ein Dekubitus Grad 1 vor → sofortige Druckentlastung!" },
+  { id: "f21", cat: "modules", catLabel: "CE10 M5 Haut", q: "Was ist Intertrigo?", a: "Entzündliche Hautreizung in feuchten Hautfalten (z. B. Leiste, unter der Brust). Vorbeugen: gut abtupfen, luftige Kleidung, Baumwollkompressen." },
+  { id: "f22", cat: "cross", catLabel: "Recht", q: "Schweigepflicht (§ 203 StGB)", a: "Gesetzliche Pflicht, alle Patientendaten vertraulich zu behandeln — auch gegenüber Angehörigen ohne ausdrückliche Einwilligung des Patienten." },
+  { id: "f23", cat: "cross", catLabel: "Recht", q: "Dokumentationspflicht (§ 630f BGB)", a: "Alle wichtigen Fakten, Werte, Medikamente, Maßnahmen und Ablehnungen zeitnah, sachlich, vollständig und fälschungssicher dokumentieren." },
+  { id: "f24", cat: "cross", catLabel: "Recht", q: "Freiheitsentziehende Maßnahmen (FEM, § 1831 BGB)", a: "Bettgitter, Gurte oder abgeschlossene Türen sind nur mit Einwilligung des Patienten ODER richterlichem Beschluss erlaubt!" },
+  { id: "f25", cat: "cross", catLabel: "Kommunikation", q: "Das 4-Ohren-Modell (Schulz von Thun)", a: "Sachebene (Fakten) · Selbstoffenbarung (über den Sender) · Beziehung (wie man zueinander steht) · Appell (was getan werden soll)." },
+  { id: "f26", cat: "cross", catLabel: "Kommunikation", q: "Die 3 Grundhaltungen nach Carl Rogers", a: "Empathie (einfühlendes Verstehen) · Wertschätzung (Respekt) · Kongruenz (Echtheit/Authentizität)." },
+  { id: "f27", cat: "cross", catLabel: "Notfall", q: "ABCDE-Schema im Notfall", a: "Airway (Atemweg) · Breathing (Atmung/SpO2) · Circulation (Kreislauf/Puls/RR) · Disability (Bewusstsein/Pupillen/BZ!) · Exposure (Verletzungen/Temperatur)." },
+  { id: "f28", cat: "cross", catLabel: "Notfall", q: "Reanimation beim Erwachsenen (BLS)", a: "30 Herzdruckmassagen : 2 Beatmungen (100–120/min, 5–6 cm tief) und sobald verfügbar einen AED anschließen." },
+  { id: "f29", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Definition: Schlaganfall (Apoplex)", a: "Plötzlich auftretende Durchblutungsstörung im Gehirn (ischämisch = Gefäßverschluss ca. 80 %, hämorrhagisch = Hirnblutung ca. 20 %)." },
+  { id: "f30", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Definition: Epilepsie", a: "Chronische Erkrankung des ZNS mit wiederholten epileptischen Anfällen durch plötzliche, unkontrollierte elektrische Entladungen im Gehirn." },
+  { id: "f31", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Status epilepticus — wann ist es ein Notfall?", a: "Wenn ein Anfall länger als 5 Minuten dauert oder mehrere Anfälle ohne Bewusstseinserholung folgen → sofort 112 / Notarzt!" },
+  { id: "f32", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Definition: Demenz", a: "Chronischer, meist fortschreitender Verlust geistiger Fähigkeiten (Gedächtnis, Orientierung, Sprache, Denken). Häufigste Form: Alzheimer-Demenz." },
+  { id: "f33", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Was ist Validation bei Demenz?", a: "Die Gefühle und innere Realität des Menschen mit Demenz ernst nehmen und anerkennen — nicht ständig korrigieren oder diskutieren." },
+  { id: "f34", cat: "modules", catLabel: "CE8 M7 ZNS", q: "Unterschied: Demenz vs. Delir", a: "Demenz beginnt langsam (Monate/Jahre). Delir ist eine plötzliche Verwirrtheit (z. B. durch Exsikkose, Infekt, Schmerz, Medikamente) → sofort ärztlich abklären!" }
 ];
 
 /* ==================== DATA: QUIZ (14) ==================== */
