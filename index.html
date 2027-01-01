@@ -838,26 +838,20 @@
   .charlie-dock:hover { animation-play-state: paused; }
 
   .charlie-peeker {
-    width: 78px;
-    height: 58px;
-    overflow: hidden;
-    margin-bottom: -11px;
+    width: 82px;
+    height: auto;
+    margin-bottom: -14px;
     pointer-events: none;
     position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 3px 6px rgba(24, 36, 33, 0.12));
+    z-index: 4;
+    filter: drop-shadow(0 3px 6px rgba(24, 36, 33, 0.14));
   }
   .mochi-fab-img {
-    width: 96px;
-    height: 96px;
-    object-fit: cover;
-    object-position: center top;
-    margin: -16px 0 0 -9px;
+    width: 100%;
+    height: auto;
     display: block;
-    mix-blend-mode: multiply;
-    border-radius: 0;
-    border: none;
     background: transparent;
+    border: none;
   }
 
   .mochi-fab {
@@ -885,11 +879,9 @@
   .mochi-head-img {
     width: 42px;
     height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center 45%;
-    background: #F6F8F7;
-    border: 1.5px solid var(--border);
+    object-fit: contain;
+    background: transparent;
+    border: none;
     flex-shrink: 0;
   }
 
@@ -1405,7 +1397,7 @@
 
 <div class="charlie-dock" id="charlie-dock">
   <div class="charlie-peeker" id="charlie-peeker" aria-hidden="true">
-    <img class="mochi-fab-img" id="mochi-fab-img" src="assets/mochi-peek.jpg" alt="">
+    <img class="mochi-fab-img" id="mochi-fab-img" src="assets/mochi-peek.png" alt="">
   </div>
   <button class="mochi-fab" id="mochi-fab" type="button" aria-expanded="false" aria-controls="mochi-panel" aria-label="Ask Charlie">
     <span>Ask Charlie</span>
@@ -1415,7 +1407,7 @@
 <aside class="mochi-panel" id="mochi-panel" aria-label="Charlie study assistant">
   <div class="mochi-head">
     <div class="mochi-id">
-      <img class="mochi-head-img" id="mochi-head-img" src="assets/mochi-idle.jpg" alt="Charlie">
+      <img class="mochi-head-img" id="mochi-head-img" src="assets/mochi-idle.png" alt="Charlie">
       <div>
         <div class="mochi-title">Charlie</div>
         <div class="mochi-sub" id="charlie-sub">Study buddy · smart offline mode</div>
@@ -2829,12 +2821,12 @@ updateProgressUI();
   function setMood(mood, revertMs = 0) {
     if (moodTimer) { clearTimeout(moodTimer); moodTimer = null; }
     if (mood === "happy") {
-      headImg.src = "assets/mochi-happy.jpg";
-      fabImg.src = "assets/mochi-happy.jpg";
+      headImg.src = "assets/mochi-happy.png";
+      fabImg.src = "assets/mochi-happy.png";
       triggerWave();
     } else if (mood === "idle") {
-      headImg.src = "assets/mochi-idle.jpg";
-      fabImg.src = "assets/mochi-peek.jpg";
+      headImg.src = "assets/mochi-idle.png";
+      fabImg.src = "assets/mochi-peek.png";
     }
     if (revertMs > 0) {
       moodTimer = setTimeout(() => setMood("idle"), revertMs);
