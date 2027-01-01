@@ -2974,10 +2974,13 @@ Her exam syllabus:
       .replace(/\n/g, "<br>");
   }
 
+  const PROXY_URL = window.location.hostname.endsWith("vercel.app")
+    ? "/api/chat"
+    : "https://pflege-study.vercel.app/api/chat";
+
   async function askLiveLLM(userMsg) {
     const apiKey = getApiKey();
     const provider = getProvider(apiKey);
-    if (!apiKey || !provider) return false;
 
     const typingDiv = document.createElement("div");
     typingDiv.className = "mochi-msg bot";
@@ -2987,7 +2990,7 @@ Her exam syllabus:
 
     try {
       let reply = "";
-      if (provider === "openai") {
+      if (apiKey && provider === "openai") {
         const messages = [
           { role: "system", content: buildSystemContext() },
           ...chatHistory.slice(-6).map(m => ({ role: m.role === "model" ? "assistant" : "user", content: m.parts[0].text })),
@@ -3009,7 +3012,7 @@ Her exam syllabus:
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         reply = data?.choices?.[0]?.message?.content || "";
-      } else {
+      } else if (apiKey && provider === "gemini") {
         const contents = [
           ...chatHistory.slice(-6),
           { role: "user", parts: [{ text: userMsg }] }
@@ -3026,10 +3029,28 @@ Her exam syllabus:
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      } else {
+        // Automatic shared proxy (keeps API key secret on Vercel!)
+        const messages = [
+          ...chatHistory.slice(-6).map(m => ({ role: m.role === "model" ? "assistant" : "user", content: m.parts[0].text })),
+          { role: "user", content: userMsg }
+        ];
+        const res = await fetch(PROXY_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ system: buildSystemContext(), messages })
+        });
+        if (!res.ok) {
+          // Proxy not configured with key yet — fall back silently to offline search
+          typingDiv.remove();
+          return false;
+        }
+        const data = await res.json();
+        reply = data?.reply || "";
       }
 
       typingDiv.remove();
-      if (!reply) throw new Error("Empty reply");
+      if (!reply) return false;
 
       chatHistory.push({ role: "user", parts: [{ text: userMsg }] });
       chatHistory.push({ role: "model", parts: [{ text: reply }] });
