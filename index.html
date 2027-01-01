@@ -2764,13 +2764,67 @@ updateProgressUI();
     };
   }
 
+  // Preload all 5 animation frames so swaps never flicker
+  [
+    "assets/mochi-peek.png",
+    "assets/mochi-idle.png",
+    "assets/mochi-happy.png",
+    "assets/charlie-wave-b.png",
+    "assets/charlie-blink.png"
+  ].forEach(src => { const i = new Image(); i.src = src; });
+
+  let waveTimer = null;
+  let blinkInterval = null;
+  let currentMood = "idle";
+
+  const SWEET_LINES = [
+    "Hi Anju! I’m Charlie — tap me anytime!",
+    "You are so beautiful, Anju.",
+    "Du bist wunderschön, Anju.",
+    "Ich bin so stolz auf dich, Anju!",
+    "So smart and so pretty, Anju.",
+    "Du schaffst das, mein Schatz.",
+    "Du machst mich jeden Tag glücklich, Anju.",
+    "You’re going to be the best nurse ever, Anju.",
+    "So klug und so wunderschön, Anju."
+  ];
+  let sweetIdx = 0;
+
+  function playWaveFrames(cycles = 4) {
+    if (waveTimer) { clearInterval(waveTimer); waveTimer = null; }
+    const frames = ["assets/mochi-happy.png", "assets/charlie-wave-b.png"];
+    let step = 0;
+    const total = cycles * 2;
+    headImg.src = frames[0];
+    fabImg.src = frames[0];
+    waveTimer = setInterval(() => {
+      step++;
+      if (step >= total) {
+        clearInterval(waveTimer);
+        waveTimer = null;
+        return;
+      }
+      const frame = frames[step % 2];
+      headImg.src = frame;
+      fabImg.src = frame;
+    }, 260);
+  }
+
+  function startBlinkLoop() {
+    if (blinkInterval) clearInterval(blinkInterval);
+    blinkInterval = setInterval(() => {
+      if (currentMood !== "idle" || waveTimer) return;
+      headImg.src = "assets/charlie-blink.png";
+      setTimeout(() => {
+        if (currentMood === "idle" && !waveTimer) {
+          headImg.src = "assets/mochi-idle.png";
+        }
+      }, 190);
+    }, 4800);
+  }
+
   function triggerWave() {
-    [peekerEl, headImg].forEach(el => {
-      if (!el) return;
-      el.classList.remove("waving");
-      void el.offsetWidth;
-      el.classList.add("waving");
-    });
+    playWaveFrames(4);
   }
 
   function showBubble(text) {
@@ -2785,11 +2839,11 @@ updateProgressUI();
 
   function setMood(mood, revertMs = 0) {
     if (moodTimer) { clearTimeout(moodTimer); moodTimer = null; }
+    currentMood = mood;
     if (mood === "happy") {
-      headImg.src = "assets/mochi-happy.png";
-      fabImg.src = "assets/mochi-happy.png";
-      triggerWave();
+      playWaveFrames(4);
     } else if (mood === "idle") {
+      if (waveTimer) { clearInterval(waveTimer); waveTimer = null; }
       headImg.src = "assets/mochi-idle.png";
       fabImg.src = "assets/mochi-peek.png";
     }
@@ -2797,6 +2851,8 @@ updateProgressUI();
       moodTimer = setTimeout(() => setMood("idle"), revertMs);
     }
   }
+
+  startBlinkLoop();
 
   function escapeHtml(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -2831,8 +2887,8 @@ updateProgressUI();
     const modList = MODULES.map(m => `${m.code} ${m.title} (${m.enTitle})`).join("; ");
     const crossList = CROSS_TOPICS.map(c => c.title.replace(/&amp;/g, "&")).join("; ");
     const rem = getRemainingSummary();
-    return `You are Charlie, a warm, calm, affectionate little Chihuahua study buddy helping Anjala (whom you affectionately call Anju), a German nursing student (Pflegefachfrau trainee), prepare for her exam without feeling overwhelmed.
-Keep answers concise, friendly, natural, and bilingual when helpful (simple German exam definitions/terms + plain English explanations). Never sound robotic or repeat canned phrases.
+    return `You are Charlie, a warm, calm, affectionate little Chihuahua study buddy made by Anjala’s boyfriend for her (her full name is Anjala, affectionately call her Anju). She is a German nursing student (Pflegefachfrau trainee) preparing for her exam without feeling overwhelmed.
+Keep answers concise, friendly, natural, and bilingual when helpful (simple German exam definitions/terms + plain English explanations). Occasionally slip in a sweet, genuine compliment to her in English or German (e.g. "Du bist wunderschön, Anju", "You are so smart and beautiful, Anju", "Ich bin so stolz auf dich"). Never sound robotic or repeat canned phrases.
 Her live study progress right now:
 ${rem.text}
 Her exam syllabus:
@@ -2932,7 +2988,19 @@ Her exam syllabus:
   }
 
   updateKeyUI();
-  setTimeout(() => showBubble("Hi Anju! I’m Charlie — tap me anytime!"), 700);
+  setTimeout(() => showBubble(SWEET_LINES[0]), 700);
+  setInterval(() => {
+    if (!bubbleDismissed && !panel.classList.contains("open")) {
+      sweetIdx = 1 + Math.floor(Math.random() * (SWEET_LINES.length - 1));
+      showBubble(SWEET_LINES[sweetIdx]);
+      playWaveFrames(2);
+      setTimeout(() => {
+        if (currentMood === "idle" && !waveTimer) {
+          fabImg.src = "assets/mochi-peek.png";
+        }
+      }, 1200);
+    }
+  }, 19000);
 
   bubbleEl.addEventListener("click", e => {
     if (e.target === bubbleClose) return;
