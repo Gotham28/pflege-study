@@ -1097,8 +1097,57 @@
     .mochi-panel { right: 12px; bottom: 114px; max-height: calc(100vh - 140px); }
   }
 
+  /* Break Song Mini-Player */
+  .break-player {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 82;
+    width: min(320px, calc(100vw - 32px));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(24, 36, 33, 0.18);
+    overflow: hidden;
+    display: none;
+  }
+  .break-player.open { display: block; }
+  .break-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .break-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #182421;
+  }
+  .break-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .break-foot {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
   @media print {
-    .topbar, .q-filters, .search-wrap, .fc-controls, .page-foot, .btn-row, .charlie-dock, .charlie-bubble, .mochi-panel { display: none !important; }
+    .topbar, .q-filters, .search-wrap, .fc-controls, .page-foot, .btn-row, .charlie-dock, .charlie-bubble, .mochi-panel, .break-player { display: none !important; }
     .panel { display: block !important; page-break-after: always; }
     .q-body, .module-body { display: block !important; }
     .card, .q-card, .module-card { break-inside: avoid; border: 1px solid #ccc; }
@@ -1141,6 +1190,7 @@
         <button class="btn btn-primary" data-goto="case">Start with Herr Ritter case</button>
         <button class="btn" data-goto="modules">Browse 8 modules</button>
         <button class="btn" data-goto="practice">Practice flashcards</button>
+        <button class="btn" id="open-break-song" type="button">Take a break · song</button>
       </div>
     </div>
 
@@ -1436,11 +1486,25 @@
     <button class="mochi-chip" type="button" data-mochi="overwhelmed">Feeling stuck</button>
     <button class="mochi-chip" type="button" data-mochi="next">Next tiny step</button>
     <button class="mochi-chip" type="button" data-mochi="timer">5-min timer</button>
+    <button class="mochi-chip" type="button" data-mochi="break">Break song</button>
   </div>
   <form class="mochi-form" id="mochi-form">
     <input class="mochi-input" id="mochi-input" type="text" placeholder="Ask Charlie anything..." autocomplete="off">
     <button class="btn btn-sm btn-primary" type="submit">Send</button>
   </form>
+</aside>
+
+<!-- Break Song Mini-Player -->
+<aside class="break-player" id="break-player" aria-label="Break song player">
+  <div class="break-head">
+    <span>Take a breather, Anju</span>
+    <button class="mochi-close" id="break-close" type="button" aria-label="Close song player">&times;</button>
+  </div>
+  <div class="break-frame" id="break-frame"></div>
+  <div class="break-foot">
+    <span>Rest helps memory stick.</span>
+    <a href="https://youtu.be/pkP8YkRGNIo" target="_blank" rel="noopener noreferrer">Open in YouTube</a>
+  </div>
 </aside>
 
 <script>
@@ -3066,6 +3130,24 @@ Her exam syllabus:
     return bestScore >= 2 ? best : null;
   }
 
+  const breakPlayer = document.getElementById("break-player");
+  const breakFrame = document.getElementById("break-frame");
+  const breakClose = document.getElementById("break-close");
+  const openBreakBtn = document.getElementById("open-break-song");
+
+  function openBreakSong() {
+    breakFrame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/pkP8YkRGNIo?rel=0&playsinline=1" title="Break song for Anju" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    breakPlayer.classList.add("open");
+  }
+
+  function closeBreakSong() {
+    breakPlayer.classList.remove("open");
+    breakFrame.innerHTML = "";
+  }
+
+  if (openBreakBtn) openBreakBtn.addEventListener("click", openBreakSong);
+  if (breakClose) breakClose.addEventListener("click", closeBreakSong);
+
   function handlePreset(kind) {
     if (kind === "motivate") {
       setMood("happy", 4500);
@@ -3082,6 +3164,10 @@ Her exam syllabus:
       setMood("idle");
       startTimer(300);
       addMsg("Started a gentle <strong>5-minute focus timer</strong>. Pick one small card and just focus until it ends.");
+    } else if (kind === "break") {
+      setMood("happy", 3000);
+      openBreakSong();
+      addMsg("Opened your break song, Anju. Take a calm breather whenever you need — I’ll keep your place right here.");
     }
   }
 
