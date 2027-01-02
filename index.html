@@ -1249,6 +1249,53 @@
     margin-top: 8px;
     min-height: 1.1em;
   }
+  .mem-hook {
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: var(--warn-soft);
+    border: 1px solid #EED9B3;
+    font-size: 0.84rem;
+    color: var(--ink);
+  }
+  .mem-hook strong { color: var(--warn); }
+  .mem-recall-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .mem-recall-input {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.9rem;
+    background: var(--surface);
+  }
+  .mem-recall-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .mem-recall-res {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 0.82rem;
+  }
+  .mem-chip {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .mem-chip.hit { background: var(--good-soft); color: var(--good); }
+  .mem-chip.miss { background: var(--warn-soft); color: var(--warn); }
+  .mem-foot {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .mem-item.memorized { border-color: #9EC9B8; }
 
   @media print {
     .topbar, .q-filters, .search-wrap, .fc-controls, .mem-controls, .page-foot, .btn-row, .charlie-dock, .charlie-bubble, .mochi-panel, .break-player { display: none !important; }
@@ -1544,17 +1591,22 @@
     </div>
   </section>
 
-  <!-- MEMORY SHEET TAB (Blur & Reveal + Fill-in-the-Blank) -->
+  <!-- MEMORY SHEET TAB (Blur & Reveal + Fill-in-the-Blank + Say it back) -->
   <section id="tab-memory" class="panel" role="tabpanel">
     <div class="card">
-      <h2>Memory Sheet — Auswendiglernen</h2>
-      <p class="muted">Short, exam-ready blocks built for fast byhearting. Recite out loud, then tap to check — switch between <strong>Blur &amp; Reveal</strong> and <strong>Fill-in-the-Blank</strong> anytime.</p>
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <h2>Memory Sheet — Auswendiglernen</h2>
+        <span class="mod-code" id="mem-progress">0 / 20 memorized</span>
+      </div>
+      <p class="muted">Short, sticky exam blocks with <strong>1-second memory hooks (Merksatz)</strong>. Pick a mode, hide what you already know, and lock the rest in.</p>
       <div class="mem-controls">
         <div class="btn-row">
           <button class="pill active" type="button" data-memmode="blur">Blur &amp; Reveal</button>
           <button class="pill" type="button" data-memmode="cloze">Fill-in-the-Blank</button>
+          <button class="pill" type="button" data-memmode="recall">Say it back</button>
         </div>
         <div class="btn-row">
+          <button class="pill" type="button" id="mem-filter-todo">Still learning only</button>
           <button class="btn btn-sm" type="button" id="mem-hide-all">Hide all</button>
           <button class="btn btn-sm" type="button" id="mem-show-all">Show all</button>
         </div>
@@ -1641,7 +1693,8 @@ const DEFAULT_STATE = {
   doneQuestions: [],
   doneModules: [],
   doneCross: [],
-  gotCards: []
+  gotCards: [],
+  doneMemory: []
 };
 
 function loadState() {
@@ -1653,7 +1706,8 @@ function loadState() {
       doneQuestions: Array.isArray(parsed.doneQuestions) ? parsed.doneQuestions : [],
       doneModules: Array.isArray(parsed.doneModules) ? parsed.doneModules : [],
       doneCross: Array.isArray(parsed.doneCross) ? parsed.doneCross : [],
-      gotCards: Array.isArray(parsed.gotCards) ? parsed.gotCards : []
+      gotCards: Array.isArray(parsed.gotCards) ? parsed.gotCards : [],
+      doneMemory: Array.isArray(parsed.doneMemory) ? parsed.doneMemory : []
     };
   } catch {
     return { ...DEFAULT_STATE };
@@ -2769,31 +2823,32 @@ document.getElementById("fc-learning").addEventListener("click", () => {
   renderCard();
 });
 
-/* ==================== MEMORY SHEET (BLUR & REVEAL + CLOZE) ==================== */
+/* ==================== MEMORY SHEET (BLUR & REVEAL + CLOZE + SAY IT BACK) ==================== */
 const MEMORY_ITEMS = [
-  { tag: "CE8 M7", term: "Schlaganfall (Apoplex)", de: "Plötzlich auftretende [[Durchblutungsstörung]] im Gehirn: [[ischämisch]] (Gefäßverschluss, ca. 80 %) oder [[hämorrhagisch]] (Hirnblutung, ca. 20 %).", en: "Sudden blocked [[blood flow]] in the brain: [[ischemic]] (blocked vessel, ~80%) or [[hemorrhagic]] (bleeding, ~20%)." },
-  { tag: "CE8 M7", term: "FAST-Test (Schlaganfall)", de: "[[Face]] (hängender Mundwinkel) · [[Arms]] (Armschwäche) · [[Speech]] (Sprachstörung) · [[Time]] (sofort 112!).", en: "[[Face]] (droop) · [[Arms]] (weakness) · [[Speech]] (slurred) · [[Time]] (call 112!)." },
-  { tag: "CE8 M7", term: "Epilepsie", de: "Chronische Erkrankung des [[ZNS]] mit wiederholten Anfällen durch unkontrollierte [[elektrische Entladungen]] im Gehirn.", en: "Chronic [[CNS]] condition with repeated seizures from uncontrolled [[electrical bursts]] in the brain." },
-  { tag: "CE8 M7", term: "Status epilepticus (Notfall)", de: "Anfall dauert länger als [[5 Minuten]] oder mehrere Anfälle ohne Bewusstseinserholung → sofort [[112]]. Nie [[festhalten]] / nichts in den Mund!", en: "Seizure lasting over [[5 minutes]] or repeated without waking → call [[112]]. Never [[restrain]] or put anything in mouth!" },
-  { tag: "CE8 M7", term: "Demenz", de: "Chronischer, meist fortschreitender Verlust [[geistiger Fähigkeiten]] (Gedächtnis, Orientierung, Sprache, Denken). Häufigste Form: [[Alzheimer]].", en: "Chronic, usually progressive loss of [[cognitive skills]] (memory, orientation, speech, thinking). Most common: [[Alzheimer’s]]." },
-  { tag: "CE8 M7", term: "Validation & Demenz vs. Delir", de: "[[Validation]] = Gefühle anerkennen, nicht korrigieren. Demenz beginnt [[langsam]] (Monate/Jahre); [[Delir]] ist plötzlich (Exsikkose, Infekt, Schmerz).", en: "[[Validation]] = acknowledge feelings without arguing. Dementia starts [[slowly]]; [[Delirium]] is sudden (dehydration, infection, pain)." },
-  { tag: "CE1 M6", term: "PESR-Schema (aktuell)", de: "[[Problem]] · [[Einflussfaktoren]] / Ursache · [[Symptome]] (Beweise) · [[Ressourcen]] (Stärken).", en: "[[Problem]] · [[Etiology]] / cause · [[Symptoms]] (evidence) · [[Resources]] (strengths)." },
-  { tag: "CE1 M6", term: "PRFR-Schema (potentiell)", de: "[[Potentielles Problem]] (Risiko) · [[Risikofaktoren]] · [[Ressourcen]]. Kein S, da noch nicht eingetreten!", en: "[[Potential Problem]] (risk) · [[Risk factors]] · [[Resources]]. No S because it hasn’t happened yet!" },
-  { tag: "CE1 M6", term: "SMART-Ziele", de: "[[Spezifisch]] · [[Messbar]] · [[Attraktiv]] / Ausführbar · [[Realistisch]] · [[Terminiert]] (Wer, Was, Bis wann).", en: "[[Specific]] · [[Measurable]] · [[Achievable]] · [[Realistic]] · [[Time-bound]] (Who, What, By when)." },
-  { tag: "Ethik", term: "Beauchamp & Childress (4 Prinzipien)", de: "[[Autonomie]] (Selbstbestimmung) · [[Fürsorge]] (Wohltun) · [[Nicht-Schaden]] · [[Gerechtigkeit]].", en: "[[Autonomy]] · [[Beneficence]] (do good) · [[Non-maleficence]] (do no harm) · [[Justice]]." },
-  { tag: "Theorie", term: "Dorothea Orem (Herr Ritter)", de: "[[Selbstpflegedefizit]]-Theorie → bei Herrn Ritter passt das [[unterstützend-erzieherische]] System (er kann lernen!).", en: "[[Self-care deficit]] theory → for Herr Ritter, the [[supportive-educative]] system fits best." },
-  { tag: "CE5 M8", term: "Metformin® Nebenwirkungen", de: "Häufig: [[Magen-Darm]] (Übelkeit, Durchfall). Selten & gefährlich: [[Laktatazidose]] (Nieren, Kontrastmittel!). Langzeit: [[Vitamin-B12]]-Mangel.", en: "Common: [[GI upset]] (nausea, diarrhea). Rare & dangerous: [[Lactic acidosis]] (kidneys, contrast dye!). Long-term: [[Vitamin B12]] lack." },
-  { tag: "CE5 M8", term: "Hypoglykämie (< 60–70 mg/dl)", de: "Schneller Beginn! Zittern, [[Kaltschweiß]], Verwirrtheit. Wach → [[Traubenzucker]]/Saft. Bewusstlos → [[stabile Seitenlage]] + 112!", en: "Fast onset! Shaking, [[cold sweat]], confusion. Awake → [[fast sugar]]. Unconscious → [[recovery position]] + 112!" },
-  { tag: "Edukation", term: "Information · Beratung · Schulung", de: "[[Information]] = kurze Fakten. [[Beratung]] = Dialog auf Augenhöhe. [[Schulung]] = strukturiertes Lernen mit [[Übung]].", en: "[[Information]] = quick facts. [[Counseling]] = open dialogue. [[Training]] = structured learning with [[practice]]." },
-  { tag: "Beratung", term: "5 Phasen der Beratung", de: "1. [[Einstieg]] · 2. [[Analyse]] / Bedarf · 3. [[Zielsetzung]] · 4. [[Maßnahmen]] · 5. [[Abschluss]] & Evaluation.", en: "1. [[Opening]] · 2. [[Analysis]] · 3. [[Goal setting]] · 4. [[Action plan]] · 5. [[Closing]] & evaluation." },
-  { tag: "Kommunikation", term: "4-Ohren-Modell (Schulz von Thun)", de: "[[Sachebene]] · [[Selbstoffenbarung]] · [[Beziehung]] · [[Appell]].", en: "[[Fact]] · [[Self-disclosure]] · [[Relationship]] · [[Appeal]]." },
-  { tag: "Notfall", term: "ABCDE & Reanimation", de: "[[Airway]] · [[Breathing]] · [[Circulation]] · [[Disability]] (BZ!) · [[Exposure]]. BLS Erwachsene: [[30 : 2]] (100–120/min).", en: "[[Airway]] · [[Breathing]] · [[Circulation]] · [[Disability]] (BG!) · [[Exposure]]. Adult CPR: [[30 : 2]] (100–120/min)." },
-  { tag: "Recht", term: "3 Pflicht-Paragraphen", de: "[[§ 203 StGB]] Schweigepflicht · [[§ 630f BGB]] Dokumentationspflicht · [[§ 1831 BGB]] FEM (nur mit Einwilligung oder [[richterlichem Beschluss]]).", en: "[[§ 203 StGB]] confidentiality · [[§ 630f BGB]] documentation · [[§ 1831 BGB]] restraints (consent or [[court order]])." },
-  { tag: "CE5 M4", term: "Herzinsuffizienz (Links vs. Rechts)", de: "Links = [[Lunge]] (Atemnot, Lungenödem). Rechts = [[Körper]] (Beinödeme, Gewichtszunahme, gestaute Halsvenen).", en: "Left = [[lungs]] (dyspnea, pulmonary edema). Right = [[body]] (leg edema, weight gain, neck veins)." },
-  { tag: "CE10 M5", term: "Dekubitus & Fingertest", de: "Leicht drücken: Bleibt die Rötung rot ([[verblasst nicht]]), ist es [[Dekubitus Grad 1]] → sofortige [[Druckentlastung]]!", en: "Press gently: if redness [[does not blanch]], it is [[Grade 1 pressure injury]] → immediate [[pressure relief]]!" }
+  { id: "m1", tag: "CE8 M7", term: "Schlaganfall (Apoplex)", hookDe: "Verstopft (80 %) oder geplatzt (20 %) — Zeit = Hirn!", hookEn: "Blocked (80%) or bleeding (20%) — Time is Brain!", de: "Plötzlich auftretende [[Durchblutungsstörung]] im Gehirn: [[ischämisch]] (Gefäßverschluss, ca. 80 %) oder [[hämorrhagisch]] (Hirnblutung, ca. 20 %).", en: "Sudden blocked [[blood flow]] in the brain: [[ischemic]] (blocked vessel, ~80%) or [[hemorrhagic]] (bleeding, ~20%)." },
+  { id: "m2", tag: "CE8 M7", term: "FAST-Test (Schlaganfall)", hookDe: "Gesicht · Arm · Sprache · Zeit (112)!", hookEn: "Face · Arms · Speech · Time (112)!", de: "[[Face]] (hängender Mundwinkel) · [[Arms]] (Armschwäche) · [[Speech]] (Sprachstörung) · [[Time]] (sofort 112!).", en: "[[Face]] (droop) · [[Arms]] (weakness) · [[Speech]] (slurred) · [[Time]] (call 112!)." },
+  { id: "m3", tag: "CE8 M7", term: "Epilepsie", hookDe: "Wie ein kurzes Gewitter im Gehirn!", hookEn: "Think: sudden electrical storm in the brain!", de: "Chronische Erkrankung des [[ZNS]] mit wiederholten Anfällen durch unkontrollierte [[elektrische Entladungen]] im Gehirn.", en: "Chronic [[CNS]] condition with repeated seizures from uncontrolled [[electrical bursts]] in the brain." },
+  { id: "m4", tag: "CE8 M7", term: "Status epilepticus (Notfall)", hookDe: "Polstern, Uhr stoppen, NICHTS in den Mund — > 5 Min = 112!", hookEn: "Cushion, time it, NOTHING in mouth — > 5 min = 112!", de: "Anfall dauert länger als [[5 Minuten]] oder mehrere Anfälle ohne Bewusstseinserholung → sofort [[112]]. Nie [[festhalten]] / nichts in den Mund!", en: "Seizure lasting over [[5 minutes]] or repeated without waking → call [[112]]. Never [[restrain]] or put anything in mouth!" },
+  { id: "m5", tag: "CE8 M7", term: "Demenz", hookDe: "6 A: Amnesie, Aphasie, Apraxie, Agnosie, Apathie + Orientierung weg!", hookEn: "Slowly fades memory, words, orientation & daily skills!", de: "Chronischer, meist fortschreitender Verlust [[geistiger Fähigkeiten]] (Gedächtnis, Orientierung, Sprache, Denken). Häufigste Form: [[Alzheimer]].", en: "Chronic, usually progressive loss of [[cognitive skills]] (memory, orientation, speech, thinking). Most common: [[Alzheimer’s]]." },
+  { id: "m6", tag: "CE8 M7", term: "Validation & Demenz vs. Delir", hookDe: "Demenz = langsam · Delir = plötzlich!", hookEn: "Dementia = slow · Delirium = sudden!", de: "[[Validation]] = Gefühle anerkennen, nicht korrigieren. Demenz beginnt [[langsam]] (Monate/Jahre); [[Delir]] ist plötzlich (Exsikkose, Infekt, Schmerz).", en: "[[Validation]] = acknowledge feelings without arguing. Dementia starts [[slowly]]; [[Delirium]] is sudden (dehydration, infection, pain)." },
+  { id: "m7", tag: "CE1 M6", term: "PESR-Schema (aktuell)", hookDe: "Jetzt-Problem = MIT S (Symptome) + immer R!", hookEn: "Current problem = HAS S (evidence) + always R!", de: "[[Problem]] · [[Einflussfaktoren]] / Ursache · [[Symptome]] (Beweise) · [[Ressourcen]] (Stärken).", en: "[[Problem]] · [[Etiology]] / cause · [[Symptoms]] (evidence) · [[Resources]] (strengths)." },
+  { id: "m8", tag: "CE1 M6", term: "PRFR-Schema (potentiell)", hookDe: "Zukunft/Risiko = KEIN S, sondern RF!", hookEn: "Future risk = NO S, use RF!", de: "[[Potentielles Problem]] (Risiko) · [[Risikofaktoren]] · [[Ressourcen]]. Kein S, da noch nicht eingetreten!", en: "[[Potential Problem]] (risk) · [[Risk factors]] · [[Resources]]. No S because it hasn’t happened yet!" },
+  { id: "m9", tag: "CE1 M6", term: "SMART-Ziele", hookDe: "Immer: WER + WAS messbar + BIS WANN!", hookEn: "Always: WHO + WHAT measurable + BY WHEN!", de: "[[Spezifisch]] · [[Messbar]] · [[Attraktiv]] / Ausführbar · [[Realistisch]] · [[Terminiert]] (Wer, Was, Bis wann).", en: "[[Specific]] · [[Measurable]] · [[Achievable]] · [[Realistic]] · [[Time-bound]] (Who, What, By when)." },
+  { id: "m10", tag: "Ethik", term: "Beauchamp & Childress (4 Prinzipien)", hookDe: "Herr Ritter = Autonomie vs. Fürsorge!", hookEn: "Herr Ritter = Autonomy vs. Beneficence!", de: "[[Autonomie]] (Selbstbestimmung) · [[Fürsorge]] (Wohltun) · [[Nicht-Schaden]] · [[Gerechtigkeit]].", en: "[[Autonomy]] · [[Beneficence]] (do good) · [[Non-maleficence]] (do no harm) · [[Justice]]." },
+  { id: "m11", tag: "Theorie", term: "Dorothea Orem (Herr Ritter)", hookDe: "Orem = „Selbst“ → er kann es mit Hilfe selbst!", hookEn: "Orem = self-care → he can learn with coaching!", de: "[[Selbstpflegedefizit]]-Theorie → bei Herrn Ritter passt das [[unterstützend-erzieherische]] System (er kann lernen!).", en: "[[Self-care deficit]] theory → for Herr Ritter, the [[supportive-educative]] system fits best." },
+  { id: "m12", tag: "CE5 M8", term: "Metformin® Nebenwirkungen", hookDe: "Bauch (häufig) · Laktat (Niere!) · B12 (langfristig)!", hookEn: "Tummy (common) · Lactic acid (kidneys!) · B12 (long term)!", de: "Häufig: [[Magen-Darm]] (Übelkeit, Durchfall). Selten & gefährlich: [[Laktatazidose]] (Nieren, Kontrastmittel!). Langzeit: [[Vitamin-B12]]-Mangel.", en: "Common: [[GI upset]] (nausea, diarrhea). Rare & dangerous: [[Lactic acidosis]] (kidneys, contrast dye!). Long-term: [[Vitamin B12]] lack." },
+  { id: "m13", tag: "CE5 M8", term: "Hypoglykämie (< 60–70 mg/dl)", hookDe: "Wach = Zucker rein · Bewusstlos = Seitenlage + 112!", hookEn: "Awake = sugar in · Unconscious = side + 112!", de: "Schneller Beginn! Zittern, [[Kaltschweiß]], Verwirrtheit. Wach → [[Traubenzucker]]/Saft. Bewusstlos → [[stabile Seitenlage]] + 112!", en: "Fast onset! Shaking, [[cold sweat]], confusion. Awake → [[fast sugar]]. Unconscious → [[recovery position]] + 112!" },
+  { id: "m14", tag: "Edukation", term: "Information · Beratung · Schulung", hookDe: "Fakten → Dialog → Üben!", hookEn: "Facts → Talk → Practice!", de: "[[Information]] = kurze Fakten. [[Beratung]] = Dialog auf Augenhöhe. [[Schulung]] = strukturiertes Lernen mit [[Übung]].", en: "[[Information]] = quick facts. [[Counseling]] = open dialogue. [[Training]] = structured learning with [[practice]]." },
+  { id: "m15", tag: "Beratung", term: "5 Phasen der Beratung", hookDe: "E-A-Z-M-A: Einstieg → Analyse → Ziel → Maßnahme → Abschluss!", hookEn: "Open → Analyze → Goal → Plan → Close!", de: "1. [[Einstieg]] · 2. [[Analyse]] / Bedarf · 3. [[Zielsetzung]] · 4. [[Maßnahmen]] · 5. [[Abschluss]] & Evaluation.", en: "1. [[Opening]] · 2. [[Analysis]] · 3. [[Goal setting]] · 4. [[Action plan]] · 5. [[Closing]] & evaluation." },
+  { id: "m16", tag: "Kommunikation", term: "4-Ohren-Modell (Schulz von Thun)", hookDe: "Fakt · Ich · Wir · Tu das!", hookEn: "Fact · Me · Us · Do this!", de: "[[Sachebene]] · [[Selbstoffenbarung]] · [[Beziehung]] · [[Appell]].", en: "[[Fact]] · [[Self-disclosure]] · [[Relationship]] · [[Appeal]]." },
+  { id: "m17", tag: "Notfall", term: "ABCDE & Reanimation", hookDe: "D = Diabetes/BZ! Reanimation = 30 : 2!", hookEn: "D = Disability/BG! CPR = 30 : 2!", de: "[[Airway]] · [[Breathing]] · [[Circulation]] · [[Disability]] (BZ!) · [[Exposure]]. BLS Erwachsene: [[30 : 2]] (100–120/min).", en: "[[Airway]] · [[Breathing]] · [[Circulation]] · [[Disability]] (BG!) · [[Exposure]]. Adult CPR: [[30 : 2]] (100–120/min)." },
+  { id: "m18", tag: "Recht", term: "3 Pflicht-Paragraphen", hookDe: "203 = Psst! · 630f = Schreiben! · 1831 = Richter!", hookEn: "203 = Shh! · 630f = Write! · 1831 = Judge!", de: "[[§ 203 StGB]] Schweigepflicht · [[§ 630f BGB]] Dokumentationspflicht · [[§ 1831 BGB]] FEM (nur mit Einwilligung oder [[richterlichem Beschluss]]).", en: "[[§ 203 StGB]] confidentiality · [[§ 630f BGB]] documentation · [[§ 1831 BGB]] restraints (consent or [[court order]])." },
+  { id: "m19", tag: "CE5 M4", term: "Herzinsuffizienz (Links vs. Rechts)", hookDe: "L + L: Links = Lunge! Rechts = Rest/Beine!", hookEn: "L + L: Left = Lungs! Right = Rest/Legs!", de: "Links = [[Lunge]] (Atemnot, Lungenödem). Rechts = [[Körper]] (Beinödeme, Gewichtszunahme, gestaute Halsvenen).", en: "Left = [[lungs]] (dyspnea, pulmonary edema). Right = [[body]] (leg edema, weight gain, neck veins)." },
+  { id: "m20", tag: "CE10 M5", term: "Dekubitus & Fingertest", hookDe: "Drücken → bleibt rot = Grad 1 → sofort entlasten!", hookEn: "Press → stays red = Grade 1 → relieve pressure!", de: "Leicht drücken: Bleibt die Rötung rot ([[verblasst nicht]]), ist es [[Dekubitus Grad 1]] → sofortige [[Druckentlastung]]!", en: "Press gently: if redness [[does not blanch]], it is [[Grade 1 pressure injury]] → immediate [[pressure relief]]!" }
 ];
 
 let memMode = "blur";
+let memOnlyTodo = false;
 
 function formatCloze(text) {
   return text.replace(/\[\[(.+?)\]\]/g, (_, word) => `<button type="button" class="cloze-blank" aria-label="Reveal hidden word">${word}</button>`);
@@ -2803,33 +2858,73 @@ function formatPlain(text) {
   return text.replace(/\[\[(.+?)\]\]/g, "<strong>$1</strong>");
 }
 
+function extractKeys(text) {
+  const keys = [];
+  const re = /\[\[(.+?)\]\]/g;
+  let m;
+  while ((m = re.exec(text)) !== null) keys.push(m[1]);
+  return keys;
+}
+
+function updateMemProgress() {
+  const el = document.getElementById("mem-progress");
+  if (el) el.textContent = `${state.doneMemory.length} / ${MEMORY_ITEMS.length} memorized`;
+}
+
 function renderMemorySheet() {
   const list = document.getElementById("mem-list");
   if (!list) return;
-  list.innerHTML = MEMORY_ITEMS.map((item, idx) => {
+  updateMemProgress();
+
+  const items = MEMORY_ITEMS.filter(item => !memOnlyTodo || !state.doneMemory.includes(item.id));
+  if (!items.length) {
+    list.innerHTML = `<div class="card muted">${fcLang === "de" ? "Alles auswendig gelernt! Tippe auf „Still learning only“, um alles noch einmal zu sehen." : "All 20 memorized! Turn off “Still learning only” to review anytime."}</div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(item => {
+    const done = state.doneMemory.includes(item.id);
     const raw = fcLang === "en" ? item.en : item.de;
+    const hook = fcLang === "en" ? item.hookEn : item.hookDe;
+    let bodyHTML = "";
+    let hintText = "";
+
     if (memMode === "cloze") {
-      return `
-        <article class="mem-item">
-          <div class="mem-head">
-            <span class="mem-term">${item.term}</span>
-            <span class="mem-tag">${item.tag}</span>
-          </div>
-          <div class="mem-blur-box">${formatCloze(raw)}</div>
-          <div class="mem-hint">${fcLang === "de" ? "Tippe auf jede Lücke zum Aufdecken" : "Tap each blank to reveal"}</div>
-        </article>
-      `;
-    }
-    return `
-      <article class="mem-item">
-        <div class="mem-head">
-          <span class="mem-term">${item.term}</span>
-          <span class="mem-tag">${item.tag}</span>
+      bodyHTML = `<div class="mem-blur-box">${formatCloze(raw)}</div>`;
+      hintText = fcLang === "de" ? "Tippe auf jede Lücke zum Aufdecken" : "Tap each blank to reveal";
+    } else if (memMode === "recall") {
+      bodyHTML = `
+        <div class="mem-recall-row">
+          <input class="mem-recall-input" type="text" placeholder="${fcLang === "de" ? "Schlüsselwörter aus dem Kopf tippen..." : "Type key words from memory..."}" data-recallinput="${item.id}">
+          <button type="button" class="btn btn-sm btn-primary" data-recallbtn="${item.id}">${fcLang === "de" ? "Prüfen" : "Check"}</button>
         </div>
-        <div class="mem-blur-box blurred" data-memidx="${idx}" tabindex="0" role="button" aria-label="Toggle blurred answer">
+        <div class="mem-recall-res" id="recall-res-${item.id}"></div>
+      `;
+      hintText = fcLang === "de" ? "Tipp: Es reicht, die wichtigsten Stichwörter zu tippen" : "Tip: just type the key words from memory";
+    } else {
+      bodyHTML = `
+        <div class="mem-blur-box blurred" data-memid="${item.id}" tabindex="0" role="button" aria-label="Toggle blurred answer">
           <div class="mem-text">${formatPlain(raw)}</div>
         </div>
-        <div class="mem-hint">${fcLang === "de" ? "Tippen zum Aufdecken / Verbergen" : "Tap to reveal / blur"}</div>
+      `;
+      hintText = fcLang === "de" ? "Tippen zum Aufdecken / Verbergen" : "Tap to reveal / blur";
+    }
+
+    return `
+      <article class="mem-item ${done ? "memorized" : ""}" data-itemid="${item.id}">
+        <div class="mem-head">
+          <span class="mem-term">${item.term}</span>
+          <span class="mem-tag">${item.tag}${done ? " ✓" : ""}</span>
+        </div>
+        ${bodyHTML}
+        <div class="mem-hook"><strong>${fcLang === "de" ? "Merksatz:" : "Memory hook:"}</strong> ${hook}</div>
+        <div class="mem-foot">
+          <span class="mem-hint">${hintText}</span>
+          <label class="check-label" style="font-size:0.82rem;">
+            <input type="checkbox" class="mem-done-check" data-memcheck="${item.id}" ${done ? "checked" : ""}>
+            ${fcLang === "de" ? "Sitzt ✓" : "Memorized"}
+          </label>
+        </div>
       </article>
     `;
   }).join("");
@@ -2837,6 +2932,30 @@ function renderMemorySheet() {
   if (memMode === "cloze") {
     list.querySelectorAll(".cloze-blank").forEach(btn => {
       btn.addEventListener("click", () => btn.classList.toggle("revealed"));
+    });
+  } else if (memMode === "recall") {
+    const checkItem = id => {
+      const item = MEMORY_ITEMS.find(x => x.id === id);
+      const inp = list.querySelector(`[data-recallinput="${id}"]`);
+      const resEl = document.getElementById(`recall-res-${id}`);
+      if (!item || !inp || !resEl) return;
+      const typed = inp.value.toLowerCase();
+      const raw = fcLang === "en" ? item.en : item.de;
+      const keys = extractKeys(raw);
+      resEl.innerHTML = keys.map(k => {
+        const cleanK = k.toLowerCase().replace(/[^a-zäöüß0-9§ ]/g, " ").trim();
+        const parts = cleanK.split(/\s+/).filter(Boolean);
+        const matched = parts.length && parts.some(p => p.length >= 2 && typed.includes(p.slice(0, Math.max(2, Math.min(4, p.length)))));
+        return `<span class="mem-chip ${matched ? "hit" : "miss"}">${matched ? "✓ " : "Missing: "}${k}</span>`;
+      }).join("");
+    };
+    list.querySelectorAll("[data-recallbtn]").forEach(btn => {
+      btn.addEventListener("click", () => checkItem(btn.dataset.recallbtn));
+    });
+    list.querySelectorAll("[data-recallinput]").forEach(inp => {
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); checkItem(inp.dataset.recallinput); }
+      });
     });
   } else {
     list.querySelectorAll(".mem-blur-box").forEach(box => {
@@ -2847,6 +2966,23 @@ function renderMemorySheet() {
       });
     });
   }
+
+  list.querySelectorAll(".mem-done-check").forEach(chk => {
+    chk.addEventListener("change", e => {
+      const id = e.target.dataset.memcheck;
+      const card = e.target.closest(".mem-item");
+      if (e.target.checked) {
+        if (!state.doneMemory.includes(id)) state.doneMemory.push(id);
+        card?.classList.add("memorized");
+      } else {
+        state.doneMemory = state.doneMemory.filter(x => x !== id);
+        card?.classList.remove("memorized");
+      }
+      saveState();
+      updateMemProgress();
+      if (memOnlyTodo) renderMemorySheet();
+    });
+  });
 }
 
 document.querySelectorAll("[data-memmode]").forEach(btn => {
@@ -2855,6 +2991,12 @@ document.querySelectorAll("[data-memmode]").forEach(btn => {
     document.querySelectorAll("[data-memmode]").forEach(b => b.classList.toggle("active", b === btn));
     renderMemorySheet();
   });
+});
+
+document.getElementById("mem-filter-todo")?.addEventListener("click", e => {
+  memOnlyTodo = !memOnlyTodo;
+  e.target.classList.toggle("active", memOnlyTodo);
+  renderMemorySheet();
 });
 
 document.getElementById("mem-hide-all")?.addEventListener("click", () => {
