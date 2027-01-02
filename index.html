@@ -2674,7 +2674,7 @@ function setFlashcardLang(lang) {
   const globalBtn = document.getElementById("global-lang-btn");
   if (globalBtn) globalBtn.textContent = fcLang === "de" ? "DE ✓ / EN" : "DE / EN ✓";
   renderCard();
-  if (typeof renderMemorySheet === "function") renderMemorySheet();
+  if (typeof renderMemorySheet === "function" && window.__memReady) renderMemorySheet();
 }
 
 document.querySelectorAll("[data-fclang]").forEach(btn => {
@@ -2873,6 +2873,7 @@ document.getElementById("mem-show-all")?.addEventListener("click", () => {
   }
 });
 
+window.__memReady = true;
 renderMemorySheet();
 document.getElementById("fc-shuffle").addEventListener("click", () => rebuildDeck(true));
 document.querySelectorAll("[data-fcfilter]").forEach(btn => {
